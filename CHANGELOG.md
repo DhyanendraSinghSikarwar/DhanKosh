@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.12] - 2026-12-06
+
 ### Added
 - More > Payees not counted: add family or your own other-bank account (your own name is always there); money sent to them and back is a transfer, not spend or income. A transaction's "This payee" row switches it on or off.
 - Transaction rows show the payee's brand logo, and the amount takes the brand colour (Flipkart yellow, Swiggy orange, PhonePe purple and so on).
