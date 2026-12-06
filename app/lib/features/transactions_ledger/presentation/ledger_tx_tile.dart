@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/core/money/money.dart';
 import 'package:hisaab/core/money/money_formatter.dart';
+import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_category_style.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tx_brand_badge.dart';
 import 'package:parser_core/parser_core.dart' hide Money;
 
 /// Signed amount text of [t] in the row's own currency; [whole] drops `.00`.
@@ -83,6 +85,7 @@ class LedgerTxTile extends StatelessWidget {
     final sem = theme.extension<SemanticColors>()!;
     final credit = tx.type == TransactionType.credit;
     final style = categoryStyle(tx.category);
+    final brand = BrandStyles.of(tx.merchant, tx.upiId);
     final last4 = tx.accountLast4;
     var amount = txAmountText(tx, masked: masked, whole: true);
     if (amount.startsWith('-')) amount = amount.substring(1);
@@ -98,21 +101,24 @@ class LedgerTxTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: scheme.surfaceContainerHighest,
+            if (brand != null && !selecting)
+              TxBrandBadge(key: Key('tx-brand-${tx.id}'), style: brand)
+            else
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: scheme.surfaceContainerHighest,
+                ),
+                child: selecting
+                    ? Icon(
+                        selected ? Icons.check_circle : Icons.circle_outlined,
+                        size: 20,
+                        color: scheme.primary,
+                      )
+                    : Icon(style.icon, size: 18, color: style.color),
               ),
-              child: selecting
-                  ? Icon(
-                      selected ? Icons.check_circle : Icons.circle_outlined,
-                      size: 20,
-                      color: scheme.primary,
-                    )
-                  : Icon(style.icon, size: 18, color: style.color),
-            ),
             const SizedBox(width: 11),
             Expanded(
               child: Column(
@@ -148,7 +154,9 @@ class LedgerTxTile extends StatelessWidget {
                 Text(
                   amount,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: credit ? sem.income : null,
+                    color: brand != null
+                        ? readableBrandColor(context, brand.color)
+                        : (credit ? sem.income : null),
                   ),
                 ),
                 const SizedBox(height: 2),

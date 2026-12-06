@@ -16,6 +16,7 @@ import 'package:hisaab/features/transactions_ledger/data/transaction_mappers.dar
 import 'package:hisaab/features/transactions_ledger/domain/ingest.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_filter.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
+import 'package:hisaab/features/transactions_ledger/domain/neutral_payees.dart';
 import 'package:hisaab/features/transactions_ledger/domain/transaction_repository.dart';
 import 'package:hisaab/features/transactions_ledger/domain/transfer_pairing.dart';
 import 'package:hisaab/features/transactions_ledger/domain/tx_part.dart';
@@ -158,6 +159,28 @@ class TransactionRepositoryImpl implements TransactionRepository {
         subject: item.subject,
         accountId: item.accountId,
         note: item.note ?? TransferPairing.selfNote,
+        excluded: item.excluded,
+        tags: item.tags,
+        phoneLast4s: item.phoneLast4s,
+      );
+    }
+
+    // FR-08-32: a payee the user keeps out of spend and income.
+    if (ownDir == null &&
+        (p.type == TransactionType.debit || p.type == TransactionType.credit) &&
+        NeutralPayees.matches(await _neutralEntries(), p.merchant, p.upiId)) {
+      ownDir = p.type == TransactionType.credit ? 1 : -1;
+      p = p.copyWith(
+        type: TransactionType.transfer,
+        category: Category.transfer,
+      );
+      item = IngestItem(
+        parsed: p,
+        sourceMessageId: item.sourceMessageId,
+        rawText: item.rawText,
+        subject: item.subject,
+        accountId: item.accountId,
+        note: item.note ?? neutralPayeeNote,
         excluded: item.excluded,
         tags: item.tags,
         phoneLast4s: item.phoneLast4s,
@@ -1011,6 +1034,94 @@ class TransactionRepositoryImpl implements TransactionRepository {
       ),
     );
   }
+
+  Future<Set<String>> _neutralEntries() async {
+    final row = await (_db.select(_db.settings)
+          ..where((t) => t.key.equals(neutralPayeesKey.name)))
+        .getSingleOrNull();
+    if (row == null) return const {};
+    try {
+      return (jsonDecode(row.value) as List).cast<String>().toSet();
+    } on Object {
+      return const {};
+    }
+  }
+
+  Future<void> _writeNeutral(Set<String> entries) =>
+      _db.into(_db.settings).insertOnConflictUpdate(
+            SettingsCompanion.insert(
+              key: neutralPayeesKey.name,
+              value: jsonEncode(entries.toList()..sort()),
+            ),
+          );
+
+  // FR-08-32
+  @override
+  Future<int> markPayeeNeutral(String name) => _db.transaction(() async {
+        final key = NeutralPayees.keyOf(name);
+        if (key.isEmpty) return 0;
+        final entries = {...await _neutralEntries(), key};
+        await _writeNeutral(entries);
+        final rows = await (_db.select(_db.transactions)
+              ..where(
+                (t) =>
+                    t.type.isIn([
+                      enumToDb(TransactionType.debit),
+                      enumToDb(TransactionType.credit),
+                    ]) &
+                    t.needsReview.equals(false),
+              ))
+            .get();
+        var n = 0;
+        for (final r in rows) {
+          if (!NeutralPayees.matches({key}, r.merchant, r.upiId)) continue;
+          await (_db.update(_db.transactions)..where((t) => t.id.equals(r.id)))
+              .write(
+            TransactionsCompanion(
+              type: Value(enumToDb(TransactionType.transfer)),
+              category: Value(enumToDb(Category.transfer)),
+              note: Value(r.note ?? neutralPayeeNote),
+              transferDir: Value(
+                r.type == enumToDb(TransactionType.credit) ? 1 : -1,
+              ),
+            ),
+          );
+          n++;
+        }
+        return n;
+      });
+
+  @override
+  Future<int> unmarkPayeeNeutral(String name) => _db.transaction(() async {
+        final key = NeutralPayees.keyOf(name);
+        final entries = {...await _neutralEntries()}..remove(key);
+        await _writeNeutral(entries);
+        final rows = await (_db.select(_db.transactions)
+              ..where((t) => t.note.equals(neutralPayeeNote)))
+            .get();
+        var n = 0;
+        for (final r in rows) {
+          if (!NeutralPayees.matches({key}, r.merchant, r.upiId)) continue;
+          if (NeutralPayees.matches(entries, r.merchant, r.upiId)) continue;
+          await (_db.update(_db.transactions)..where((t) => t.id.equals(r.id)))
+              .write(
+            TransactionsCompanion(
+              type: Value(
+                enumToDb(
+                  r.transferDir == 1
+                      ? TransactionType.credit
+                      : TransactionType.debit,
+                ),
+              ),
+              category: Value(enumToDb(Category.other)),
+              note: const Value(null),
+              transferDir: const Value(null),
+            ),
+          );
+          n++;
+        }
+        return n;
+      });
 
   static const _coverPrefix = 'stmt_cover:';
 

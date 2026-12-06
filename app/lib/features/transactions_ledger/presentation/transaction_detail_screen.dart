@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hisaab/app/di/neutral_payees_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
+import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/features/categorization/domain/category_choice.dart';
 import 'package:hisaab/features/categorization/domain/merchant_rule.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
+import 'package:hisaab/features/transactions_ledger/domain/neutral_payees.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/category_split_sheet.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_category_style.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_tx_tile.dart';
@@ -18,6 +21,7 @@ import 'package:hisaab/shared/ui/app_dates.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tx_brand_badge.dart';
 import 'package:parser_core/parser_core.dart';
 
 /// Opens the category picker for a row (supplied by the app shell, which
@@ -401,18 +405,21 @@ class _Body extends ConsumerWidget {
         AppCard(
           child: Row(
             children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: theme.colorScheme.surfaceContainerHighest,
+              if (BrandStyles.of(tt.merchant, tt.upiId) case final brand?)
+                TxBrandBadge(style: brand, size: 46)
+              else
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: theme.colorScheme.surfaceContainerHighest,
+                  ),
+                  child: Icon(
+                    categoryStyle(tt.category).icon,
+                    color: categoryStyle(tt.category).color,
+                  ),
                 ),
-                child: Icon(
-                  categoryStyle(tt.category).icon,
-                  color: categoryStyle(tt.category).color,
-                ),
-              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -523,6 +530,34 @@ class _Body extends ConsumerWidget {
                   _refresh(ref);
                 },
               ),
+              if ((tt.merchant ?? tt.upiId) != null &&
+                  tt.type != TransactionType.investment)
+                _Row(
+                  'This payee',
+                  NeutralPayees.matches(
+                    ref.watch(neutralPayeesProvider).value ?? const <String>{},
+                    tt.merchant,
+                    tt.upiId,
+                  )
+                      ? 'Not counted'
+                      : 'Counted',
+                  tag: 'detail_payee',
+                  onTap: () async {
+                    final repo = ref.read(transactionRepositoryProvider);
+                    final name = (tt.merchant ?? tt.upiId)!;
+                    final on = NeutralPayees.matches(
+                      ref.read(neutralPayeesProvider).value ?? const <String>{},
+                      tt.merchant,
+                      tt.upiId,
+                    );
+                    if (on) {
+                      await repo.unmarkPayeeNeutral(name);
+                    } else {
+                      await repo.markPayeeNeutral(name);
+                    }
+                    _refresh(ref);
+                  },
+                ),
               _Row(
                 'Totals',
                 tt.excluded ? 'Left out' : 'Counted',

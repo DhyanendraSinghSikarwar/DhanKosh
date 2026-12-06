@@ -34,6 +34,7 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
     this.peopleTile,
     this.securityTile,
     this.activityTile,
+    this.neutralPayeesTile,
     this.unrecognisedTile,
     this.customiseTile,
     this.languageTile,
@@ -85,6 +86,9 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
 
   /// Activity log entry (F-22), embedded by the app.
   final Widget? activityTile;
+
+  /// Payees not counted as spend or income (FR-08-32).
+  final Widget? neutralPayeesTile;
 
   /// Unrecognised messages entry (F-38), composed in `app/router.dart`.
   final Widget? unrecognisedTile;
@@ -220,6 +224,7 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
             title: t('Alerts and activity'),
             children: [
               if (alertsTile != null) alertsTile!,
+              if (neutralPayeesTile != null) neutralPayeesTile!,
               if (activityTile != null) activityTile!,
               if (unrecognisedTile != null) unrecognisedTile!,
               if (diagnosticLogTile != null) diagnosticLogTile!,

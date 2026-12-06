@@ -209,7 +209,7 @@ class _InboxBell extends ConsumerWidget {
     final n = ref.watch(inboxUnreadProvider);
     return IconButton(
       key: const Key('home_bell'),
-      tooltip: t('Inbox'),
+      tooltip: t('Notifications'),
       icon: Badge(
         key: const Key('home_bell_badge'),
         isLabelVisible: n > 0,

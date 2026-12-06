@@ -37,6 +37,28 @@ abstract final class InboxLogic {
     };
   }
 
+  /// The screen that fixes the problem in [e] (FR-22-20): unreadable bank
+  /// messages open the review where the sender can be taught, a failed mail
+  /// sync opens the mail settings, a locked or unreadable statement opens
+  /// Statements, a failed notification read opens the watched apps, anything
+  /// else about texts opens More (SMS permission and sources).
+  static String fixRoute(ActivityEntry e) {
+    if (e.source == ActivitySource.problems) return '/review/unrecognised';
+    return switch (e.source) {
+      ActivitySource.gmail || ActivitySource.imap => '/settings/email',
+      ActivitySource.statements => '/statements',
+      ActivitySource.notifications => '/settings/watched-apps',
+      ActivitySource.smsScan ||
+      ActivitySource.smsLive =>
+        e.locked > 0 ? '/statements' : '/more',
+      _ => '/activity',
+    };
+  }
+
+  /// Button label for [fixRoute].
+  static String fixLabel(ActivityEntry e) =>
+      e.source == ActivitySource.problems ? 'Review' : 'Fix';
+
   /// Entries strictly newer than [lastSeenMs] (FR-22-16).
   static int unread(Iterable<ActivityEntry> entries, int lastSeenMs) =>
       entries.where((e) => e.at.millisecondsSinceEpoch > lastSeenMs).length;

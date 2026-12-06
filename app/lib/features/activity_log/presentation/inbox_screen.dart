@@ -12,7 +12,7 @@ import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 
-/// The bell's Inbox (FR-22-19): only what needs attention and what went wrong.
+/// The bell's Notifications (FR-22-19): only what needs attention and what went wrong.
 /// Counts of messages read and sync times are not here; they stay in the
 /// Activity log.
 class InboxScreen extends ConsumerStatefulWidget {
@@ -52,7 +52,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     final attention = ref.watch(homeAttentionProvider);
     final problems = ref.watch(inboxProblemsProvider).take(30).toList();
     return Scaffold(
-      appBar: AppBar(title: Text(t('Inbox'))),
+      appBar: AppBar(title: Text(t('Notifications'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -105,7 +105,26 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
               child: Column(
                 children: [
                   for (final e in problems)
-                    ActivityEntryRow(e, unread: InboxLogic.isUnread(e, _seen)),
+                    InkWell(
+                      key: Key('inbox-fix-${e.at.millisecondsSinceEpoch}'),
+                      onTap: () => context.push(InboxLogic.fixRoute(e)),
+                      child: Stack(
+                        alignment: Alignment.centerRight,
+                        children: [
+                          ActivityEntryRow(
+                            e,
+                            unread: InboxLogic.isUnread(e, _seen),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(right: 70),
+                            child: Chip(
+                              label: Text(t(InboxLogic.fixLabel(e))),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),

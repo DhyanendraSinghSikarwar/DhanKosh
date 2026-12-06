@@ -29,6 +29,15 @@ abstract interface class TransactionRepository {
     required int toMs,
   });
 
+  /// Adds [name] (a payee name or UPI id) to the payees that are neither spend
+  /// nor income and turns the payee's existing rows into transfers (FR-08-32).
+  /// Returns how many rows changed.
+  Future<int> markPayeeNeutral(String name);
+
+  /// Takes [name] off the list and turns its rows back into spends and
+  /// receipts. Returns how many rows changed.
+  Future<int> unmarkPayeeNeutral(String name);
+
   /// What [ingestBatch] would do with each of [items] against the ledger as it
   /// is now, without writing anything (FR-05-34).
   Future<List<IngestPlan>> planBatch(List<IngestItem> items);

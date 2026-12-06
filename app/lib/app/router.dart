@@ -84,6 +84,8 @@ import 'package:hisaab/features/transaction_groups/presentation/groups_tile.dart
 import 'package:hisaab/features/transactions_ledger/domain/add_draft.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/add_transaction_screen.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_tx_tile.dart';
+import 'package:hisaab/features/transactions_ledger/presentation/neutral_payees_screen.dart';
+import 'package:hisaab/features/transactions_ledger/presentation/neutral_payees_tile.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/learned_senders_screen.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_screen.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_tile.dart';
@@ -288,6 +290,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/settings/security',
         builder: (_, __) => const SecurityPrivacyScreen(),
       ),
+      GoRoute(
+        path: '/payees-not-counted',
+        builder: (_, __) => const NeutralPayeesScreen(),
+      ),
       GoRoute(path: '/inbox', builder: (_, __) => const InboxScreen()),
       GoRoute(path: '/activity', builder: (_, __) => const ActivityLogScreen()),
       GoRoute(
@@ -371,6 +377,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   rulesTile: RulesTile(),
                   groupsTile: GroupsTile(),
                   peopleTile: PeopleTile(),
+                  neutralPayeesTile: NeutralPayeesTile(),
                   securityTile: SecurityTile(),
                   activityTile: ActivityTile(),
                   unrecognisedTile: UnrecognisedTile(),

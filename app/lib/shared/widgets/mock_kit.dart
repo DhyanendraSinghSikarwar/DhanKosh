@@ -183,6 +183,7 @@ class IconAmountRow extends StatelessWidget {
     this.amountKey,
     this.divider = false,
     this.amountSize = 19,
+    this.amountColor,
     super.key,
   });
 
@@ -212,6 +213,9 @@ class IconAmountRow extends StatelessWidget {
 
   /// Amount font size.
   final double amountSize;
+
+  /// Amount colour; the theme's when null.
+  final Color? amountColor;
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +259,8 @@ class IconAmountRow extends StatelessWidget {
             Text(
               amount!,
               key: amountKey,
-              style: MockText.mid(context).copyWith(fontSize: amountSize),
+              style: MockText.mid(context)
+                  .copyWith(fontSize: amountSize, color: amountColor),
             ),
           ],
           if (trailing != null) trailing!,

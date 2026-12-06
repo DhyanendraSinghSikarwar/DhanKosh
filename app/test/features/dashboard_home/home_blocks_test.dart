@@ -41,6 +41,7 @@ List<RouteBase> _routes(List<String> visited, {bool nw = false}) => [
         '/more',
         '/portfolio',
         '/review',
+        '/review/unrecognised',
         '/statements',
         '/transaction/:id',
       ])
@@ -161,7 +162,7 @@ void main() {
     await teardownApp(t);
   });
 
-  // FR-22-16: unread badge on the bell, cleared by opening the Inbox
+  // FR-22-16: unread badge on the bell, cleared by opening the Notifications
   testWidgets('bell badge counts unread, opening marks seen', (t) async {
     await seed(t);
     final log = ActivityLogRepositoryImpl(env.db);
@@ -184,14 +185,16 @@ void main() {
         ),
       );
     });
-    await pumpApp(t, env, _routes([]));
+    final visited = <String>[];
+    await pumpApp(t, env, _routes(visited));
     Badge badge() => t.widget<Badge>(find.byKey(const Key('home_bell_badge')));
     // FR-22-19: only the problem counts; the scan run stays in the log.
     expect(badge().isLabelVisible, isTrue);
     expect((badge().label! as Text).data, '1');
     await t.tap(find.byKey(const Key('home_bell')));
     await settle(t);
-    expect(find.text('Inbox'), findsOneWidget);
+    expect(find.text('Notifications'), findsOneWidget);
+    expect(find.text('Inbox'), findsNothing);
     final seen =
         await t.runAsync(() => env.settings.read(SettingKeys.activityLastSeen));
     expect(seen, greaterThan(0));
@@ -199,6 +202,11 @@ void main() {
     expect(find.byKey(const Key('inbox-unread-dot')), findsOneWidget);
     expect(find.textContaining('SMS'), findsNothing);
     expect(find.text('Last SMS scan'), findsNothing);
+    // FR-22-20: a problem is tappable and opens the screen that fixes it.
+    expect(find.text('Review'), findsOneWidget);
+    await t.tap(find.text('2 unreadable from AX-HDFCBK'));
+    await settle(t);
+    expect(visited, ['/review/unrecognised']);
     await teardownApp(t);
   });
 
