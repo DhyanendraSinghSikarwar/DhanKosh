@@ -5,7 +5,7 @@ import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
 
-/// Investment transactions: buys, redemptions and dividends (FR-16-25).
+/// Investment transactions: buys, redemptions and dividends (FR-16-45).
 class InvestmentTxSection extends StatelessWidget {
   /// Creates the section.
   const InvestmentTxSection({

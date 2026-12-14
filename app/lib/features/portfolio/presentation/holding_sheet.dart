@@ -5,6 +5,7 @@ import 'package:hisaab/core/money/money_formatter.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/asset_class.dart';
 import 'package:hisaab/features/portfolio/domain/holding.dart';
+import 'package:hisaab/features/portfolio/presentation/contribution_months.dart';
 import 'package:hisaab/features/portfolio/presentation/holding_labels.dart';
 
 /// Add or edit a holding by hand (FR-16-08). [holding] null adds.
@@ -177,6 +178,8 @@ class _HoldingSheetState extends ConsumerState<HoldingSheet> {
               ),
               onChanged: (_) => setState(() {}),
             ),
+            if (editing)
+              ContributionMonths(identifier: widget.holding!.identifier),
             gap,
             Row(
               children: [

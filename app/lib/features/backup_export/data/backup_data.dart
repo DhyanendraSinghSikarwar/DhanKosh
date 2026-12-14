@@ -417,6 +417,16 @@ class BackupData {
             'platform': o.platform,
           },
       ],
+      'contributions': [
+        for (final c in await _d.holdings.allContributions())
+          {
+            'id': c.identifier,
+            'month': c.month,
+            'amount': c.amountMinor,
+            'at': c.at,
+            'key': c.key,
+          },
+      ],
       'aliases': await _d.txs.merchantAliasMap(),
       'neutralPayees': (await _d.txs.neutralPayeeEntries()).toList()..sort(),
       'settings': settings,
@@ -737,6 +747,17 @@ class BackupData {
     }
     final report = await _d.txs.ingestBatch(items);
     bump('transactions', report.inserted);
+
+    await _d.holdings.restoreContributions([
+      for (final e in list('contributions'))
+        ContributionRecord(
+          identifier: e['id']! as String,
+          month: e['month']! as String,
+          amountMinor: e['amount']! as int,
+          at: e['at']! as int,
+          key: e['key']! as String,
+        ),
+    ]);
 
     // Payee names shown instead of the bank's, and payees kept out of spend
     // and income (FR-24-39).

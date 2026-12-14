@@ -26,6 +26,18 @@ abstract interface class HoldingRepository {
   /// dated on or after it already counts it.
   Future<bool> recordNpsContribution(NpsContributionEntry c);
 
+  /// Contributions of [identifier] added up by month, newest month first
+  /// (FR-16-45).
+  Future<List<({String month, int totalMinor, int count})>> contributionMonths(
+    String identifier,
+  );
+
+  /// Every stored contribution, for the backup (FR-24-39).
+  Future<List<ContributionRecord>> allContributions();
+
+  /// Puts back contributions from a backup, once each; returns how many.
+  Future<int> restoreContributions(List<ContributionRecord> rows);
+
   /// Merges duplicates (keeps the statement copy, else the newest) and drops
   /// aggregates covered by itemised rows (FR-16-18). Returns rows removed.
   Future<int> dedupe();
@@ -112,9 +124,27 @@ class NpsContributionEntry {
     required this.amountMinor,
     required this.at,
     required this.key,
+    this.month,
+    this.receivedAt,
+    this.kind = HoldingKind.nps,
+    this.ledgerOnly = false,
   });
 
-  /// `NPS:1234` or `NPS:1234:T2`.
+  /// The month it is for (`2026-09`); the month of [at] when null.
+  final String? month;
+
+  /// Epoch ms the message arrived. A holding whose figures were set after
+  /// that (by hand) already counts it; null means [at].
+  final int? receivedAt;
+
+  /// Only list it in the month totals; the holding's figures already count it
+  /// (an EPF passbook balance).
+  final bool ledgerOnly;
+
+  /// Pension or small-savings kind of the holding it creates.
+  final HoldingKind kind;
+
+  /// `NPS:1234`, `NPS:1234:T2`, `APY:5566` or `SSY:4321`.
   final String identifier;
   final String name;
   final int amountMinor;
@@ -123,5 +153,23 @@ class NpsContributionEntry {
   final int at;
 
   /// Stable key: the same contribution by SMS and mail counts once.
+  final String key;
+}
+
+/// A stored contribution (FR-16-45).
+class ContributionRecord {
+  /// Creates a record.
+  const ContributionRecord({
+    required this.identifier,
+    required this.month,
+    required this.amountMinor,
+    required this.at,
+    required this.key,
+  });
+
+  final String identifier;
+  final String month;
+  final int amountMinor;
+  final int at;
   final String key;
 }

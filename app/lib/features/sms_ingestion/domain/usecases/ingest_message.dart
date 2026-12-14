@@ -269,6 +269,27 @@ class IngestMessage {
               : pf.HoldingSource.sms,
         );
         stored = stored || n > 0;
+        // FR-16-45: the month's EPF contribution goes in the month list; the
+        // passbook balance above already holds it.
+        final amt = h.contributionMinor;
+        if (h.kind == HoldingKind.epf && amt != null && amt > 0) {
+          final month = InvestmentParser.epfMonth(message.body);
+          if (month != null) {
+            await holdings.recordNpsContribution(
+              NpsContributionEntry(
+                identifier: h.identifier,
+                name: h.name,
+                amountMinor: amt,
+                at: message.receivedAt,
+                key: 'epf|${h.identifier}|$month|$amt',
+                month: month,
+                receivedAt: message.receivedAt,
+                kind: pf.HoldingKind.epf,
+                ledgerOnly: true,
+              ),
+            );
+          }
+        }
       }
     }
     // FR-13-19, FR-15-13: a lender's or bank's status message (loan
@@ -317,10 +338,15 @@ class IngestMessage {
     final fresh = await holdings.recordNpsContribution(
       NpsContributionEntry(
         identifier: c.identifier,
-        name: InvestmentParser.npsName(c.pranLast4, c.tier),
+        name: c.holdingName,
         amountMinor: c.amountMinor,
         at: at,
         key: c.key,
+        month: c.month,
+        receivedAt: message.receivedAt,
+        kind: c.scheme == PensionScheme.ssy
+            ? pf.HoldingKind.ppf
+            : pf.HoldingKind.nps,
       ),
     );
     if (!fresh) return false;

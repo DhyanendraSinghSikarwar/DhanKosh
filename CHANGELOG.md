@@ -5,6 +5,7 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 ## [Unreleased]
 
 ### Added
+- NPS, APY, Sukanya Samriddhi and EPF contributions read from SMS are listed month by month with a total in the holding. A total you type in is kept, and later messages are added on top.
 - Shake to hide (Security & privacy): shake the phone to hide or show amounts. Off by default.
 - Backups now also carry merchant names you set, payees not counted, low-balance alerts and which way transfers moved.
 

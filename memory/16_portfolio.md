@@ -6,7 +6,7 @@
 | Status | In progress (Phase 3: data/domain layer and Portfolio tab UI done: net worth hero, history chart, split-by-account bar, allocation donut with class filter, holdings with sparklines, Loans section, maturity calendar, layout-driven sections, exclusions; shortcut row, SIP list, investment transactions, as-of dates and optional AMFI NAV refresh done; 36-month history estimate in the domain with providers; Portfolio chart use and statement link pending) |
 | Priority | P1 |
 | Phase | 3 |
-| Last Updated | 2026-10-31 |
+| Last Updated | 2026-12-14 |
 
 ## 1. Description
 
@@ -225,6 +225,7 @@ Fold adoption ([ADR-0010](../docs/adr/0010-fold-ideas-adoption-rules.md)). XIRR 
 - FR-16-42: The net worth card keeps the line and 1M/6M/1Y/3Y/All ranges and adds a summary row: Investments, Bank, Loans (negative). Net worth follows the global Book (`bookNetWorthProvider`: personal leaves out business accounts, business only business); holdings carry no book so they are not filtered. The title shows the book tag when Book is not Personal. Every amount respects hide-amounts.
 - FR-16-43: `HoldingKind.sukanya` is a new kind stored as text (no schema change). The Add/Edit holding sheet lists every kind, so every class can be created by hand; Sukanya is manual-entry only.
 - FR-16-44: A news button (newspaper icon, unread dot until the news screen was opened this session) in the app bar opens `/news` ([31_news_support_updates.md](31_news_support_updates.md)). Edit sections and Include in net worth moved into the overflow menu (`portfolio-more`).
+- FR-16-45: Pension and small-savings contributions read from SMS or mail are kept one by one and shown in the holding sheet as "Contributions by month" with a total: NPS (Protean/NSDL, KFintech, CAMS, "PRAN XX1156: Units for (SEP-2026) contribution of Rs.9409.00 credited with NAV of 12/10/26"; the month is the one named, else the credit month), APY (holding `APY:<last4>`), Sukanya Samriddhi deposits (`SSY:<last4>`, listed as PPF-type) and EPF (the monthly contribution of the passbook message, listed only; the passbook balance sets the value). A total typed in by hand (edit the holding) is the starting point: messages that arrived after it are added on top, older ones found on a later scan are not added again. The same contribution by SMS and mail counts once.
 - FR-16-40: The net worth history shall be estimated for the last 36 month ends: each liquid account group's balance now minus its signed effects after that day, plus holdings stated by then; liabilities use the latest recorded point; a recorded point on the day wins; reconstructed points are flagged estimated.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
@@ -522,3 +523,4 @@ FR-16-40 done in the domain: `estimateWorthHistory` (pure, `net_worth_estimate.d
 | 2026-10-27 | Layout-driven sections, split-by-account bar, allocation donut with filter, holding sparklines, Loans section, maturity calendar by month (FR-16-27..32) | Kotlin parity |
 | 2026-10-27 | 36-month net worth history estimate, domain and providers (FR-16-40) | Kotlin parity |
 | 2026-10-31 | Portfolio matched to approved mock: full-width Net worth card with estimate-backed line, range pill tabs and axes; title row with news button and overflow menu replacing the action row; Allocation, Holdings, class cards, Loans and cards retitled with SectionLabel; mint `+` FAB without hero tag | Approved mock review |
+| 2026-12-14 | FR-16-45 contributions by month for NPS, APY, SSY and EPF; manual total takes later messages | Owner request |

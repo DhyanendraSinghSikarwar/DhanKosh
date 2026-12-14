@@ -140,7 +140,7 @@ void main() {
     await teardownApp(t);
   });
 
-  testWidgets('every value carries an as-of date (FR-16-25)', (t) async {
+  testWidgets('every value carries an as-of date (FR-16-45)', (t) async {
     await t.runAsync(() async {
       await env.settings.write(SettingKeys.hideAmounts, false);
       await holdings.addManual(
@@ -163,7 +163,7 @@ void main() {
     await teardownApp(t);
   });
 
-  testWidgets('investment list: buys, redemptions, dividends (FR-16-25)',
+  testWidgets('investment list: buys, redemptions, dividends (FR-16-45)',
       (t) async {
     await t.runAsync(() async {
       await env.settings.write(SettingKeys.hideAmounts, false);

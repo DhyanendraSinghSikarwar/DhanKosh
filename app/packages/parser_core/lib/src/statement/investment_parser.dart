@@ -8,13 +8,36 @@ import 'package:parser_core/src/text/text_normalizer.dart';
 import 'package:parser_core/src/util/civil.dart';
 import 'package:parser_core/src/util/strings.dart';
 
+/// The pension and small-savings schemes whose contributions are read.
+enum PensionScheme { nps, apy, ssy }
+
 /// One NPS contribution credited to a PRAN, from a CRA's SMS or email
 /// ("Contribution of Rs.5000 for PRAN XXXX1234 credited").
 class NpsContribution {
   /// Creates a contribution.
-  const NpsContribution(this.pranLast4, this.tier, this.amountMinor, this.date);
+  const NpsContribution(
+    this.pranLast4,
+    this.tier,
+    this.amountMinor,
+    this.date, {
+    this.scheme = PensionScheme.nps,
+    this.period,
+  });
 
-  /// Last four digits of the PRAN.
+  /// Which scheme it is for: NPS, Atal Pension Yojana or Sukanya Samriddhi.
+  final PensionScheme scheme;
+
+  /// The month it is for, `2026-09`, when the message names one ("(SEP-2026)
+  /// contribution"); null means the month it was credited in.
+  final String? period;
+
+  /// The month the contribution counts for: [period] or the credit month.
+  String get month =>
+      period ??
+      '${date.year.toString().padLeft(4, '0')}-'
+          '${date.month.toString().padLeft(2, '0')}';
+
+  /// Last four digits of the PRAN (or of the Sukanya account).
   final String pranLast4;
 
   /// 1 for Tier I, 2 for Tier II.
@@ -28,11 +51,22 @@ class NpsContribution {
 
   /// The NPS holding this contribution adds to: "NPS:1234" (Tier I) or
   /// "NPS:1234:T2".
-  String get identifier => InvestmentParser.npsIdentifier(pranLast4, tier);
+  String get identifier => switch (scheme) {
+        PensionScheme.nps => InvestmentParser.npsIdentifier(pranLast4, tier),
+        PensionScheme.apy => 'APY:$pranLast4',
+        PensionScheme.ssy => 'SSY:$pranLast4',
+      };
+
+  /// Name shown for the holding.
+  String get holdingName => switch (scheme) {
+        PensionScheme.nps => InvestmentParser.npsName(pranLast4, tier),
+        PensionScheme.apy => 'APY ••$pranLast4',
+        PensionScheme.ssy => 'Sukanya Samriddhi ••$pranLast4',
+      };
 
   /// Stable key, so the same contribution read twice (SMS and email, or a
   /// rescan) counts once.
-  String get key => 'nps|$pranLast4|$tier|$date|$amountMinor';
+  String get key => '${scheme.name}|$pranLast4|$tier|$date|$amountMinor|$month';
 }
 
 /// Investment balances that arrive by SMS, such as EPFO's passbook balance and
@@ -43,7 +77,8 @@ class NpsContribution {
 abstract final class InvestmentParser {
   static const _amt = r'([\d,]+(?:\.\d{1,2})?)';
   static final RegExp _epfBalance = rx(
-    r'passbook\s+balance\s+against\s+(\S+?)\s+is\s+INR\s*' + _amt,
+    r'passbook\s+balance\s+against\s+(\S+?(?:\s+\d{2,}){0,4})\s+is\s+INR\s*' +
+        _amt,
   );
   static final RegExp _epfContribution = rx(
     r'\bcontribution\s+of\s+INR\s*' +
@@ -80,7 +115,7 @@ abstract final class InvestmentParser {
   );
   static final RegExp _amount = rx(r'\bINR\s*' + _amt);
   static final RegExp _dateOn = rx(
-    r'\b(?:on|dated|date)\s*:?\s*(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2}[\s-][A-Za-z]{3,9}[\s,-]+\d{2,4})',
+    r'\b(?:on|dated|date|NAV\s+of)\s*:?\s*(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2}[\s-][A-Za-z]{3,9}[\s,-]+\d{2,4})',
   );
 
   /// CRA and regulator SMS headers without "NPS" in them: Protean (NSDL),
@@ -143,7 +178,7 @@ abstract final class InvestmentParser {
   static HoldingSnapshot? _epf(String text, int timestamp) {
     final m = _epfBalance.firstMatch(text);
     if (m == null) return null;
-    final member = epfMemberKey(trimChars(grp(m, 1), '.,'));
+    final member = epfMemberKey(trimChars(grp(m, 1), '.,').replaceAll(' ', ''));
     final value = Money.parse(grp(m, 2))?.minor;
     if (value == null) return null;
     return HoldingSnapshot(
@@ -156,6 +191,24 @@ abstract final class InvestmentParser {
       asOf: timestamp,
       contributionMinor: _epfContributionOf(text),
     );
+  }
+
+  static final RegExp _epfMonth = rx(
+    r'\b(?:for\s+(?:the\s+)?(?:due\s+)?(?:month\s+)?)(\d{1,2})[/-](\d{4})\b',
+  );
+
+  /// The month an EPF passbook SMS or mail says its contribution is for
+  /// ("for due month 09/2026"), as `2026-09`, or null.
+  static String? epfMonth(String body) {
+    final text = TextNormalizer.normalize(body);
+    final m = _epfMonth.firstMatch(text);
+    if (m != null) {
+      final mm = int.tryParse(grp(m, 1));
+      if (mm != null && mm >= 1 && mm <= 12) {
+        return '${grp(m, 2)}-${mm.toString().padLeft(2, '0')}';
+      }
+    }
+    return _periodOf(text);
   }
 
   static int? _epfContributionOf(String text) {
@@ -208,13 +261,19 @@ abstract final class InvestmentParser {
     ParserConfig config = const ParserConfig(),
   }) {
     final text = TextNormalizer.normalize(body);
-    if (!_npsContext.hasMatch(text) ||
+    final ssy = _ssyContext.hasMatch(text);
+    final apy = !ssy && _apyContext.hasMatch(text) && _pran.hasMatch(text);
+    if (ssy) {
+      if (!_ssyDeposit.hasMatch(text) || _notDone.hasMatch(text)) return null;
+    } else if (!_npsContext.hasMatch(text) && !apy ||
         !_contribution.hasMatch(text) ||
         !_contributionDone.hasMatch(text)) {
       return null;
     }
-    if (_notDone.hasMatch(text) || _holdingWords.hasMatch(text)) return null;
-    final p = _pran.firstMatch(text);
+    if (_notDone.hasMatch(text) || (!ssy && _holdingWords.hasMatch(text))) {
+      return null;
+    }
+    final p = ssy ? _ssyAccount.firstMatch(text) : _pran.firstMatch(text);
     if (p == null) return null;
     final am = _amount.firstMatch(text);
     final amount = am == null ? null : Money.parse(grp(am, 1))?.minor;
@@ -232,7 +291,40 @@ abstract final class InvestmentParser {
       _tierTwo.hasMatch(text) ? 2 : 1,
       amount,
       date ?? received,
+      scheme: ssy
+          ? PensionScheme.ssy
+          : apy
+              ? PensionScheme.apy
+              : PensionScheme.nps,
+      period: _periodOf(text),
     );
+  }
+
+  static final RegExp _apyContext = rx(r'\bAPY\b|atal\s+pension');
+  static final RegExp _ssyContext = rx(r'sukanya|\bSSY\b|\bSSA\b|samriddhi');
+  static final RegExp _ssyAccount = rx(
+    r'(?:a/c|account|acct)\s*(?:no\.?|number)?\s*[:\-]?\s*[x*]*(\d{4})\b',
+  );
+  static final RegExp _ssyDeposit =
+      rx(r'\bdeposit(?:ed)?\b|\bcontribution\b|\bcredited\b');
+  static final RegExp _periodParen = rx(
+    r'\(\s*([A-Za-z]{3,9})[-/\s]+(\d{4})\s*\)',
+  );
+  static final RegExp _periodFor = rx(
+    r'\bfor\s+(?:the\s+month\s+of\s+)?([A-Za-z]{3,9})[-/\s,]+(\d{4})\b',
+  );
+  static const _monthNames = [
+    'jan', 'feb', 'mar', 'apr', 'may', 'jun', //
+    'jul', 'aug', 'sep', 'oct', 'nov', 'dec',
+  ];
+
+  /// `2026-09` from "SEP-2026" or "September 2026", or null.
+  static String? _periodOf(String text) {
+    final m = _periodParen.firstMatch(text) ?? _periodFor.firstMatch(text);
+    if (m == null) return null;
+    final i = _monthNames.indexOf(grp(m, 1).toLowerCase().substring(0, 3));
+    if (i < 0) return null;
+    return '${grp(m, 2)}-${(i + 1).toString().padLeft(2, '0')}';
   }
 
   /// "NPS:1234" for Tier I, "NPS:1234:T2" for Tier II.

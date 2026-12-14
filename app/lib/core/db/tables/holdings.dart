@@ -29,3 +29,22 @@ class Holdings extends Table {
   IntColumn get previousValueMinor => integer().nullable()();
   IntColumn get previousAsOf => integer().nullable()();
 }
+
+/// One contribution to a pension or small-savings holding, kept so totals can
+/// be shown month by month (FR-16-45). `month` is the month it is for
+/// (`2026-09`).
+@DataClassName('HoldingContributionRow')
+class HoldingContributions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// Holding identifier: `NPS:1234`, `NPS:1234:T2`, `APY:5566`, `SSY:4321`.
+  TextColumn get identifier => text()();
+  TextColumn get month => text()();
+  IntColumn get amountMinor => integer()();
+
+  /// Epoch ms the contribution was credited.
+  IntColumn get at => integer()();
+
+  /// Dedup key; the same contribution by SMS and mail is stored once.
+  TextColumn get claimKey => text().unique()();
+}

@@ -75,6 +75,7 @@ part 'app_database.g.dart';
     People,
     PersonEntries,
     TxParts,
+    HoldingContributions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -82,7 +83,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -178,6 +179,7 @@ class AppDatabase extends _$AppDatabase {
           if (from < 16) {
             await m.addColumn(transactions, transactions.transferDir);
           }
+          if (from < 17) await m.createTable(holdingContributions);
           // v12 -> v13: recurring.auto_post (ADR-0013). Additive.
           // The table is created whole for databases older than v4.
           if (from >= 4 && from < 13) {

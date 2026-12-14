@@ -274,17 +274,99 @@ class HoldingRepositoryImpl implements HoldingRepository {
         return true;
       });
 
+  static String _monthOf(int ms) {
+    final d = DateTime.fromMillisecondsSinceEpoch(ms + 19800000, isUtc: true);
+    return '${d.year.toString().padLeft(4, '0')}-'
+        '${d.month.toString().padLeft(2, '0')}';
+  }
+
+  Future<void> _storeContribution(
+    String identifier,
+    String month,
+    int amountMinor,
+    int at,
+    String key,
+  ) =>
+      _db.into(_db.holdingContributions).insert(
+            HoldingContributionsCompanion.insert(
+              identifier: identifier,
+              month: month,
+              amountMinor: amountMinor,
+              at: at,
+              claimKey: key,
+            ),
+            mode: InsertMode.insertOrIgnore,
+          );
+
+  @override
+  Future<List<({String month, int totalMinor, int count})>> contributionMonths(
+    String identifier,
+  ) async {
+    final rows = await (_db.select(_db.holdingContributions)
+          ..where((t) => t.identifier.equals(identifier)))
+        .get();
+    final by = <String, (int, int)>{};
+    for (final r in rows) {
+      final v = by[r.month] ?? (0, 0);
+      by[r.month] = (v.$1 + r.amountMinor, v.$2 + 1);
+    }
+    return [
+      for (final e
+          in by.entries.toList()..sort((a, b) => b.key.compareTo(a.key)))
+        (month: e.key, totalMinor: e.value.$1, count: e.value.$2),
+    ];
+  }
+
+  @override
+  Future<List<ContributionRecord>> allContributions() async => [
+        for (final r in await _db.select(_db.holdingContributions).get())
+          ContributionRecord(
+            identifier: r.identifier,
+            month: r.month,
+            amountMinor: r.amountMinor,
+            at: r.at,
+            key: r.claimKey,
+          ),
+      ];
+
+  @override
+  Future<int> restoreContributions(List<ContributionRecord> rows) async {
+    var n = 0;
+    for (final r in rows) {
+      final id = await _db.into(_db.holdingContributions).insert(
+            HoldingContributionsCompanion.insert(
+              identifier: r.identifier,
+              month: r.month,
+              amountMinor: r.amountMinor,
+              at: r.at,
+              claimKey: r.key,
+            ),
+            mode: InsertMode.insertOrIgnore,
+          );
+      if (id > 0) n++;
+    }
+    return n;
+  }
+
   @override
   Future<bool> recordNpsContribution(NpsContributionEntry c) =>
       _db.transaction(() async {
         if (!await _claim([c.key])) return false;
+        await _storeContribution(
+          c.identifier,
+          c.month ?? _monthOf(c.at),
+          c.amountMinor,
+          c.at,
+          c.key,
+        );
+        if (c.ledgerOnly) return true;
         final existing = (await _all())
             .where((h) => h.identifier == c.identifier)
             .firstOrNull;
         if (existing == null) {
           await _db.into(_db.holdings).insert(
                 HoldingsCompanion.insert(
-                  kind: enumToDb(HoldingKind.nps),
+                  kind: enumToDb(c.kind),
                   name: c.name,
                   identifier: c.identifier,
                   valueMinor: Value(c.amountMinor),
@@ -300,7 +382,13 @@ class HoldingRepositoryImpl implements HoldingRepository {
             (existing.asOf ?? 0) >= c.at) {
           return false;
         }
-        final newer = c.at > (existing.asOf ?? 0);
+        // A statement counts by the date it is as of; otherwise by when the
+        // message arrived, so a total typed in by hand today already holds
+        // older contributions and takes every later message on top.
+        final basis = existing.source == HoldingSource.statement
+            ? c.at
+            : (c.receivedAt ?? c.at);
+        final newer = basis > (existing.asOf ?? 0);
         await (_db.update(_db.holdings)..where((t) => t.id.equals(existing.id)))
             .write(
           HoldingsCompanion(

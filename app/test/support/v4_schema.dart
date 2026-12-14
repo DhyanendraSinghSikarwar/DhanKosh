@@ -102,5 +102,10 @@ Future<void> dropV15(AppDatabase db) async {
 }
 
 Future<void> dropV16(AppDatabase db) async {
+  await dropV17(db);
   await db.customStatement('ALTER TABLE transactions DROP COLUMN transfer_dir');
+}
+
+Future<void> dropV17(AppDatabase db) async {
+  await db.customStatement('DROP TABLE holding_contributions');
 }

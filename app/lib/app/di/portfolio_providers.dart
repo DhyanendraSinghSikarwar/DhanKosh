@@ -98,7 +98,7 @@ Stream<List<MaturityItem>> maturities(Ref ref) async* {
 Stream<List<MfOrderEntry>> mfOrders(Ref ref) =>
     ref.watch(holdingRepositoryProvider).watchMfOrders();
 
-/// Latest investment rows: buys, redemptions, dividends (FR-16-25).
+/// Latest investment rows: buys, redemptions, dividends (FR-16-45).
 @riverpod
 Stream<List<LedgerTx>> investmentTxs(Ref ref) {
   final repo = ref.watch(transactionRepositoryProvider);

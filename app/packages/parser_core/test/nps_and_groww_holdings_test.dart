@@ -7,6 +7,7 @@ import 'support/corpus.dart';
 import 'support/statement_support.dart';
 
 void main() {
+  npsMonthlyTests();
   const parser = StatementParser();
 
   test('CRA senders are routed to the investment parser', () {
@@ -218,6 +219,68 @@ void main() {
     expect(
       ParserRegistry.isStatementSubject('NPS contribution credited'),
       isTrue,
+    );
+  });
+}
+
+void npsMonthlyTests() {
+  test('EPFO balance against a spaced UAN and its contribution month', () {
+    final t = DateTime.utc(2026, 10, 13).millisecondsSinceEpoch;
+    const body = 'Dear Member, your passbook balance against UAN 1012 3456 '
+        '7890 is INR 4,52,300. Contribution of INR 3,600 for due month '
+        '09/2026 has been received. -EPFO';
+    final h = InvestmentParser.parse(body, 'VM-EPFOHO', t)!;
+    expect(h.kind, HoldingKind.epf);
+    expect(h.valueMinor, 45230000);
+    expect(h.contributionMinor, 360000);
+    expect(InvestmentParser.epfMonth(body), '2026-09');
+  });
+
+  final at = DateTime.utc(2026, 10, 13).millisecondsSinceEpoch;
+
+  test(
+      'Protean "Units for (SEP-2026) contribution" gives amount, month, '
+      'date', () {
+    final c = InvestmentParser.npsContribution(
+      'PRAN XX1156: Units for (SEP-2026) contribution of Rs.9409.00 credited '
+      'with NAV of 12/10/26 -Protean',
+      at,
+    )!;
+    expect(c.identifier, 'NPS:1156');
+    expect(c.amountMinor, 940900);
+    expect(c.month, '2026-09');
+    expect(c.date.toString(), contains('2026-10-12'));
+  });
+
+  test('without a named month the credit month counts', () {
+    final c = InvestmentParser.npsContribution(
+      'Contribution of Rs.5000.00 for PRAN XXXX1234 has been credited on '
+      '05-10-2026. -NPSCRA',
+      at,
+    )!;
+    expect(c.month, '2026-10');
+  });
+
+  test('APY and Sukanya Samriddhi deposits are read as their own holdings', () {
+    final apy = InvestmentParser.npsContribution(
+      'APY contribution of Rs.210.00 for PRAN XXXX5566 credited on 01-10-26.',
+      at,
+    )!;
+    expect(apy.identifier, 'APY:5566');
+    expect(apy.holdingName, 'APY ••5566');
+    final ssy = InvestmentParser.npsContribution(
+      'Deposit of Rs.5000.00 credited to your Sukanya Samriddhi A/c XXXX4321 '
+      'on 05-10-26.',
+      at,
+    )!;
+    expect(ssy.identifier, 'SSY:4321');
+    expect(ssy.amountMinor, 500000);
+    expect(
+      InvestmentParser.npsContribution(
+        'Your Sukanya Samriddhi A/c XXXX4321 balance is Rs 1,20,000.',
+        at,
+      ),
+      isNull,
     );
   });
 }

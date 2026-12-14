@@ -238,4 +238,119 @@ void main() {
       expect(await stored(), 115570);
     });
   });
+
+  // FR-16-45: pension contributions added up by month.
+  group('contributions by month', () {
+    const protean = 'PRAN XX1156: Units for (SEP-2026) contribution of '
+        'Rs.9409.00 credited with NAV of 12/10/26 -Protean';
+
+    InboxSms at(
+      String body,
+      DateTime when, {
+      String sender = 'VM-PROTEN-S',
+    }) =>
+        InboxSms(
+          sender: sender,
+          body: body,
+          receivedAt: when.millisecondsSinceEpoch,
+          sentAt: when.millisecondsSinceEpoch,
+        );
+
+    test('the Protean message adds to the NPS holding under its month',
+        () async {
+      await ingest.detail(at(protean, DateTime(2026, 10, 13, 9)));
+      await ingest.detail(
+        at(
+          'PRAN XX1156: Units for (OCT-2026) contribution of Rs.9409.00 '
+          'credited with NAV of 12/11/26 -Protean',
+          DateTime(2026, 11, 13, 9),
+        ),
+      );
+      final h = (await holdings.list()).single;
+      expect(h.identifier, 'NPS:1156');
+      expect(h.investedMinor, 1881800);
+      final m = await holdings.contributionMonths('NPS:1156');
+      expect(m.map((e) => (e.month, e.totalMinor)), [
+        ('2026-10', 940900),
+        ('2026-09', 940900),
+      ]);
+    });
+
+    test('the same message again, or by mail, counts once', () async {
+      await ingest.detail(at(protean, DateTime(2026, 10, 13, 9)));
+      await ingest.detail(at(protean, DateTime(2026, 10, 13, 9)));
+      await ingest.detail(
+        at(protean, DateTime(2026, 10, 13, 10)),
+        source: Source.email,
+      );
+      expect((await holdings.contributionMonths('NPS:1156')).single.count, 1);
+      expect((await holdings.list()).single.investedMinor, 940900);
+    });
+
+    test(
+        'a total typed in by hand takes later messages on top, not older '
+        'ones again', () async {
+      await ingest.detail(at(protean, DateTime(2026, 10, 13, 9)));
+      final h = (await holdings.list()).single;
+      // Typed on 20 Oct: the real balance is 3,00,000.
+      await holdings.edit(
+        h.id,
+        kind: h.kind,
+        name: h.name,
+        valueMinor: 30000000,
+        at: DateTime(2026, 10, 20).millisecondsSinceEpoch,
+        investedMinor: 25000000,
+      );
+      // An older message found on a rescan is already inside the total.
+      await ingest.detail(
+        at(
+          'PRAN XX1156: Units for (AUG-2026) contribution of Rs.9409.00 '
+          'credited with NAV of 12/09/26 -Protean',
+          DateTime(2026, 9, 13, 9),
+        ),
+      );
+      expect((await holdings.list()).single.valueMinor, 30000000);
+      // A message after the edit is added on top, though its NAV date is
+      // earlier than the edit.
+      await ingest.detail(
+        at(
+          'PRAN XX1156: Units for (OCT-2026) contribution of Rs.9409.00 '
+          'credited with NAV of 19/10/26 -Protean',
+          DateTime(2026, 10, 21, 9),
+        ),
+      );
+      expect((await holdings.list()).single.valueMinor, 30940900);
+    });
+
+    test('an EPF passbook message lists its month without adding twice',
+        () async {
+      await ingest.detail(
+        at(
+          'Dear Member, your passbook balance against PBKDN00000000012345 is '
+          'Rs.1,52,300/-. Contribution of Rs.3,600/- for due month 09/2026 '
+          'has been received. -EPFO',
+          DateTime(2026, 10, 13, 9),
+          sender: 'VM-EPFOHO',
+        ),
+      );
+      final h = (await holdings.list()).single;
+      expect(h.valueMinor, 15230000);
+      final m = await holdings.contributionMonths(h.identifier);
+      expect(m.single.month, '2026-09');
+      expect(m.single.totalMinor, 360000);
+    });
+
+    test('a Sukanya Samriddhi deposit is its own holding', () async {
+      await ingest.detail(
+        at(
+          'Deposit of Rs.5000.00 credited to your Sukanya Samriddhi A/c '
+          'XXXX4321 on 05-10-26.',
+          DateTime(2026, 10, 6, 9),
+        ),
+      );
+      final h = (await holdings.list()).single;
+      expect(h.identifier, 'SSY:4321');
+      expect(h.name, 'Sukanya Samriddhi ••4321');
+    });
+  });
 }
