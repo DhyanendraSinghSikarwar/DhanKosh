@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/analytics/domain/analytics_math.dart';
 import 'package:hisaab/features/analytics/domain/ledger_math.dart';
 import 'package:hisaab/features/analytics/presentation/analytics_cards.dart';
@@ -10,6 +10,7 @@ import 'package:hisaab/shared/widgets/charts/chart_style.dart';
 import 'package:hisaab/shared/widgets/charts/line_chart_view.dart';
 import 'package:hisaab/shared/widgets/charts/pill_segment.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Total spent: big figure, transaction count, daily average and the
 /// month-end forecast (FR-18-03).
@@ -81,7 +82,7 @@ class TotalSpentCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  '$txCount txns',
+                  t('{txCount} txns', args: {'txCount': txCount}),
                   style: TextStyle(
                     color: scheme.onPrimaryContainer,
                     fontSize: 12,

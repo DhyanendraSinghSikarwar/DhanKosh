@@ -1,3 +1,4 @@
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/tax_centre/domain/tax_plan.dart';
 import 'package:hisaab/features/tax_centre/domain/tax_rules.dart';
 import 'package:hisaab/shared/report/report_document.dart';
@@ -21,7 +22,7 @@ abstract final class TaxReportBuilder {
       for (final i in plan.deductions.items80D) [i.label, m(i.amountMinor)],
     ];
     return ReportDocument(
-      title: 'DhanKosh tax estimate',
+      title: t('DhanKosh tax estimate'),
       subtitle: plan.fyLabel,
       fileStem: plan.period == TaxPeriod.last12
           ? 'DhanKosh-tax-estimate-last-12-months'

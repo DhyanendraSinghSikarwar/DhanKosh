@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/groups_people_providers.dart';
 import 'package:hisaab/core/money/money_formatter.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/people_split/domain/people.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// "Split with people" for one payment (FR-40-03): pick people, share equally
 /// or by amount; each share becomes money that person owes you.
@@ -110,7 +111,7 @@ class _SplitSheetState extends State<_SplitSheet> {
     final shares = _shares..removeWhere((_, v) => v <= 0);
     await widget.repo.split(
       transactionId: widget.tx.id,
-      label: 'Split: ${widget.tx.title}',
+      label: t('Split: {title}', args: {'title': widget.tx.title}),
       shares: shares,
     );
     if (mounted) Navigator.pop(context);

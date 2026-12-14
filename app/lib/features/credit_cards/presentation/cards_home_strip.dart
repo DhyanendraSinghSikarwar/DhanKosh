@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/home_cards_providers.dart';
@@ -9,8 +9,9 @@ import 'package:hisaab/features/credit_cards/presentation/card_limit_bar.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
-import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/card_badge.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Home Credit cards card: total due and a row per card of the shared Book
 /// with due amount, due date and a limit-used bar. A row opens the card
@@ -73,8 +74,7 @@ class _CardsHomeStripState extends ConsumerState<CardsHomeStrip> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Read from your latest statements. Open a card to see '
-                'unbilled spends and edit anything that looks off.',
+                t('Read from your latest statements. Open a card to see unbilled spends and edit anything that looks off.'),
                 style: MockText.small(context),
               ),
             ),
@@ -118,8 +118,11 @@ class _CardRow extends ConsumerWidget {
         'No dues',
       if (limit != null) 'limit ${cardCompact(limit, masked: masked)}',
     ].join(' · ');
+    final tap = cardTapColors(context, bankColor(c.bankName));
     return InkWell(
       key: Key('home_card_${c.id}'),
+      splashColor: tap.splash,
+      highlightColor: tap.highlight,
       onTap: () => context.push('/cards/${c.id}'),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -133,7 +136,10 @@ class _CardRow extends ConsumerWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const IconBadge(AppIcons.cards),
+                CardBadge(
+                  bankName: c.bankName,
+                  network: c.network?.name,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

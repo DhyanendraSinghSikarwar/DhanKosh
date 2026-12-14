@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/home_composition_providers.dart';
@@ -8,6 +8,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Upcoming in 7 days: bills, EMIs, insurance, card dues (FR-17-09); More
 /// opens the month calendar (FR-17-43).

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/history_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
@@ -6,6 +6,7 @@ import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:hisaab/features/settings_data_sources/domain/usecases/change_history_days.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Saved "History to read" window in days.
 final StreamProvider<int> historyDaysProvider = StreamProvider.autoDispose<int>(
@@ -50,7 +51,7 @@ class _HistoryDaysCardState extends ConsumerState<HistoryDaysCard> {
                 child: Text(t('History to read'), style: text.titleMedium),
               ),
               Text(
-                '$shown days',
+                t('{shown} days', args: {'shown': shown}),
                 key: const Key('history-days'),
                 style: text.labelLarge,
               ),

@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/app/theme/semantic_colors.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/transactions_ledger/domain/day_groups.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Expenses / Income / Net card for the rows shown; the (i) opens the
 /// cash-basis note (FR-08-01, FR-20-18).
@@ -129,24 +131,36 @@ class _LedgerSummaryStripState extends State<LedgerSummaryStrip> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Expenses exclude card purchases, include card bill '
-                    'payments',
+                    t('Expenses exclude card purchases, include card bill payments'),
                     key: const Key('sum_basis'),
                     style: theme.textTheme.bodySmall,
                   ),
                   if (summary.cardMinor > 0) ...[
                     const SizedBox(height: 4),
                     Text(
-                      'Card purchases '
-                      '${formatAmount(summary.cardMinor, masked: widget.masked, paise: false)}'
-                      ' · not in Expenses',
+                      t(
+                        'Card purchases {v} · not in Expenses',
+                        args: {
+                          'v': formatAmount(
+                            summary.cardMinor,
+                            masked: widget.masked,
+                            paise: false,
+                          ),
+                        },
+                      ),
                       key: const Key('sum_card'),
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
                   const SizedBox(height: 4),
                   Text(
-                    '${widget.count} transactions · ${widget.periodLabel}',
+                    t(
+                      '{count} transactions · {periodLabel}',
+                      args: {
+                        'count': widget.count,
+                        'periodLabel': widget.periodLabel,
+                      },
+                    ),
                     key: const Key('sum_caption'),
                     style: theme.textTheme.bodySmall,
                   ),

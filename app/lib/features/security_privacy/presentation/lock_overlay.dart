@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Opaque full-screen lock (FR-25-04). Shows no app content.
 class LockOverlay extends StatefulWidget {
@@ -80,7 +81,10 @@ class _LockOverlayState extends State<LockOverlay> {
             if (wait > 0) ...[
               const SizedBox(height: 8),
               Text(
-                'Too many attempts. Try again in $wait s',
+                t(
+                  'Too many attempts. Try again in {wait} s',
+                  args: {'wait': wait},
+                ),
                 key: const Key('lock-wait'),
               ),
             ],

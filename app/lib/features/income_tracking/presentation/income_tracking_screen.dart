@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/budget_providers.dart';
 import 'package:hisaab/app/theme/semantic_colors.dart';
@@ -9,6 +9,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Income and cash flow: income vs spend, saved, savings rate (F-11,
 /// FR-11-05, FR-11-06, FR-11-07, FR-11-09). Route `/income`.
@@ -75,7 +76,7 @@ class IncomeTrackingScreen extends ConsumerWidget {
               child: EmptyState(
                 icon: Icons.trending_up,
                 title: t('No income yet'),
-                hint: 'Credits from your bank show up here.',
+                hint: t('Credits from your bank show up here.'),
               ),
             )
           else ...[
@@ -106,7 +107,7 @@ class IncomeTrackingScreen extends ConsumerWidget {
                   ),
                   if (best != null)
                     Text(
-                      'Best in $best months',
+                      t('Best in {best} months', args: {'best': best}),
                       key: const Key('income_best'),
                       style: theme.textTheme.bodySmall,
                     ),

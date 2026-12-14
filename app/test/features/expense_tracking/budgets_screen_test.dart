@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/features/dashboard_home/presentation/dashboard_home_screen.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/features/expense_tracking/presentation/budget_widgets.dar
 import 'package:hisaab/features/expense_tracking/presentation/expense_tracking_screen.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:hisaab/features/theming_customisation/domain/section_layout.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 import '../../support/parsed.dart';

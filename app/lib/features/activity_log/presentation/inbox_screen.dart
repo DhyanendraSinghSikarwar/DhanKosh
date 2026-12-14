@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/home_composition_providers.dart';
@@ -11,6 +11,7 @@ import 'package:hisaab/features/dashboard_home/domain/home_attention.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// The bell's Notifications (FR-22-19): only what needs attention and what went wrong.
 /// Counts of messages read and sync times are not here; they stay in the

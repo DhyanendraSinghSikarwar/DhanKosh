@@ -1,9 +1,10 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart';
 import 'package:hisaab/features/portfolio/presentation/compact_money.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 const _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //

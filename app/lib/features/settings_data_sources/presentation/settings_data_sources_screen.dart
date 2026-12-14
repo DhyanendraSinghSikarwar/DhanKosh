@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/portfolio_providers.dart';
@@ -15,6 +15,7 @@ import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/profile_avatar.dart';
 import 'package:hisaab/shared/widgets/settings_row.dart';
 import 'package:hisaab/shared/widgets/settings_section.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// More tab: data sources, privacy and developer tools (F-26).
 class SettingsDataSourcesScreen extends ConsumerWidget {

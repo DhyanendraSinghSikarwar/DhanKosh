@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/layout_providers.dart';
@@ -21,6 +21,7 @@ import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Home: greeting, month spent/income, review notice, recent, accounts
 /// (F-17, Phase 1 subset of FR-17-01..03, 06, 12, 14, 19).
@@ -175,7 +176,7 @@ class _EmptyHome extends StatelessWidget {
               EmptyState(
                 icon: Icons.account_balance_wallet_outlined,
                 title: t('No transactions yet'),
-                hint: 'Read your bank SMS to get started.',
+                hint: t('Read your bank SMS to get started.'),
               ),
               FilledButton(
                 key: const Key('home_scan_sms'),

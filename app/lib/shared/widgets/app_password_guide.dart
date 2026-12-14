@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/email_ingestion/domain/entities/email_account.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Short numbered steps to create an app password for [provider] (FR-03-07).
 class AppPasswordGuide extends StatelessWidget {

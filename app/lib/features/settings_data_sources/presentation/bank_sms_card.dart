@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
@@ -9,6 +9,7 @@ import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:hisaab/features/settings_data_sources/presentation/settings_providers.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/sms_permission_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Data source "Bank SMS": status, toggle, scan now and last scan
 /// (FR-26-03, FR-02-15).

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
@@ -18,6 +18,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart' hide Money;
 
 /// Messages that look like payments but matched no bank format: Add opens the
@@ -105,7 +106,7 @@ class _State extends ConsumerState<UnrecognisedScreen> {
                 key: const Key('unrecognised_empty'),
                 icon: Icons.check_circle_outline,
                 title: t('All messages recognised'),
-                hint: 'Tap the search icon to look for missed ones.',
+                hint: t('Tap the search icon to look for missed ones.'),
               )
             : ListView(
                 padding: const EdgeInsets.all(16),
@@ -113,8 +114,7 @@ class _State extends ConsumerState<UnrecognisedScreen> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Text(
-                      'These look like payments, but no bank format matched. '
-                      'Nothing is added until you save.',
+                      t('These look like payments, but no bank format matched. Nothing is added until you save.'),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),

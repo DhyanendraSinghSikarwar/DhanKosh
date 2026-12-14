@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/cards_providers.dart';
 import 'package:hisaab/features/credit_cards/domain/card_insights.dart';
 import 'package:hisaab/features/credit_cards/presentation/card_due_format.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Under a card: this-cycle spend, late-payment risk and statement history
 /// (FR-14-18..22).

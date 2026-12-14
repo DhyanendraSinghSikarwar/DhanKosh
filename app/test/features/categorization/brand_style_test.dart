@@ -1,10 +1,11 @@
 // FR-09-34: brand logo and brand colour on transaction rows.
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/categorization/domain/brand_logos.dart';
 import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_tx_tile.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 import '../../support/fake_ledger.dart';
 

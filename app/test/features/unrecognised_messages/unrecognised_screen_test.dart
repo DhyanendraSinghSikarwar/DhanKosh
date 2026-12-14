@@ -1,6 +1,6 @@
 // F-38 screens: the queue, Add from a message, Learned senders
 // (FR-38-04, FR-38-07..09, FR-38-11). Every message is synthetic.
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +13,7 @@ import 'package:hisaab/features/unrecognised_messages/domain/usecases/add_from_u
 import 'package:hisaab/features/unrecognised_messages/presentation/learned_senders_screen.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_screen.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 import '../../support/fake_ledger.dart' show FakeAccountRepo;
 import '../../support/fake_unrecognised.dart';

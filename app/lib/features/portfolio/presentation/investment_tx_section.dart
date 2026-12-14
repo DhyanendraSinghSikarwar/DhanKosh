@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/investment_tx.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Investment transactions: buys, redemptions and dividends (FR-16-45).
 class InvestmentTxSection extends StatelessWidget {

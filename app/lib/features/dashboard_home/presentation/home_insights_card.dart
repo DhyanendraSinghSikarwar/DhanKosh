@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/analytics_providers.dart';
 import 'package:hisaab/features/analytics/domain/ledger_math.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Insights: notable changes and warnings as a swipeable carousel; dismissal
 /// lasts for the session only (FR-17-10, FR-17-21).

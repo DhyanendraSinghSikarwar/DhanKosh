@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Chart card: filled [AppCard] with a `SectionLabel` header, an optional
 /// (i) tip that opens a small note, and an optional trailing widget.

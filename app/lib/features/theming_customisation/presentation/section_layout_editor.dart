@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/layout_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/theming_customisation/domain/section_layout.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Show, hide and reorder the sections of one screen, with presets for Home
 /// (FR-28-15, FR-28-19). Shared by Customise and Home edit mode.

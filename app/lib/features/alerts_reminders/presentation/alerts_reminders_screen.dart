@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/alerts_providers.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
@@ -8,6 +8,7 @@ import 'package:hisaab/features/alerts_reminders/domain/alert_models.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Alerts settings: switches, budget percent and the OS permission state
 /// (FR-21-17, FR-21-18).
@@ -91,8 +92,7 @@ class _AlertsRemindersScreenState extends ConsumerState<AlertsRemindersScreen>
               ),
             ),
           Text(
-            'Only alerts that need action notify. The rest go to the '
-            'Activity log.',
+            t('Only alerts that need action notify. The rest go to the Activity log.'),
             key: const Key('alerts-copy'),
             style: text.bodySmall,
           ),
@@ -181,8 +181,7 @@ class _AlertsRemindersScreenState extends ConsumerState<AlertsRemindersScreen>
           const SizedBox(height: 12),
           Text(t('Budget alert at'), style: text.titleSmall),
           Text(
-            'Notified when a budget is used up. Earlier levels go to the '
-            'Activity log.',
+            t('Notified when a budget is used up. Earlier levels go to the Activity log.'),
             key: const Key('alerts-percent-help'),
             style: text.bodySmall,
           ),

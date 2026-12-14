@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/sip_providers.dart';
 import 'package:hisaab/core/money/money.dart';
@@ -6,6 +6,7 @@ import 'package:hisaab/core/money/money_formatter.dart';
 import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/recurring_transactions/domain/sip.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 

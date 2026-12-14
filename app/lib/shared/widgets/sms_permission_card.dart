@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// SMS access ask: rationale, or the restricted-settings guidance when Android
 /// refuses the prompt (FR-01-10, FR-01-11).

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/backup_providers.dart';
 import 'package:hisaab/features/backup_export/presentation/auto_backup_section.dart';
@@ -6,6 +6,7 @@ import 'package:hisaab/features/backup_export/presentation/encrypted_backup_sect
 import 'package:hisaab/features/backup_export/presentation/reports_section.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Backup & Export (F-24): CSV export and import.
 class BackupExportScreen extends ConsumerStatefulWidget {
@@ -62,9 +63,19 @@ class _State extends ConsumerState<BackupExportScreen> {
           builder: (c) => AlertDialog(
             title: Text(t('Import transactions?')),
             content: Text(
-              '${parsed.rows.length} rows to add'
-              '${parsed.badLines > 0 ? ', ${parsed.badLines} unreadable' : ''}.'
-              ' Rows already present are skipped.',
+              '${t(
+                '{length} rows to add',
+                args: {
+                  'length': parsed.rows.length,
+                },
+              )}'
+              '${parsed.badLines > 0 ? t(
+                  ', {n} unreadable',
+                  args: {
+                    'n': parsed.badLines,
+                  },
+                ) : ''}. '
+              '${t('Rows already present are skipped.')}',
             ),
             actions: [
               TextButton(
@@ -129,9 +140,8 @@ class _State extends ConsumerState<BackupExportScreen> {
                 : 'Last export ${AppDates.format(DateTime.fromMillisecondsSinceEpoch(last), time: true)}',
           ),
           const SizedBox(height: 16),
-          const Text(
-            'The CSV is plain text, unencrypted. Your data never leaves '
-            'this phone.',
+          Text(
+            t('The CSV is plain text, unencrypted. Your data never leaves this phone.'),
           ),
         ],
       ),

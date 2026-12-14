@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/analytics/domain/analytics_math.dart';
 import 'package:hisaab/features/analytics/domain/analytics_models.dart';
 import 'package:hisaab/features/analytics/domain/chart_data.dart';
@@ -19,6 +19,7 @@ import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
 import 'package:hisaab/shared/widgets/charts/chart_style.dart';
 import 'package:hisaab/shared/widgets/charts/donut_chart.dart';
 import 'package:hisaab/shared/widgets/charts/line_chart_view.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 String _letter(DateTime m) => AnalyticsMath.monthLabel(m).substring(0, 1);
@@ -506,8 +507,7 @@ class IncomeFlowCard extends StatelessWidget {
         children: [
           if (income == 0 || outs.isEmpty)
             Text(
-              'No income recorded this period. Once a salary or other credit '
-              'arrives, this shows where it went.',
+              t('No income recorded this period. Once a salary or other credit arrives, this shows where it went.'),
               style: muted,
             )
           else
@@ -523,8 +523,10 @@ class IncomeFlowCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Spending and investing exceeded income by '
-                '${money(s.leftOver)}.',
+                t(
+                  'Spending and investing exceeded income by {v}.',
+                  args: {'v': money(s.leftOver)},
+                ),
                 style: const TextStyle(color: ChartColors.red, fontSize: 13),
               ),
             ),
@@ -634,7 +636,10 @@ class SavingsRateCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                'avg ${s.averagePercent}%',
+                t(
+                  'avg {averagePercent}%',
+                  args: {'averagePercent': s.averagePercent},
+                ),
                 style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
               ),
             ],

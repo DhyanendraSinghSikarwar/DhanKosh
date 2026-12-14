@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/analytics_providers.dart';
@@ -19,6 +19,7 @@ import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/theming_customisation/domain/section_layout.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Layout-store sections that live in the Spend sub-tab; the rest of the
 /// section ids belong to Trends.
@@ -125,7 +126,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
           key: const Key('analytics-empty'),
           icon: Icons.insights_outlined,
           title: t('No spending yet'),
-          hint: 'Transactions show up here.',
+          hint: t('Transactions show up here.'),
         ),
       );
     } else {

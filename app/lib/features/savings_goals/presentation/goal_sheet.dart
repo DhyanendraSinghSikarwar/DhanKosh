@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/goals_providers.dart';
 import 'package:hisaab/core/money/money_formatter.dart';
 import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/savings_goals/domain/goal.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Add or edit a goal (FR-36-01).
 class GoalSheet extends ConsumerStatefulWidget {

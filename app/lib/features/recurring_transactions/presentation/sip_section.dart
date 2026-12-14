@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/sip_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/features/recurring_transactions/presentation/sip_setup_sh
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// SIP list: name, amount, frequency, next date and total invested
 /// (FR-12-20). Used on Bills and Portfolio; tapping a row edits it. Shows

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One-time "What's new in x.y.z" sheet (FR-31-36).
 class WhatsNewSheet extends StatelessWidget {
@@ -34,7 +35,7 @@ class WhatsNewSheet extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "What's new in $version",
+                t("What's new in {version}", args: {'version': version}),
                 key: const Key('whats-new-title'),
                 style: Theme.of(context).textTheme.titleLarge,
               ),

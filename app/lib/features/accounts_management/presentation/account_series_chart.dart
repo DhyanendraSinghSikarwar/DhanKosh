@@ -1,7 +1,7 @@
 // Riverpod's autoDispose provider types are not worth spelling out.
 // ignore_for_file: specify_nonobvious_property_types
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/features/accounts_management/domain/account_series.dart';
@@ -10,6 +10,7 @@ import 'package:hisaab/features/transactions_ledger/domain/ledger_filter.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:intl/intl.dart';
 
 /// Spend and income lines per month with a 6 months / Year / All time switch

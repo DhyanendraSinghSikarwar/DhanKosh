@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/di/scope_providers.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/features/accounts_management/domain/account.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart' show Book;
 import 'package:hisaab/features/search_filters/presentation/ledger_view_notifier.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/add_transaction_screen.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 import '../../support/fake_ledger.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/bills_providers.dart';
 import 'package:hisaab/core/money/money_formatter.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/features/loans/domain/loan_builder.dart';
 import 'package:hisaab/features/loans/domain/loan_models.dart';
 import 'package:hisaab/features/loans/presentation/loan_card.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Add or edit a hand-entered loan (FR-15-06). Terms are validated by
 /// `Loans.termsFromForm`; the EMI is calculated from them.

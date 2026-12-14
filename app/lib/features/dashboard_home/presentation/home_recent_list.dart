@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:hisaab/shared/widgets/tx_brand_badge.dart';
 import 'package:parser_core/parser_core.dart';
 

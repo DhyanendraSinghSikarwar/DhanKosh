@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/email_providers.dart';
@@ -15,6 +15,7 @@ import 'package:hisaab/features/onboarding_permissions/domain/validators/onboard
 import 'package:hisaab/shared/widgets/app_password_guide.dart';
 import 'package:hisaab/shared/widgets/phone_digits_formatter.dart';
 import 'package:hisaab/shared/widgets/sms_permission_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 enum _Step { phone, email, code, details, access }
 
@@ -104,7 +105,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             Image.asset(
               'assets/branding/dhankosh_mark.png',
               height: 104,
-              semanticLabel: 'DhanKosh',
+              semanticLabel: t('DhanKosh'),
             ),
             const SizedBox(height: 12),
             Text(

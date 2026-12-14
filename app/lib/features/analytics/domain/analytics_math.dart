@@ -3,6 +3,7 @@ import 'package:hisaab/features/analytics/domain/civil_date.dart';
 import 'package:hisaab/features/analytics/domain/ledger_math.dart';
 import 'package:hisaab/features/expense_tracking/domain/budget.dart';
 import 'package:hisaab/features/expense_tracking/domain/budget_math.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:parser_core/parser_core.dart';
 
@@ -456,7 +457,8 @@ abstract final class AnalyticsMath {
     if (driftCat != null && driftNow - driftAvg >= 50000) {
       out.add(
         Insight(
-          title: '${driftCat.label} is above your usual',
+          title:
+              t('{label} is above your usual', args: {'label': driftCat.label}),
           detail: '${rupeeText(driftNow)} so far this month against a '
               '3-month average of ${rupeeText(driftAvg)}.',
           tone: Tone.warn,
@@ -478,8 +480,10 @@ abstract final class AnalyticsMath {
       final subTotal = subs.fold(0, (a, r) => a + r.amountMinor);
       out.add(
         Insight(
-          title: '${regular.length} regular payments, '
-              '${rupeeText(total)} a month',
+          title: t(
+            '{length} regular payments, {v} a month',
+            args: {'length': regular.length, 'v': rupeeText(total)},
+          ),
           detail: subs.isNotEmpty
               ? 'Including ${subs.length} subscription'
                   '${subs.length > 1 ? 's' : ''} and bills worth '
@@ -518,9 +522,9 @@ abstract final class AnalyticsMath {
       if (pct >= 45) {
         out.add(
           Insight(
-            title: '$pct% of spending is on weekends',
+            title: t('{pct}% of spending is on weekends', args: {'pct': pct}),
             detail:
-                'Weekends are 2 days in 7, but most of the money goes then.',
+                t('Weekends are 2 days in 7, but most of the money goes then.'),
             tone: Tone.info,
           ),
         );

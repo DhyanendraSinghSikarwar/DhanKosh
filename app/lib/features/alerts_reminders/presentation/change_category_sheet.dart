@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/alerts_reminders/domain/alert_rules.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 const _palette = <Color>[

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/categorization/presentation/category_icons.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Asks for a name and an icon for a new category or sub-category (FR-09-33).
 /// Returns null on cancel or an empty name.

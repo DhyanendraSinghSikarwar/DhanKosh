@@ -1,6 +1,6 @@
 // Riverpod's autoDispose provider types are not worth spelling out.
 // ignore_for_file: specify_nonobvious_property_types
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +21,7 @@ import 'package:hisaab/shared/ui/app_dates.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:hisaab/shared/widgets/tx_brand_badge.dart';
 import 'package:parser_core/parser_core.dart';
 

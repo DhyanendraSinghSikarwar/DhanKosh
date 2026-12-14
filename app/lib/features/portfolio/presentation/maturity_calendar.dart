@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/maturity_items.dart';
 import 'package:hisaab/features/portfolio/domain/portfolio_charts.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Deposits maturing in the next 12 months, grouped by month (FR-16-12).
 class MaturityCalendar extends StatelessWidget {

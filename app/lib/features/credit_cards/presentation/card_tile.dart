@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/credit_cards/domain/card_models.dart';
 import 'package:hisaab/features/credit_cards/presentation/card_due_format.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/card_badge.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One card: position lines and due actions (FR-14-12, FR-14-13).
 class CardTile extends StatelessWidget {
@@ -65,6 +67,12 @@ class CardTile extends StatelessWidget {
         children: [
           Row(
             children: [
+              CardBadge(
+                bankName: card.bankName,
+                network: card.network?.name,
+                size: 34,
+              ),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   '${card.name} ••${card.last4}',

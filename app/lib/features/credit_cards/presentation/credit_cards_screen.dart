@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/cards_providers.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
@@ -9,6 +9,7 @@ import 'package:hisaab/features/credit_cards/presentation/card_tile.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Credit cards: per-card position, Mark paid and Edit amounts
 /// (FR-14-07, FR-14-09, FR-14-13).
@@ -53,7 +54,7 @@ class CreditCardsScreen extends ConsumerWidget {
             ? EmptyState(
                 icon: Icons.credit_card_outlined,
                 title: t('No credit cards'),
-                hint: 'Bills from SMS or email appear here.',
+                hint: t('Bills from SMS or email appear here.'),
               )
             : ListView.separated(
                 key: const Key('cards_list'),

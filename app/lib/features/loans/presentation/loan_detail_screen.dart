@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/bills_providers.dart';
 import 'package:hisaab/app/di/phase4_providers.dart';
@@ -14,6 +14,7 @@ import 'package:hisaab/features/loans/presentation/loan_merged_section.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One loan: summary, payoff projection, schedule and payments
 /// (FR-15-05, FR-15-07, FR-15-10, FR-15-11). Route `/loans/:key`.

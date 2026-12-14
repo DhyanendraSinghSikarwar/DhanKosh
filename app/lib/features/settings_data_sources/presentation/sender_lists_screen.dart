@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/settings_data_sources/presentation/sender_lists_controller.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Editable bank sender list (SMS ids) and mail-domain list (FR-26-31).
 class SenderListsScreen extends ConsumerWidget {
@@ -31,7 +32,7 @@ class SenderListsScreen extends ConsumerWidget {
             children: [
               _ListTab(
                 prefix: 'sms',
-                hint: 'Add sender id, e.g. HDFCBK',
+                hint: t('Add sender id, e.g. HDFCBK'),
                 defaults: s.smsDefaults,
                 added: s.sms.added,
                 off: s.sms.removed,
@@ -42,7 +43,7 @@ class SenderListsScreen extends ConsumerWidget {
               ),
               _ListTab(
                 prefix: 'mail',
-                hint: 'Add address or domain',
+                hint: t('Add address or domain'),
                 defaults: s.mailDefaults,
                 added: s.mailAdded,
                 off: s.mailRemoved,
@@ -141,8 +142,13 @@ class _ListTabState extends State<_ListTab> {
             children: [
               Expanded(
                 child: Text(
-                  '${widget.defaults.length - widget.off.length} default on, '
-                  '${mine.length} yours',
+                  t(
+                    '{length} default on, {length2} yours',
+                    args: {
+                      'length': widget.defaults.length - widget.off.length,
+                      'length2': mine.length,
+                    },
+                  ),
                   key: Key('senders-$p-count'),
                   style: text.bodySmall,
                 ),

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +20,7 @@ import 'package:hisaab/features/transactions_ledger/domain/transaction_repositor
 import 'package:hisaab/shared/ports/share_gateway.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/report/report_document.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/ui_harness.dart';

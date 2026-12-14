@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/updates_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/news_support_updates/domain/release.dart';
 import 'package:hisaab/features/news_support_updates/domain/update_state.dart';
 import 'package:hisaab/features/news_support_updates/domain/version_compare.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// About and updates (F-31, FR-31-18, FR-31-19, FR-31-22, FR-31-28..32).
 class UpdatesScreen extends ConsumerStatefulWidget {
@@ -53,7 +54,7 @@ class _UpdatesScreenState extends ConsumerState<UpdatesScreen> {
           Image.asset(
             'assets/branding/dhankosh_mark.png',
             height: 72,
-            semanticLabel: 'DhanKosh',
+            semanticLabel: t('DhanKosh'),
           ),
           Text(t('DhanKosh'), style: Theme.of(context).textTheme.headlineSmall),
           Text('Version ${widget.version}', key: const Key('about-version')),
@@ -83,17 +84,14 @@ class _UpdatesScreenState extends ConsumerState<UpdatesScreen> {
           const SizedBox(height: 16),
           _history(context, ref.watch(releaseHistoryProvider), busy, ctl),
           const SizedBox(height: 16),
-          const Text(
-            'Everything stays on this phone. DhanKosh sends no analytics and '
-            'no personal data. Update checks only ask GitHub for the latest '
-            'release.',
-            key: Key('about-privacy'),
+          Text(
+            t('Everything stays on this phone. DhanKosh sends no analytics and no personal data. Update checks only ask GitHub for the latest release.'),
+            key: const Key('about-privacy'),
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Copyright (c) 2026 Dhyanendra Singh Sikarwar. All rights '
-            'reserved.',
-            key: Key('about-licence'),
+          Text(
+            t('Copyright (c) 2026 Dhyanendra Singh Sikarwar. All rights reserved.'),
+            key: const Key('about-licence'),
           ),
         ],
       ),
@@ -132,7 +130,10 @@ class _UpdatesScreenState extends ConsumerState<UpdatesScreen> {
             ],
           ),
         UpdateUpToDate() => Text(
-            'You are on the latest (${widget.version})',
+            t(
+              'You are on the latest ({version})',
+              args: {'version': widget.version},
+            ),
             key: const Key('update-latest'),
           ),
         UpdateFailed(:final message, :final release) => Column(
@@ -170,10 +171,9 @@ class _UpdatesScreenState extends ConsumerState<UpdatesScreen> {
         UpdatePermissionNeeded(:final release) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Allow DhanKosh to install apps in the settings that opened, '
-                'then tap Retry.',
-                key: Key('update-permission'),
+              Text(
+                t('Allow DhanKosh to install apps in the settings that opened, then tap Retry.'),
+                key: const Key('update-permission'),
               ),
               const SizedBox(height: 8),
               _actions(release, ctl, retry: 'Retry'),
@@ -182,10 +182,9 @@ class _UpdatesScreenState extends ConsumerState<UpdatesScreen> {
         UpdateHandedOff(:final release) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Installer opened. If DhanKosh was not installed, retry or '
-                'open the release page.',
-                key: Key('update-handed-off'),
+              Text(
+                t('Installer opened. If DhanKosh was not installed, retry or open the release page.'),
+                key: const Key('update-handed-off'),
               ),
               const SizedBox(height: 8),
               _actions(release, ctl, retry: 'Retry'),
@@ -195,7 +194,10 @@ class _UpdatesScreenState extends ConsumerState<UpdatesScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Update ${release.version} available',
+                t(
+                  'Update {version} available',
+                  args: {'version': release.version},
+                ),
                 key: const Key('update-available'),
               ),
               const SizedBox(height: 8),

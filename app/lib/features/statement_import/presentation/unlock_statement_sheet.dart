@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/statement_import_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/statement_import/domain/import_result.dart';
 import 'package:hisaab/features/statement_import/domain/statement.dart';
 import 'package:hisaab/features/statement_import/presentation/statement_mail_sheet.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Asks for a statement's password once (FR-05-12). Pops the
 /// [ImportResult] when the statement opened, else stays with an error.
@@ -97,7 +98,13 @@ class _State extends ConsumerState<UnlockStatementSheet> {
               style: text.titleSmall,
             ),
             Text(
-              '${widget.fileName} · from ${widget.statement!.sender}',
+              t(
+                '{fileName} · from {sender}',
+                args: {
+                  'fileName': widget.fileName,
+                  'sender': widget.statement!.sender,
+                },
+              ),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: text.bodySmall,

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/backup_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/report/report_document.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// PDF reports (FR-24-29, FR-24-30): monthly or yearly summary, portfolio.
 class ReportsSection extends ConsumerStatefulWidget {

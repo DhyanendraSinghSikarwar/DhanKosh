@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/groups_people_providers.dart';
@@ -8,6 +8,7 @@ import 'package:hisaab/features/people_split/presentation/people_screen.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One person (FR-40-05): balance, history, repayments and manual entries.
 class PersonDetailScreen extends ConsumerWidget {

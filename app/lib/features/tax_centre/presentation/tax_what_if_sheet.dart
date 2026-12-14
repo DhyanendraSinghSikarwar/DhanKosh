@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/analytics_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/tax_centre/domain/tax_plan.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Opens the what-if sheet; values stay in memory only (FR-19-07, FR-19-08).
 Future<void> showTaxWhatIfSheet(

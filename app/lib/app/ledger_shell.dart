@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/groups_people_providers.dart';
 import 'package:hisaab/features/categorization/domain/merchant_rule.dart';
 import 'package:hisaab/features/categorization/presentation/category_sheet.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/people_split/presentation/split_sheet.dart';
 import 'package:hisaab/features/search_filters/domain/ledger_view_state.dart';
 import 'package:hisaab/features/search_filters/presentation/ledger_filter_bar.dart';
@@ -49,13 +50,13 @@ List<DetailAction> _extraRows(
   final shares = ref.watch(txSharesProvider(tx.id)).value ?? const {};
   return [
     DetailAction(
-      label: 'Groups',
+      label: t('Groups'),
       value: groups.isEmpty ? 'Add' : groups.join(', '),
       tag: 'detail_groups',
       onTap: () => showGroupPicker(context, ref, tx.id),
     ),
     DetailAction(
-      label: 'Split with people',
+      label: t('Split with people'),
       value: shares.isEmpty ? 'Add' : '${shares.length} people',
       tag: 'detail_split_people',
       onTap: () => showSplitSheet(context, ref, tx),

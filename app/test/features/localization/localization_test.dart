@@ -1,4 +1,5 @@
 // FR-29: bundled YAML catalogues, switching language, placeholder safety.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -19,12 +20,8 @@ class _Mem implements LanguageCatalogue {
   Future<String?> load(Language l) async => files[l];
 }
 
-String _yaml(Map<String, String> s) => [
-      'version: 1',
-      'code: hi',
-      'strings:',
-      for (final e in s.entries) '  "${e.key}": "${e.value}"',
-    ].join('\n');
+String _yaml(Map<String, String> s) =>
+    jsonEncode({'version': 1, 'code': 'hi', 'strings': s});
 
 String _t(String s) => t(s);
 
@@ -43,11 +40,11 @@ void main() {
     expect(parseCatalogue(_yaml({'a': 'b', 'c': ' '})), {'a': 'b'});
     expect(parseCatalogue(_yaml({'a': ''})), isEmpty);
     expect(
-      () => parseCatalogue('strings: [1'),
+      () => parseCatalogue('{"strings": [1'),
       throwsA(isA<CatalogueFormatException>()),
     );
     expect(
-      () => parseCatalogue('version: 1'),
+      () => parseCatalogue('{"version": 1}'),
       throwsA(isA<CatalogueFormatException>()),
     );
   });
@@ -57,8 +54,8 @@ void main() {
     Set<String> tokens(String s) =>
         token.allMatches(s).map((m) => m.group(0)!).toSet();
     for (final l in Language.values) {
-      final file = File('assets/l10n/${l.code}.yaml');
-      expect(file.existsSync(), isTrue, reason: '${l.code}.yaml is bundled');
+      final file = File('assets/l10n/${l.code}.json');
+      expect(file.existsSync(), isTrue, reason: '${l.code}.json is bundled');
       parseCatalogue(file.readAsStringSync()).forEach((k, v) {
         expect(tokens(v), tokens(k), reason: '${l.code}: $k');
       });

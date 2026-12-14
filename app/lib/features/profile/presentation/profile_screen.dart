@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
@@ -19,6 +19,7 @@ import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/phone_digits_formatter.dart';
 import 'package:hisaab/shared/widgets/profile_avatar.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:parser_core/parser_core.dart' show AccountKind;
 

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/bills_providers.dart';
@@ -30,6 +30,7 @@ import 'package:hisaab/features/portfolio/presentation/portfolio_settings_sheet.
 import 'package:hisaab/features/theming_customisation/domain/section_layout.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 const _ranges = <(String, int?)>[
   ('1M', 30),
@@ -163,7 +164,7 @@ class _PortfolioScreenState extends ConsumerState<PortfolioScreen> {
                 key: const Key('portfolio_empty'),
                 icon: Icons.account_balance_wallet_outlined,
                 title: t('No holdings yet'),
-                hint: 'Add one or import a statement.',
+                hint: t('Add one or import a statement.'),
               ),
             )
           else ...[

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/statement_import/domain/statement.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Whether [s] came from an email we kept something of (FR-05-30).
 bool hasMail(Statement s) =>

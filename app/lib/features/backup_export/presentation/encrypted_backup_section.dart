@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/backup_providers.dart';
 import 'package:hisaab/features/backup_export/domain/backup_errors.dart';
@@ -6,6 +6,7 @@ import 'package:hisaab/features/backup_export/domain/full_backup.dart';
 import 'package:hisaab/features/backup_export/domain/passphrase_strength.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Encrypted full backup and restore (FR-24-17..27): the only way to recover
 /// data on a new phone.
@@ -178,7 +179,7 @@ class _NewPassphraseDialogState extends State<_NewPassphraseDialog> {
             if (_a.text.isNotEmpty)
               Text(
                 key: const Key('backup-strength'),
-                long ? s.label : 'Use at least 8 characters',
+                long ? s.label : t('Use at least 8 characters'),
               ),
             TextField(
               key: const Key('backup-pass2'),
@@ -189,10 +190,9 @@ class _NewPassphraseDialogState extends State<_NewPassphraseDialog> {
             ),
             if (_b.text.isNotEmpty && !match) Text(t('Passphrases differ')),
             const SizedBox(height: 12),
-            const Text(
-              'We cannot recover this passphrase. Lose it and the backup '
-              'cannot be opened.',
-              key: Key('backup-warning'),
+            Text(
+              t('We cannot recover this passphrase. Lose it and the backup cannot be opened.'),
+              key: const Key('backup-warning'),
             ),
           ],
         ),
@@ -270,8 +270,10 @@ class _SummaryDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Backup$made holds ${opened.counts.text}. '
-            'Merge adds what is missing and changes nothing else.',
+            t(
+              'Backup{made} holds {text}. Merge adds what is missing and changes nothing else.',
+              args: {'made': made, 'text': opened.counts.text},
+            ),
             key: const Key('restore-summary'),
           ),
         ],
@@ -302,9 +304,8 @@ class _ReplaceConfirmDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AlertDialog(
         title: Text(t('Erase and replace?')),
-        content: const Text(
-          'All data on this phone is erased first, then the backup is '
-          'restored. This cannot be undone.',
+        content: Text(
+          t('All data on this phone is erased first, then the backup is restored. This cannot be undone.'),
         ),
         actions: [
           TextButton(

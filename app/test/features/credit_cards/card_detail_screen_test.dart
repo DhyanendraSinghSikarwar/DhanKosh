@@ -1,5 +1,5 @@
 // Card page, Home cards card and Book filter (FR-14-24..28, FR-17-44).
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
@@ -19,6 +19,7 @@ import 'package:hisaab/features/credit_cards/presentation/cards_home_strip.dart'
 import 'package:hisaab/features/portfolio/domain/net_worth.dart' show Book;
 import 'package:hisaab/features/statement_import/data/statement_repository_impl.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart' show AccountKind;
 
 import '../../support/test_env.dart';

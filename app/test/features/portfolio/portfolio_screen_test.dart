@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/di/bills_providers.dart';
@@ -16,6 +16,7 @@ import 'package:hisaab/features/portfolio/presentation/compact_money.dart';
 import 'package:hisaab/features/portfolio/presentation/net_worth_chart.dart';
 import 'package:hisaab/features/portfolio/presentation/portfolio_screen.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 import '../../support/test_env.dart';
 import '../../support/ui_harness.dart';

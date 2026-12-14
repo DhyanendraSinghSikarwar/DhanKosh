@@ -1,11 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/analytics_providers.dart';
 import 'package:hisaab/app/di/scope_providers.dart';
 import 'package:hisaab/features/analytics/domain/analytics_view.dart';
 import 'package:hisaab/features/analytics/domain/chart_data.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 /// Analysis filters as compact dropdown chips: category cross-filter,

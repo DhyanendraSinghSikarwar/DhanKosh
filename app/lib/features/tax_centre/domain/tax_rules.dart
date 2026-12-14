@@ -1,3 +1,4 @@
+import 'package:hisaab/features/localization/domain/language.dart';
 // Tax rules as versioned data (FR-19-03, FR-19-15). All amounts are paise.
 //
 // OPEN QUESTION (memory 19 Open Question 1): FY2026-27 is a copy of the
@@ -279,7 +280,7 @@ abstract final class FinancialYear {
           from: back.add(const Duration(days: 1)),
           to: today,
           fyStartYear: cur,
-          label: 'Last 12 months',
+          label: t('Last 12 months'),
         );
     }
   }

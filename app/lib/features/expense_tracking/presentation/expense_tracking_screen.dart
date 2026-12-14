@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/budget_providers.dart';
 import 'package:hisaab/app/di/phase4_providers.dart';
@@ -10,6 +10,7 @@ import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 /// Budgets: monthly category limits with progress (F-10, FR-10-09, FR-10-10,
@@ -89,7 +90,7 @@ class ExpenseTrackingScreen extends ConsumerWidget {
               child: EmptyState(
                 icon: Icons.savings_outlined,
                 title: t('No budgets yet'),
-                hint: 'Set a monthly limit for a category.',
+                hint: t('Set a monthly limit for a category.'),
               ),
             )
           else ...[

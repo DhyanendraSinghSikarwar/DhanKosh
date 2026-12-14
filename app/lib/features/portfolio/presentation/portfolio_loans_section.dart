@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/features/loans/domain/loan_models.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 const _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
@@ -84,8 +85,13 @@ class PortfolioLoansSection extends StatelessWidget {
                         style: theme.textTheme.titleLarge,
                       ),
                       Text(
-                        'Next EMI ${next.nextDue!.day} '
-                        '${_months[next.nextDue!.month - 1]}',
+                        t(
+                          'Next EMI {day} {month_1_}',
+                          args: {
+                            'day': next.nextDue!.day,
+                            'month_1_': _months[next.nextDue!.month - 1],
+                          },
+                        ),
                         style: TextStyle(fontSize: 12, color: muted),
                       ),
                     ],

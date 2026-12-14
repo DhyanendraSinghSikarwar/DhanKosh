@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/notification_ingestion/domain/entities/payment_app.dart';
 import 'package:hisaab/features/notification_ingestion/domain/notification_ports.dart';
 import 'package:hisaab/features/notification_ingestion/presentation/notification_providers.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Which apps the notification listener reads (FR-04-19, FR-04-20). Built-in
 /// payment apps can be switched off; any other app that notified the phone can
@@ -28,8 +29,7 @@ class WatchedAppsScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              'Only these apps are read. Everything else is ignored without '
-              'its text being looked at.',
+              t('Only these apps are read. Everything else is ignored without its text being looked at.'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
@@ -59,8 +59,7 @@ class WatchedAppsScreen extends ConsumerWidget {
                   ? Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text(
-                        'Nothing yet. Apps that notify you while reading is '
-                        'on show up here, by name only.',
+                        t('Nothing yet. Apps that notify you while reading is on show up here, by name only.'),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     )

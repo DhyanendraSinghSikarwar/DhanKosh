@@ -1,5 +1,6 @@
 import 'package:hisaab/features/accounts_management/domain/account.dart';
 import 'package:hisaab/features/credit_cards/domain/card_models.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/asset_class.dart';
 import 'package:hisaab/features/portfolio/domain/holding.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart';
@@ -63,7 +64,7 @@ NetWorth computeNetWorth({
     parts.add(
       WorthPart(
         key: 'bank',
-        label: 'Bank',
+        label: t('Bank'),
         amountMinor: bank,
         liability: false,
         kind: PartKind.bank,
@@ -76,7 +77,7 @@ NetWorth computeNetWorth({
       parts.add(
         WorthPart(
           key: 'deposit:${cls.name}',
-          label: 'Deposits',
+          label: t('Deposits'),
           amountMinor: v,
           liability: false,
           kind: PartKind.deposit,
@@ -112,7 +113,7 @@ NetWorth computeNetWorth({
     parts.add(
       WorthPart(
         key: 'loans',
-        label: 'Loans',
+        label: t('Loans'),
         amountMinor: loans,
         liability: true,
         kind: PartKind.loan,
@@ -127,7 +128,7 @@ NetWorth computeNetWorth({
       parts.add(
         WorthPart(
           key: 'card_dues',
-          label: 'Card dues',
+          label: t('Card dues'),
           amountMinor: due,
           liability: true,
           kind: PartKind.cardDue,

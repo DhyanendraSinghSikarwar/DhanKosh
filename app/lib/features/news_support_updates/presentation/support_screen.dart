@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/updates_providers.dart';
@@ -6,6 +6,7 @@ import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/news_support_updates/domain/upi_link.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Support page: opens a UPI app with the amount prefilled (F-31,
 /// FR-31-11 to FR-31-14). Nothing is stored. [upiId] defaults to the build

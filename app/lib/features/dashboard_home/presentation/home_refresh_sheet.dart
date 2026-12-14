@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/home_sync_provider.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Bottom sheet shown while Home fetches new SMS and email: determinate
 /// progress, a row per source and the result line (FR-17-42).
@@ -92,14 +93,14 @@ class HomeRefreshSheet extends ConsumerWidget {
             _Step(
               key: const Key('home_refresh_email'),
               label: t('Email'),
-              detail: 'Connected mailboxes',
+              detail: t('Connected mailboxes'),
               fraction: s.emailFraction,
               done: s.stage.index > HomeSyncStage.email.index,
             ),
             _Step(
               key: const Key('home_refresh_matching'),
               label: t('Matching'),
-              detail: 'Removing duplicates',
+              detail: t('Removing duplicates'),
               fraction: s.matchFraction,
               done: finished,
             ),

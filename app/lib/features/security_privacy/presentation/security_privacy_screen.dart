@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/erase_all.dart';
@@ -10,6 +10,7 @@ import 'package:hisaab/features/security_privacy/domain/security_settings.dart';
 import 'package:hisaab/features/security_privacy/presentation/lock_controller.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Security and privacy (F-25, FR-25-16): app lock, hide amounts, short
 /// privacy statements, clear all data. [hostedRows] carries rows owned by
@@ -46,10 +47,8 @@ class SecurityPrivacyScreen extends ConsumerWidget {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(t('Erase all data?')),
-        content: const Text(
-          'Removes transactions, accounts, saved passwords and settings from '
-          'this phone. This cannot be undone. Export an encrypted backup '
-          'first to keep a copy.',
+        content: Text(
+          t('Removes transactions, accounts, saved passwords and settings from this phone. This cannot be undone. Export an encrypted backup first to keep a copy.'),
         ),
         actions: [
           TextButton(

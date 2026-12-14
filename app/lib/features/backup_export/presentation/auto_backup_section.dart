@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/backup_providers.dart';
 import 'package:hisaab/app/di/lock_skipper_provider.dart';
@@ -11,6 +11,7 @@ import 'package:hisaab/features/backup_export/domain/passphrase_strength.dart';
 import 'package:hisaab/features/backup_export/domain/scheduled_backup.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Automatic month-wise backup (FR-24-34..34). The phone copy is always made;
 /// the cloud copy only when the user allows it and picks the folder (and so

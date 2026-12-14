@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/cards_providers.dart';
@@ -16,6 +16,7 @@ import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Card page `/cards/:id`: statement balance, unbilled, minimum due, limit,
 /// available limit, upcoming payments, card transactions and statement
@@ -114,7 +115,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
         body: EmptyState(
           icon: Icons.credit_card_outlined,
           title: t('Card not found'),
-          hint: 'It may have been merged or hidden.',
+          hint: t('It may have been merged or hidden.'),
         ),
       );
     }

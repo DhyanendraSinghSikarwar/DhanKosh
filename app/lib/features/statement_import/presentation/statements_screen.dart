@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
@@ -13,6 +13,7 @@ import 'package:hisaab/features/statement_import/domain/statement_ports.dart';
 import 'package:hisaab/features/statement_import/presentation/import_result_text.dart';
 import 'package:hisaab/features/statement_import/presentation/statement_mail_sheet.dart';
 import 'package:hisaab/features/statement_import/presentation/unlock_statement_sheet.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Imported statements: list with status, locked banner, import and delete
 /// (FR-05-01, FR-05-11, FR-05-19).
@@ -246,7 +247,7 @@ class _StatementsScreenState extends ConsumerState<StatementsScreen> {
               color: scheme.errorContainer,
               padding: const EdgeInsets.all(12),
               child: Text(
-                '$locked locked',
+                t('{locked} locked', args: {'locked': locked}),
                 style: TextStyle(color: scheme.onErrorContainer),
               ),
             ),

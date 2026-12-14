@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
@@ -8,6 +8,7 @@ import 'package:hisaab/features/notification_ingestion/domain/entities/payment_a
 import 'package:hisaab/features/notification_ingestion/domain/usecases/notification_engine.dart';
 import 'package:hisaab/features/notification_ingestion/presentation/notification_providers.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Data source "Payment-app notifications": status, switch, access settings
 /// and watched apps (FR-04-16, US-04-02).
@@ -112,8 +113,7 @@ class _State extends ConsumerState<NotificationAccessCard>
             if (s.showRestrictedHint) ...[
               const SizedBox(height: 8),
               Text(
-                'If access is greyed out: App info, menu, '
-                'Allow restricted settings.',
+                t('If access is greyed out: App info, menu, Allow restricted settings.'),
                 key: const Key('notif-restricted-hint'),
                 style: text.bodySmall,
               ),
@@ -141,8 +141,10 @@ class _State extends ConsumerState<NotificationAccessCard>
             contentPadding: EdgeInsets.zero,
             title: Text(t('Watched apps')),
             subtitle: Text(
-              '${PaymentApps.all.length} payment and bank apps. '
-              'Add any other app that notifies you.',
+              t(
+                '{length} payment and bank apps. Add any other app that notifies you.',
+                args: {'length': PaymentApps.all.length},
+              ),
               style: text.bodySmall,
             ),
             trailing: const Icon(Icons.chevron_right),

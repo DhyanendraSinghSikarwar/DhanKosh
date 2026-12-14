@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/app/di/statement_import_providers.dart';
@@ -13,6 +13,7 @@ import 'package:hisaab/features/statement_import/domain/statement_ports.dart';
 import 'package:hisaab/features/statement_import/domain/usecases/import_mapped_sheet.dart';
 import 'package:hisaab/features/statement_import/presentation/import_result_text.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart' hide Money;
 
 /// Match a spreadsheet's columns to what they hold, see how it reads, then
@@ -253,7 +254,10 @@ class _State extends ConsumerState<ColumnMappingScreen> {
                       Row(
                         children: [
                           Text(
-                            'Header row: ${_m.headerRow + 1}',
+                            t(
+                              'Header row: {headerRow_1}',
+                              args: {'headerRow_1': _m.headerRow + 1},
+                            ),
                             key: const Key('map-header-label'),
                             style: text.titleSmall,
                           ),
@@ -704,8 +708,7 @@ class _ResultState extends ConsumerState<_ResultSheet> {
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
-                  "The statement's own balances don't add up, so its closing "
-                  "balance can't be used. Check the columns.",
+                  t("The statement's own balances don't add up, so its closing balance can't be used. Check the columns."),
                   key: const Key('result-untrusted'),
                   style: text.bodySmall,
                 ),

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One More-tab row: coloured [IconBadge], title, one-line subtitle and a
 /// chevron (or a custom [trailing]).

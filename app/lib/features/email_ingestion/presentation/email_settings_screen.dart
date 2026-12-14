@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/features/email_ingestion/domain/entities/email_account.dart';
 import 'package:hisaab/features/email_ingestion/presentation/email_controller.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/app_password_guide.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Email sources: mailbox login, senders, sync (F-03, FR-03-22).
 class EmailSettingsScreen extends ConsumerStatefulWidget {
@@ -266,9 +267,19 @@ class _State extends ConsumerState<EmailSettingsScreen> {
               ],
               head('Bank senders'),
               Text(
-                '${s.defaultSenderCount} default senders'
-                '${s.customSenders.isEmpty ? '' : ' + ${s.customSenders.length} yours'}. '
-                'Statement subjects are always read.',
+                '${s.customSenders.isEmpty ? t(
+                    '{n} default senders',
+                    args: {
+                      'n': s.defaultSenderCount,
+                    },
+                  ) : t(
+                    '{n} default senders + {m} yours',
+                    args: {
+                      'n': s.defaultSenderCount,
+                      'm': s.customSenders.length,
+                    },
+                  )}. '
+                '${t('Statement subjects are always read.')}',
                 style: text.bodySmall,
               ),
               for (final x in s.customSenders.toList()..sort())

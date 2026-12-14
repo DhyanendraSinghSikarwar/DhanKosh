@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/features/categorization/domain/category_choice.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/features/categorization/domain/merchant_rule.dart';
 import 'package:hisaab/features/categorization/presentation/category_icons.dart';
 import 'package:hisaab/features/categorization/presentation/name_icon_dialog.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 final _customCategoriesProvider = StreamProvider<List<CustomCategory>>(

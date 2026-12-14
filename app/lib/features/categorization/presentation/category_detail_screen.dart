@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/category_detail_providers.dart';
@@ -15,6 +15,7 @@ import 'package:hisaab/shared/widgets/charts/chart_card.dart';
 import 'package:hisaab/shared/widgets/charts/chart_style.dart';
 import 'package:hisaab/shared/widgets/charts/donut_chart.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// `emiLoan` -> `EMI_LOAN`: the stored parent key of a built-in category.
 String categoryParentKey(String name) =>

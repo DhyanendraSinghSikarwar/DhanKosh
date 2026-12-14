@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/bills_providers.dart';
@@ -9,6 +9,7 @@ import 'package:hisaab/features/loans/presentation/loan_form_sheet.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Loans: detected and hand-entered loans (FR-15-01..07, FR-15-11).
 /// Route `/loans`.
@@ -41,7 +42,7 @@ class LoansScreen extends ConsumerWidget {
             return EmptyState(
               icon: Icons.account_balance_outlined,
               title: t('No loans yet'),
-              hint: 'EMIs are detected from payments. Or add one.',
+              hint: t('EMIs are detected from payments. Or add one.'),
             );
           }
           return ListView(

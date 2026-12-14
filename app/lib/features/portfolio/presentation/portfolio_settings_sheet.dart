@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/portfolio_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/nav_refresh.dart';
 import 'package:hisaab/features/settings_data_sources/domain/settings_repository.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Portfolio settings: the optional fund NAV refresh (FR-16-23). Off by
 /// default; the file is public and nothing about the user is sent.

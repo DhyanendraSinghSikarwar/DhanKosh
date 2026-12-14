@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/goals_providers.dart';
 import 'package:hisaab/core/money/money_formatter.dart';
 import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/savings_goals/domain/goal.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Records money the user set aside for a goal (FR-36-02). A note only;
 /// nothing moves.
@@ -56,7 +57,7 @@ class _State extends ConsumerState<ContributionSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Add to ${widget.goal.name}',
+              t('Add to {name}', args: {'name': widget.goal.name}),
               style: Theme.of(context).textTheme.titleMedium,
             ),
             TextField(

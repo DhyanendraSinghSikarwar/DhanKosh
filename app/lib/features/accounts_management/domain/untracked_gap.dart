@@ -1,4 +1,5 @@
 import 'package:hisaab/features/accounts_management/domain/account.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:parser_core/parser_core.dart';
 
@@ -339,7 +340,7 @@ List<GapAlert> gapAlerts({
       GapAlert(
         key: key,
         accountId: g.accountId,
-        title: 'Untracked change',
+        title: t('Untracked change'),
         body: '${labelOf(g.accountId)}: $what. Add it?',
       ),
     );

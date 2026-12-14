@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/core/money/money.dart';
@@ -7,6 +7,7 @@ import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_category_style.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:hisaab/shared/widgets/tx_brand_badge.dart';
 import 'package:parser_core/parser_core.dart' hide Money;
 

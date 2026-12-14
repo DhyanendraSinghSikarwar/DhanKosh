@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/home_composition_providers.dart';
@@ -7,9 +7,11 @@ import 'package:hisaab/features/dashboard_home/domain/home_charts.dart';
 import 'package:hisaab/features/dashboard_home/presentation/home_providers.dart';
 import 'package:hisaab/features/dashboard_home/presentation/home_spent_chart.dart';
 import 'package:hisaab/features/expense_tracking/domain/spend_calc.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Spent this month: headline, change versus last month, running line,
 /// income / expenses / saved (FR-17-06).
@@ -90,8 +92,7 @@ class _HomeSpentCardState extends ConsumerState<HomeSpentCard> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Money out of your accounts, including payments to credit '
-                'cards. Card purchases are not counted again.',
+                t('Money out of your accounts, including payments to credit cards. Card purchases are not counted again.'),
                 key: const Key('home_spent_note'),
                 style: MockText.small(context),
               ),
@@ -125,9 +126,16 @@ class _HomeSpentCardState extends ConsumerState<HomeSpentCard> {
             ),
           if ((totals?.cardPurchasesMinor ?? 0) > 0)
             Text(
-              'Card purchases '
-              '${formatAmount(totals!.cardPurchasesMinor, masked: masked, paise: false)}'
-              ' · paid via card bills',
+              t(
+                'Card purchases {v} · paid via card bills',
+                args: {
+                  'v': formatAmount(
+                    totals!.cardPurchasesMinor,
+                    masked: masked,
+                    paise: false,
+                  ),
+                },
+              ),
               key: const Key('home_card_purchases'),
               style: MockText.small(context),
             ),

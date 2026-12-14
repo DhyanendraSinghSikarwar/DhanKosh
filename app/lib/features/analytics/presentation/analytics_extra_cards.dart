@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/analytics/domain/insight_extras.dart';
 import 'package:hisaab/shared/widgets/charts/chart_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Formats paise for display.
 typedef ExtraMoneyText = String Function(int minor);

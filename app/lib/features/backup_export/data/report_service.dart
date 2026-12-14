@@ -2,6 +2,7 @@ import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/backup_export/domain/blob_gateway.dart';
 import 'package:hisaab/features/backup_export/domain/report_builders.dart';
 import 'package:hisaab/features/expense_tracking/domain/budget_repository.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/holding_repository.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_filter.dart';
@@ -40,7 +41,7 @@ class ReportService {
 
   /// Summary of one calendar year.
   Future<ReportDocument> year(int year) => _period(
-        label: 'Year $year',
+        label: t('Year {year}', args: {'year': year}),
         stem: 'DhanKosh-summary-$year',
         fromMs: Ist.startMs(year, 1, 1),
         toMs: Ist.startMs(year + 1, 1, 1),

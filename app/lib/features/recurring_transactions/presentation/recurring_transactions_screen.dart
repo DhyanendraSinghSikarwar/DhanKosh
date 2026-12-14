@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
@@ -17,6 +17,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Bills & insurance: summary, month calendar and the list of regular
 /// payments (FR-12-03, 04, 06, 09, 10). Route `/bills`.
@@ -108,7 +109,7 @@ class _State extends ConsumerState<RecurringTransactionsScreen> {
             return EmptyState(
               icon: Icons.event_repeat_outlined,
               title: t('Nothing found yet'),
-              hint: 'Repeats show after two months. Or add one.',
+              hint: t('Repeats show after two months. Or add one.'),
             );
           }
           final today = Ist.dateOf(DateTime.now().millisecondsSinceEpoch);

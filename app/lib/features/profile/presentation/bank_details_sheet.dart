@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
 import 'package:hisaab/app/di/portfolio_providers.dart';
 import 'package:hisaab/features/accounts_management/domain/account.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/profile/domain/bank_identity.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Accounts with their saved unlock details (FR-27-15).
 class BankDetailsListSheet extends ConsumerWidget {

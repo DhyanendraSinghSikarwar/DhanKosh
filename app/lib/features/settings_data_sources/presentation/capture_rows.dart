@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
@@ -11,6 +11,7 @@ import 'package:hisaab/features/settings_data_sources/presentation/settings_prov
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/settings_row.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Opens [child] (one of the capture cards) in a scrollable bottom sheet.
 Future<void> showCaptureSheet(BuildContext context, Widget child) =>

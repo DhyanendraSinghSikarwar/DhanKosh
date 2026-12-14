@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/home_composition_providers.dart';
 import 'package:hisaab/features/dashboard_home/domain/home_charts.dart';
@@ -11,6 +11,7 @@ import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
 import 'package:hisaab/shared/widgets/section_label.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart' show Category;
 
 /// Spend by category: donut of the top 7 plus Others, drill into
@@ -89,9 +90,7 @@ class _HomeCategoriesCardState extends ConsumerState<HomeCategoriesCard> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Includes card purchases, so this total differs from Spent '
-                'above. Card bill payments are not a category. Tap a '
-                'category for its sub-categories.',
+                t('Includes card purchases, so this total differs from Spent above. Card bill payments are not a category. Tap a category for its sub-categories.'),
                 key: const Key('home_categories_note'),
                 style:
                     MockText.small(context, color: theme.colorScheme.onSurface),

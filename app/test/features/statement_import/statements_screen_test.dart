@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/di/share_in_providers.dart';
@@ -12,6 +12,7 @@ import 'package:hisaab/features/statement_import/domain/statement_ports.dart';
 import 'package:hisaab/features/statement_import/domain/statement_preview.dart';
 import 'package:hisaab/features/statement_import/domain/usecases/import_statement.dart';
 import 'package:hisaab/features/statement_import/presentation/statements_screen.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 class _FakeImport implements ImportStatement {
   final unlocked = <(int, String, bool)>[];

@@ -1,5 +1,6 @@
 import 'package:hisaab/features/expense_tracking/domain/budget.dart';
 import 'package:hisaab/features/expense_tracking/domain/spend_calc.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/holding.dart';
 import 'package:hisaab/features/portfolio/domain/portfolio_summary.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
@@ -102,7 +103,7 @@ abstract final class ReportBuilders {
     ];
 
     return ReportDocument(
-      title: 'DhanKosh summary',
+      title: t('DhanKosh summary'),
       subtitle: label,
       fileStem: fileStem,
       footer: reportFooter,
@@ -171,7 +172,7 @@ abstract final class ReportBuilders {
     final classes = sum.byClass.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     return ReportDocument(
-      title: 'DhanKosh portfolio',
+      title: t('DhanKosh portfolio'),
       subtitle: 'As of $asOf',
       fileStem: 'DhanKosh-portfolio',
       footer: reportFooter,

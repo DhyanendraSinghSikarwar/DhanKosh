@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/accounts_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
@@ -11,6 +11,7 @@ import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 /// Untracked-change card of one account (FR-13-15): Add transaction, Assign
@@ -63,9 +64,14 @@ class _GapCardState extends ConsumerState<GapCard> {
                 ?.copyWith(color: theme.colorScheme.tertiary),
           ),
           Text(
-            '$what with no message, '
-            '${fmtDate(DateTime.fromMillisecondsSinceEpoch(g.fromTime))} to '
-            '${fmtDate(DateTime.fromMillisecondsSinceEpoch(g.toTime))}',
+            t(
+              '{what} with no message, {v} to {v2}',
+              args: {
+                'what': what,
+                'v': fmtDate(DateTime.fromMillisecondsSinceEpoch(g.fromTime)),
+                'v2': fmtDate(DateTime.fromMillisecondsSinceEpoch(g.toTime)),
+              },
+            ),
             key: const Key('gap_summary'),
           ),
           for (var i = 0; i < _candidates.length; i++)

@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Language catalogue tooling (FR-29-15).
 
-  check_l10n.py sync    rewrite app/assets/l10n/*.yaml: every `t('...')` key in
-                        app/lib appears in en.yaml (value = key) and, blank,
+  check_l10n.py sync    rewrite app/assets/l10n/*.json: every `t('...')` key in
+                        app/lib appears in en.json (value = key) and, blank,
                         in every other language; stale keys are dropped.
                         Existing translations are kept.
-  check_l10n.py check   fail when a key used in code is missing from en.yaml,
+  check_l10n.py check   fail when a key used in code is missing from en.json,
                         a catalogue holds a key no code uses, or a translation
                         changes the {placeholders} of its key. Prints the
                         coverage per language.
 """
 import json, pathlib, re, sys
-import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIB = ROOT / "app" / "lib"
@@ -41,10 +40,10 @@ def code_keys() -> set:
 
 
 def load(code: str) -> dict:
-    p = CAT / f"{code}.yaml"
+    p = CAT / f"{code}.json"
     if not p.exists():
         return {}
-    doc = yaml.safe_load(p.read_text()) or {}
+    doc = json.loads(p.read_text(encoding="utf-8")) or {}
     return {str(k): ("" if v is None else str(v)) for k, v in (doc.get("strings") or {}).items()}
 
 
@@ -53,18 +52,11 @@ def tokens(s: str) -> set:
 
 
 def dump(code: str, strings: dict) -> str:
-    out = [
-        "# Language catalogue. Key = the English text used in code, value = its",
-        "# translation. A blank value shows English until it is translated.",
-        "# Keep every {placeholder} exactly as in the key. Edit here, then run",
-        "# `python3 tools/check_l10n.py check`.",
-        "version: 1",
-        f"code: {code}",
-        "strings:",
-    ]
-    for k in sorted(strings, key=str.lower):
-        out.append(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(strings[k], ensure_ascii=False)}")
-    return "\n".join(out) + "\n"
+    """The catalogue as JSON: key = English text used in code, value = its
+    translation; a blank value shows English until it is translated."""
+    ordered = {k: strings[k] for k in sorted(strings, key=str.lower)}
+    doc = {"version": 1, "code": code, "strings": ordered}
+    return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
 
 
 def sync() -> None:
@@ -73,7 +65,7 @@ def sync() -> None:
     for code in LANGS:
         old = load(code)
         new = {k: (k if code == "en" else old.get(k, "")) for k in keys}
-        (CAT / f"{code}.yaml").write_text(dump(code, new))
+        (CAT / f"{code}.json").write_text(dump(code, new))
     print(f"synced {len(keys)} keys into {len(LANGS)} catalogues")
 
 
@@ -82,18 +74,18 @@ def check() -> int:
     problems = []
     en = load("en")
     for k in sorted(keys - set(en)):
-        problems.append(f"en.yaml misses key used in code: {k!r}")
+        problems.append(f"en.json misses key used in code: {k!r}")
     for code in LANGS:
         cat = load(code)
         for k in sorted(set(cat) - keys):
-            problems.append(f"{code}.yaml has a key no code uses: {k!r}")
+            problems.append(f"{code}.json has a key no code uses: {k!r}")
         done = 0
         for k, v in cat.items():
             if k not in keys or not v.strip():
                 continue
             done += 1
             if tokens(v) != tokens(k):
-                problems.append(f"{code}.yaml changes placeholders of {k!r}")
+                problems.append(f"{code}.json changes placeholders of {k!r}")
         pct = 100 * done / max(len(keys), 1)
         print(f"{code}: {done}/{len(keys)} translated ({pct:.0f}%)")
     for p in problems:

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/shared/widgets/brand_logo.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// A brand colour made readable on the current theme: very light colours (a
 /// yellow on white) are darkened a little and very dark ones (black on a dark

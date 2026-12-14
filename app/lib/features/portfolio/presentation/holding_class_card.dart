@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/portfolio/domain/asset_class.dart';
 import 'package:hisaab/features/portfolio/domain/holding.dart';
@@ -9,6 +9,7 @@ import 'package:hisaab/features/portfolio/presentation/holding_spark.dart';
 import 'package:hisaab/features/portfolio/presentation/portfolio_class_style.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One card per asset class: header with value and return, an optional
 /// note, and a row per holding (FR-16-41).

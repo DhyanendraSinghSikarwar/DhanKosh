@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart';
 import 'package:hisaab/features/portfolio/presentation/net_worth_chart.dart';
 import 'package:hisaab/features/portfolio/presentation/section_info_label.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/pill_tabs.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Range tab labels (FR-16-05) and the phrase after the change figure.
 const netWorthRanges = ['1M', '6M', '1Y', '3Y', 'All'];

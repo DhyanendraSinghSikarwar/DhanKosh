@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/statement_import_providers.dart';
 import 'package:hisaab/core/money/money.dart';
@@ -8,6 +8,7 @@ import 'package:hisaab/features/statement_import/domain/statement.dart';
 import 'package:hisaab/features/statement_import/domain/statement_outcome.dart';
 import 'package:hisaab/features/statement_import/presentation/import_result_text.dart';
 import 'package:hisaab/features/statement_import/presentation/statement_mail_sheet.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// One statement: bank, period, rows imported or merged, account effect,
 /// holdings and the holdings-mismatch warning (FR-05-18, FR-05-20).
@@ -101,9 +102,13 @@ class _State extends ConsumerState<StatementDetailScreen> {
                   padding: const EdgeInsets.all(12),
                   color: scheme.errorContainer,
                   child: Text(
-                    'Holdings differ from the statement total: '
-                    '${_m(o!.mismatch!.rowsValueMinor)} read, '
-                    '${_m(o.mismatch!.statedValueMinor)} stated.',
+                    t(
+                      'Holdings differ from the statement total: {v} read, {v2} stated.',
+                      args: {
+                        'v': _m(o!.mismatch!.rowsValueMinor),
+                        'v2': _m(o.mismatch!.statedValueMinor),
+                      },
+                    ),
                     style: TextStyle(color: scheme.onErrorContainer),
                   ),
                 ),

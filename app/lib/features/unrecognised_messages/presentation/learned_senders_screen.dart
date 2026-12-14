@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/unrecognised_providers.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
@@ -6,6 +6,7 @@ import 'package:hisaab/features/unrecognised_messages/domain/unrecognised_messag
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_providers.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Senders the user taught the app, or switched off, each with Forget
 /// (FR-38-09).
@@ -30,8 +31,9 @@ class LearnedSendersScreen extends ConsumerWidget {
                 key: const Key('senders_empty'),
                 icon: Icons.school_outlined,
                 title: t('No learned senders'),
-                hint: 'Add a message from a new sender once and its later '
-                    'messages are offered to you.',
+                hint: t(
+                  'Add a message from a new sender once and its later messages are offered to you.',
+                ),
               )
             : ListView(
                 padding: const EdgeInsets.all(16),

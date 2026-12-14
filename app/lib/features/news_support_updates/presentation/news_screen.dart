@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/portfolio_providers.dart';
 import 'package:hisaab/app/di/updates_providers.dart';
@@ -9,6 +9,7 @@ import 'package:hisaab/features/news_support_updates/domain/news.dart';
 import 'package:hisaab/features/portfolio/domain/portfolio_class.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/pill_tabs.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Market news (F-31, FR-31-01 to FR-31-08).
 class NewsScreen extends ConsumerStatefulWidget {
@@ -135,8 +136,7 @@ class _NewsScreenState extends ConsumerState<NewsScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
             child: Text(
-              'Only headlines are fetched. Your holdings never leave the '
-              'phone.',
+              t('Only headlines are fetched. Your holdings never leave the phone.'),
               style: TextStyle(fontSize: 12, color: muted),
             ),
           ),

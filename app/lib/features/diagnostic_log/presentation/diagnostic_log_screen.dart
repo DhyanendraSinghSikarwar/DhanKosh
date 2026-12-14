@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/log_providers.dart';
@@ -10,6 +10,7 @@ import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/log/app_logger.dart';
 import 'package:hisaab/shared/log/log_format.dart';
 import 'package:hisaab/shared/log/log_models.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Diagnostic log (F-35): view, filter, export, copy and clear the local log.
 class DiagnosticLogScreen extends ConsumerStatefulWidget {
@@ -131,10 +132,9 @@ class _State extends ConsumerState<DiagnosticLogScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text(
-                  'Logs stay on this phone. They never include messages, '
-                  'amounts or names.',
-                  key: Key('log-note'),
+                Text(
+                  t('Logs stay on this phone. They never include messages, amounts or names.'),
+                  key: const Key('log-note'),
                 ),
                 const SizedBox(height: 8),
                 Text(

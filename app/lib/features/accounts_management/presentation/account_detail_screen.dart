@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/accounts_providers.dart';
@@ -14,6 +14,7 @@ import 'package:hisaab/features/accounts_management/presentation/gap_card.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 enum _Action {
@@ -170,8 +171,12 @@ class AccountDetailScreen extends ConsumerWidget {
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  'Spent this month: '
-                  '${formatAmount(item.monthSpent, masked: masked)}',
+                  t(
+                    'Spent this month: {v}',
+                    args: {
+                      'v': formatAmount(item.monthSpent, masked: masked),
+                    },
+                  ),
                   key: const Key('detail_month_spent'),
                 ),
                 if (a.accountType != null)

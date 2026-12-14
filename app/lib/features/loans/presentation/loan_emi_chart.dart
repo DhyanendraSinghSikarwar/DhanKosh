@@ -1,8 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/loans/domain/amortization.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Stacked bars of principal and interest per EMI (yearly sums beyond 24
 /// instalments), with the paid share highlighted by the legend (B13).

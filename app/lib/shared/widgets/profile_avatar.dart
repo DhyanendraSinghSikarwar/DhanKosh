@@ -1,6 +1,7 @@
 import 'dart:io';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 /// Round profile picture: the saved photo, else the name's initials
 /// (FR-27-20). Pure widget: pass `UserProfile.name` and `photoPath`.

@@ -1,3 +1,5 @@
+import 'package:hisaab/features/localization/domain/language.dart';
+
 /// What a "Needs attention" row is about (FR-17-25).
 enum AttentionKind { duplicates, bill, statement, card, update }
 
@@ -56,8 +58,8 @@ List<AttentionItem> buildAttention({
     if (reviewCount > 0)
       AttentionItem(
         kind: AttentionKind.duplicates,
-        title: '$reviewCount to review',
-        detail: 'Possible duplicates',
+        title: t('{reviewCount} to review', args: {'reviewCount': reviewCount}),
+        detail: t('Possible duplicates'),
         route: '/review',
       ),
     if (due.isNotEmpty)
@@ -90,8 +92,11 @@ List<AttentionItem> buildAttention({
     if (updateVersion != null)
       AttentionItem(
         kind: AttentionKind.update,
-        title: 'Update $updateVersion available',
-        detail: 'Tap to see what changed',
+        title: t(
+          'Update {updateVersion} available',
+          args: {'updateVersion': updateVersion},
+        ),
+        detail: t('Tap to see what changed'),
         route: '/settings/updates',
         dismissVersion: updateVersion,
       ),

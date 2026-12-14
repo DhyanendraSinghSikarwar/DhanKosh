@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/features/analytics/domain/analytics_math.dart';
 import 'package:hisaab/features/analytics/domain/analytics_models.dart';
 import 'package:hisaab/features/analytics/domain/ledger_math.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/charts/chart_card.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
 import 'package:hisaab/shared/widgets/charts/chart_style.dart';
 import 'package:hisaab/shared/widgets/charts/line_chart_view.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Formats paise for display.
 typedef MoneyText = String Function(int minor);
@@ -314,8 +316,7 @@ class CashProjectionCard extends StatelessWidget {
         context,
         'Cash balance, next 30 days',
         Text(
-          'No bank balance known yet. Balances are read from bank SMS, or you '
-          'can set one on an account.',
+          t('No bank balance known yet. Balances are read from bank SMS, or you can set one on an account.'),
           key: const Key('analytics-cash-empty'),
           style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
         ),

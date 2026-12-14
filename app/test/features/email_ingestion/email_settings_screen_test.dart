@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/di/email_providers.dart';
 import 'package:hisaab/core/errors/failure.dart';
 import 'package:hisaab/features/email_ingestion/domain/entities/raw_email.dart';
 import 'package:hisaab/features/email_ingestion/presentation/email_settings_screen.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 import '../../support/email_fakes.dart';
 import '../../support/pipeline_fakes.dart';

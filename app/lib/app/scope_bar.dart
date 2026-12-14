@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/scope_providers.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart' show Book;
 import 'package:hisaab/features/search_filters/domain/ledger_view_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 const Map<Book, String> _bookLabels = {
   Book.all: 'All books',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/home_cards_providers.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
@@ -8,6 +8,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/app_icons.dart';
 import 'package:hisaab/shared/widgets/mock_kit.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Card dues of the month (or one day) shown on the Bills calendar page,
 /// with Mark paid (FR-14-28). [month] is the first day of the month (UTC);
@@ -54,7 +55,7 @@ class BillsCardDues extends ConsumerWidget {
               key: Key('bills_card_due_${r.id}'),
               icon: AppIcons.cards,
               divider: i < rows.length - 1,
-              title: '${r.name} card bill',
+              title: t('{name} card bill', args: {'name': r.name}),
               subtitle: '${r.paid ? 'Paid' : 'Due'} · '
                   '${cardDate(r.date.difference(DateTime.utc(1970)).inDays)}',
               amount: cardWhole(r.owed, masked: masked),

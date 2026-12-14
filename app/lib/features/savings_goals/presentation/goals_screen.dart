@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/goals_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
@@ -11,6 +11,7 @@ import 'package:hisaab/features/savings_goals/presentation/contribution_sheet.da
 import 'package:hisaab/features/savings_goals/presentation/goal_sheet.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 const _mon = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
@@ -193,8 +194,10 @@ class _RoundUpCard extends ConsumerWidget {
             ),
           const SizedBox(height: 4),
           Text(
-            'You could have saved '
-            '${formatAmount(total, masked: masked)} this month',
+            t(
+              'You could have saved {v} this month',
+              args: {'v': formatAmount(total, masked: masked)},
+            ),
             key: const Key('roundup-total'),
           ),
           Text(

@@ -1,5 +1,6 @@
+import 'dart:convert';
+
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
-import 'package:yaml/yaml.dart';
 
 /// Supported languages (FR-29-04); English is built in.
 enum Language {
@@ -46,15 +47,15 @@ class CatalogueFormatException implements Exception {
   String toString() => 'CatalogueFormatException: $message';
 }
 
-/// Parses a catalogue (`assets/l10n/<code>.yaml`): `version`, `code` and a
-/// `strings` map of English text to translation. Blank translations are
+/// Parses a catalogue (`assets/l10n/<code>.json`): `version`, `code` and a
+/// `strings` object of English text to translation. Blank translations are
 /// ignored, so a string still waiting for its translation shows in English
 /// (FR-29-05).
 Map<String, String> parseCatalogue(String body) {
   final Object? doc;
   try {
-    doc = loadYaml(body);
-  } on YamlException catch (e) {
+    doc = jsonDecode(body);
+  } on FormatException catch (e) {
     throw CatalogueFormatException(e.message);
   }
   if (doc is! Map || doc['strings'] is! Map) {
@@ -82,6 +83,10 @@ class Translator {
     return s;
   }
 
+  /// The translation of [english] when the catalogue has it, else [english]
+  /// (labels shown through `Text`, FR-29-16).
+  String lookup(String english) => strings[english] ?? english;
+
   /// Plural by separate keys (FR-29-16).
   String plural(int n, String one, String other) =>
       call(n == 1 ? one : other, args: {'n': n});
@@ -99,6 +104,6 @@ String t(String english, {Map<String, Object?> args = const {}}) =>
 
 /// Where catalogues come from: the app's bundled files (FR-29-05).
 abstract interface class LanguageCatalogue {
-  /// The raw YAML of [l], or null when the language has no file.
+  /// The raw JSON of [l], or null when the language has no file.
   Future<String?> load(Language l);
 }

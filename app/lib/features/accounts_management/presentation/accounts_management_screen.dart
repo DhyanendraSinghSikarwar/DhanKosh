@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/accounts_providers.dart';
@@ -19,6 +19,7 @@ import 'package:hisaab/features/portfolio/domain/net_worth.dart' show Book;
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 import 'package:parser_core/parser_core.dart';
 
 /// Accounts list (route `/accounts`): FR-13-04 (sections, Phase 1), FR-13-05
@@ -79,7 +80,7 @@ class AccountsManagementScreen extends ConsumerWidget {
             return EmptyState(
               icon: Icons.account_balance_outlined,
               title: t('No accounts yet'),
-              hint: 'Add one, or read your SMS.',
+              hint: t('Add one, or read your SMS.'),
             );
           }
           final shown = items.where((a) => _inBook(a.account, book)).toList();
@@ -137,7 +138,7 @@ class AccountsManagementScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Text(
-                    'Hidden (${hidden.length})',
+                    t('Hidden ({length})', args: {'length': hidden.length}),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
@@ -157,7 +158,7 @@ class AccountsManagementScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
                   child: Text(
-                    'Ignored (${ignored.length})',
+                    t('Ignored ({length})', args: {'length': ignored.length}),
                     style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
@@ -335,7 +336,10 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '$accounts accounts · $cards cards · $label',
+            t(
+              '{accounts} accounts · {cards} cards · {label}',
+              args: {'accounts': accounts, 'cards': cards, 'label': label},
+            ),
             style: theme.textTheme.bodySmall,
           ),
         ],

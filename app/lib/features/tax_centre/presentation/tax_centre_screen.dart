@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/analytics_providers.dart';
 import 'package:hisaab/app/di/backup_providers.dart';
@@ -13,6 +13,7 @@ import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/report/pdf_report_renderer.dart';
 import 'package:hisaab/shared/ui/capture_png.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 final GlobalKey _shotKey = GlobalKey(debugLabel: 'tax-share-shot');
 
@@ -206,7 +207,10 @@ class TaxCentreScreen extends ConsumerWidget {
         const <TaxSlab>[];
     return [
       Text(
-        '${plan.fyLabel} estimate. FY 2026-27 rules unconfirmed.',
+        t(
+          '{fyLabel} estimate. FY 2026-27 rules unconfirmed.',
+          args: {'fyLabel': plan.fyLabel},
+        ),
         key: const Key('tax-note'),
         style: tt.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
       ),
@@ -221,7 +225,10 @@ class TaxCentreScreen extends ConsumerWidget {
         row('Total', money(plan.income), style: tt.titleSmall),
         if (plan.est.estimated)
           Text(
-            'Estimated from ${plan.est.monthsOfData} months of data',
+            t(
+              'Estimated from {monthsOfData} months of data',
+              args: {'monthsOfData': plan.est.monthsOfData},
+            ),
             style: tt.bodySmall,
           ),
       ]),

@@ -5,6 +5,7 @@ import 'package:hisaab/features/credit_cards/domain/card_reminder_plan.dart';
 import 'package:hisaab/features/expense_tracking/domain/budget.dart';
 import 'package:hisaab/features/expense_tracking/domain/budget_math.dart';
 import 'package:hisaab/features/expense_tracking/domain/spend_calc.dart';
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/news_support_updates/domain/version_compare.dart';
 import 'package:hisaab/features/recurring_transactions/domain/price_change.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_tx.dart';
@@ -69,12 +70,12 @@ abstract final class AlertRules {
       actions: [
         AlertAction(
           id: 'unrecOpen',
-          label: 'Add',
+          label: t('Add'),
           payload: {'id': '$messageId'},
         ),
         AlertAction(
           id: 'unrecNot',
-          label: 'Not a payment',
+          label: t('Not a payment'),
           payload: {'id': '$messageId'},
         ),
       ],
@@ -194,7 +195,7 @@ abstract final class AlertRules {
           key: key,
           channel: AlertChannel.budgetsBills,
           notificationId: AlertText.stableId(key),
-          title: '${a.label} balance is low',
+          title: t('{label} balance is low', args: {'label': a.label}),
           body: '${AlertText.money(a.balanceMinor)} left, below '
               '${AlertText.money(a.thresholdMinor)}.',
           link: 'hisaab://account/${a.id}',
@@ -267,7 +268,7 @@ abstract final class AlertRules {
           key: key,
           channel: AlertChannel.budgetsBills,
           notificationId: AlertText.stableId(key),
-          title: 'Untracked change',
+          title: t('Untracked change'),
           body: text,
           link: 'hisaab://account/${g.accountId}',
         ),
@@ -337,12 +338,12 @@ abstract final class AlertRules {
           actions: [
             AlertAction(
               id: 'com.hisaab.app.CARD_DUE_PAID',
-              label: 'Mark paid',
+              label: t('Mark paid'),
               payload: {'cardId': '${c.cardId}', 'dueEpochDay': '$due'},
             ),
             AlertAction(
               id: 'com.hisaab.app.CARD_DUE_SNOOZE',
-              label: 'Remind tomorrow',
+              label: t('Remind tomorrow'),
               payload: {'cardId': '${c.cardId}', 'dueEpochDay': '$due'},
             ),
           ],
@@ -429,7 +430,7 @@ abstract final class AlertRules {
         ),
         AlertAction(
           id: 'more',
-          label: 'More…',
+          label: t('More…'),
           payload: {'txId': '$txId'},
         ),
       ],
@@ -646,10 +647,14 @@ abstract final class AlertRules {
           body: 'Not paid yet.',
           link: 'hisaab://bills',
           actions: [
-            AlertAction(id: 'billPaid', label: 'Mark paid', payload: payload),
+            AlertAction(
+              id: 'billPaid',
+              label: t('Mark paid'),
+              payload: payload,
+            ),
             AlertAction(
               id: 'billSkip',
-              label: 'Skip this time',
+              label: t('Skip this time'),
               payload: payload,
             ),
           ],
@@ -770,7 +775,7 @@ abstract final class AlertRules {
       key: key,
       channel: AlertChannel.budgetsBills,
       notificationId: AlertText.stableId(key),
-      title: 'DhanKosh $version is available',
+      title: t('DhanKosh {version} is available', args: {'version': version}),
       body: 'Open About and updates to install it.',
       link: 'hisaab://updates',
     );

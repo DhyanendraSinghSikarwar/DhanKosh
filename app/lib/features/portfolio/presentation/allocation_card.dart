@@ -1,10 +1,12 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/portfolio/domain/portfolio_class.dart';
 import 'package:hisaab/features/portfolio/presentation/portfolio_class_style.dart';
 import 'package:hisaab/features/portfolio/presentation/section_info_label.dart';
 import 'package:hisaab/shared/widgets/app_card.dart';
 import 'package:hisaab/shared/widgets/charts/chart_sizing.dart';
+import 'package:hisaab/shared/widgets/tr_text.dart';
 
 /// Allocation donut, class bar and legend rows by asset class (FR-16-02,
 /// FR-16-41). Tapping a slice or row focuses that class; tapping it again
@@ -160,7 +162,10 @@ class AllocationCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '${shown.length} asset classes',
+                        t(
+                          '{length} asset classes',
+                          args: {'length': shown.length},
+                        ),
                         style: TextStyle(fontSize: 12, color: muted),
                       ),
                     ],
