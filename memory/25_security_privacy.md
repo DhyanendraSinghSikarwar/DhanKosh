@@ -6,7 +6,7 @@
 | Status | In progress (Phase 5: app lock gate, Security & privacy screen and More tile done; native biometric prompt, theme and FragmentActivity change are not compiled or run on a device; Keystore sealing stays on flutter_secure_storage; hosted text size and backup rows, skip-hop callers, FLAG_SECURE, widget masking pending; 2026-10-26: auto-lock timeout, Lock now, block screenshots (FLAG_SECURE, Kotlin not compiled here), failed-attempt delay and inbox entry, Erase all data with export offer and typed word done in Dart; Kotlin change unverified on a device) |
 | Priority | P0 |
 | Phase | 5 (secure-storage helper is built in Phase 0 and reused by Phase 2 email) |
-| Last Updated | 2026-10-26 |
+| Last Updated | 2026-12-14 |
 
 ## 1. Description
 
@@ -175,6 +175,7 @@ Sections in order: App lock switch; Hide amounts switch; Text size Segmented (Sm
 - FR-25-24: After 5 failed or cancelled prompts in a row the next prompt is refused for 30 s, doubling per further failure to 5 min; the lock screen shows "Too many attempts. Try again in N s" and disables Unlock. A success resets the count.
 - FR-25-25: A success after 3 or more failures records one Activity entry (source Problems, error `UnlockFailed`, note "N failed unlock attempts", counts only) so it appears in the Inbox; nothing about the attempts is stored otherwise.
 - FR-25-26: "Erase all data" replaces the plain clear: dialog with Export first (opens Backup & Export), Continue, then a dialog requiring the typed word ERASE. It deletes every table, saved statement passwords, bank identity details and the mailbox password; the session stays unlocked. The Settings developer tool keeps its own clear (developer flag).
+- FR-25-27: "Shake to hide" (Security & privacy, off by default): while the app is open, a deliberate shake of the phone (three strong accelerometer readings inside one second) hides or shows amounts, with a light vibration. The sensor is read only while the setting is on and the app is in front.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -432,3 +433,4 @@ Phase 5 (2026-10-21). Code: `features/security_privacy/{domain,data,presentation
 | 2026-10-21 | Phase 5 security + activity log landed | Phase 5 |
 | 2026-10-22 | Hardening: lock skip around system flows, Home SMS card, activity entries | Hardening |
 | 2026-10-26 | Auto-lock timeout, Lock now, block screenshots, failed-attempt delay and entry, Erase all data (FR-25-21..26) | Fold adoption |
+| 2026-12-14 | FR-25-27 shake to hide | Backlog (W18) |

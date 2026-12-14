@@ -257,7 +257,7 @@ class TransactionRepositoryImpl implements TransactionRepository {
           hash: '${p.transactionHash}#$src:${item.sourceMessageId}',
           flagged: (existingId, reasonText),
           rule: rule,
-          transferDir: ownDir,
+          transferDir: ownDir ?? item.transferDir,
         );
       case DedupNew():
         outcome = IngestOutcome.inserted;
@@ -267,7 +267,7 @@ class TransactionRepositoryImpl implements TransactionRepository {
           accountId,
           hash: newHash,
           rule: rule,
-          transferDir: ownDir,
+          transferDir: ownDir ?? item.transferDir,
         );
     }
 
@@ -824,6 +824,28 @@ class TransactionRepositoryImpl implements TransactionRepository {
     // Lists listen to `transactions`; tell them the names changed.
     _db.markTablesUpdated({_db.transactions});
   }
+
+  @override
+  Future<Map<String, String>> merchantAliasMap() => _aliases();
+
+  @override
+  Future<void> restoreMerchantAlias(String key, String alias) async {
+    final have = await (_db.select(_db.merchantAliases)
+          ..where((t) => t.merchantKey.equals(key)))
+        .getSingleOrNull();
+    if (have != null || key.isEmpty || alias.trim().isEmpty) return;
+    await _db.into(_db.merchantAliases).insert(
+          MerchantAliasesCompanion.insert(
+            merchantKey: key,
+            alias: alias.trim(),
+            updatedAt: _now(),
+          ),
+        );
+    _db.markTablesUpdated({_db.transactions});
+  }
+
+  @override
+  Future<Set<String>> neutralPayeeEntries() => _neutralEntries();
 
   Future<Map<String, String>> _aliases() async => {
         for (final a in await _db.select(_db.merchantAliases).get())

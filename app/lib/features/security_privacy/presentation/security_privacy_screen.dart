@@ -95,6 +95,7 @@ class SecurityPrivacyScreen extends ConsumerWidget {
     final avail = ref.watch(authAvailabilityProvider).value;
     final timeout = ref.watch(autoLockMinutesProvider).value ?? 0;
     final block = ref.watch(blockScreenshotsProvider).value ?? false;
+    final shake = ref.watch(shakeToHideProvider).value ?? false;
     final canLock = avail == AuthAvailability.available;
     final text = Theme.of(context).textTheme;
     return Scaffold(
@@ -120,6 +121,16 @@ class SecurityPrivacyScreen extends ConsumerWidget {
             onChanged: (v) => ref
                 .read(settingsRepositoryProvider)
                 .write(SettingKeys.hideAmounts, v),
+          ),
+          SwitchListTile(
+            key: const Key('shake-to-hide-switch'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(t('Shake to hide')),
+            subtitle: Text(t('Shake the phone to hide or show amounts')),
+            value: shake,
+            onChanged: (v) => ref
+                .read(settingsRepositoryProvider)
+                .write(SecuritySettings.shakeToHide, v),
           ),
           if (lock) ...[
             ListTile(

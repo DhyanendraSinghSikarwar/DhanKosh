@@ -156,6 +156,21 @@ void main() {
     expect(c.read(lockControllerProvider).status, LockStatus.locked);
   });
 
+  // FR-25-27
+  testWidgets('shake to hide is off until turned on', (t) async {
+    await pump(t, lock: false);
+    expect(
+      await t.runAsync(() => env.settings.read(SecuritySettings.shakeToHide)),
+      isFalse,
+    );
+    await t.tap(find.byKey(const Key('shake-to-hide-switch')));
+    await settle(t);
+    expect(
+      await t.runAsync(() => env.settings.read(SecuritySettings.shakeToHide)),
+      isTrue,
+    );
+  });
+
   testWidgets('timeout and lock now only show with the lock on', (t) async {
     await pump(t, lock: false);
     expect(find.byKey(const Key('auto-lock-dropdown')), findsNothing);

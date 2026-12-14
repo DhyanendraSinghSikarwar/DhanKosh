@@ -122,6 +122,15 @@ abstract interface class TransactionRepository {
   /// null or blank removes it (FR-09-20).
   Future<void> setMerchantAlias(int id, String? alias);
 
+  /// Every merchant alias, payee key to display name (FR-24-39).
+  Future<Map<String, String>> merchantAliasMap();
+
+  /// Sets the alias of payee [key] when it has none (a restore, FR-24-39).
+  Future<void> restoreMerchantAlias(String key, String alias);
+
+  /// The payees kept out of spend and income (FR-08-32).
+  Future<Set<String>> neutralPayeeEntries();
+
   /// Leaves [ids] out of (or back in) every total; balances are unchanged
   /// (FR-10-24).
   Future<void> setExcluded(List<int> ids, {required bool excluded});

@@ -8,6 +8,9 @@ abstract final class SecuritySettings {
   /// Block screenshots and the recents preview (FR-25-23).
   static const blockScreenshots = SettingKey<bool>('block_screenshots', false);
 
+  /// Shaking the phone hides or shows amounts (FR-25-27). Off by default.
+  static const shakeToHide = SettingKey<bool>('shake_to_hide', false);
+
   /// Allowed timeout choices in minutes (FR-25-21).
   static const timeoutChoices = [0, 1, 5, 15];
 

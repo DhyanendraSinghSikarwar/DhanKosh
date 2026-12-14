@@ -5,6 +5,7 @@ import 'package:hisaab/app/device_hooks.dart';
 import 'package:hisaab/app/di/appearance_providers.dart';
 import 'package:hisaab/app/lock_gate.dart';
 import 'package:hisaab/app/router.dart';
+import 'package:hisaab/app/shake_hide.dart';
 import 'package:hisaab/app/startup_tasks.dart';
 import 'package:hisaab/app/theme/app_theme.dart';
 import 'package:hisaab/features/dashboard_home/domain/home_logic.dart';
@@ -59,8 +60,10 @@ class HisaabApp extends ConsumerWidget {
               child: AppLifecycleGate(
                 child: AlertsLifecycle(
                   child: DeviceHooks(
-                    child: StartupTasks(
-                      child: child ?? const SizedBox.shrink(),
+                    child: ShakeHide(
+                      child: StartupTasks(
+                        child: child ?? const SizedBox.shrink(),
+                      ),
                     ),
                   ),
                 ),

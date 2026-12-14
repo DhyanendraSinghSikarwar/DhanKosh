@@ -446,4 +446,43 @@ void main() {
       'n',
     );
   });
+
+  // FR-24-39
+  group('what used to be left out of a backup', () {
+    test(
+        'aliases, payees not counted, low-balance and transfer direction '
+        'round trip', () async {
+      final a = TestEnv();
+      addTearDown(a.close);
+      final r = await a.ingest(
+        parsed(
+          merchant: 'Priya Sharma',
+          amountMinor: 300000,
+          ref: 'XFER0000001',
+        ),
+      );
+      await a.txs.markPayeeNeutral('Priya Sharma');
+      await a.txs.setMerchantAlias(r.transactionId!, 'Wife');
+      await a.accounts.setLowBalance(1, 500000);
+      final doc = await dataOf(a).collect(now: t0);
+      expect(doc['aliases'], isNotEmpty);
+      expect(doc['neutralPayees'], ['priya sharma']);
+
+      final b = TestEnv();
+      addTearDown(b.close);
+      await dataOf(b).restore(doc);
+      expect(await b.txs.neutralPayeeEntries(), {'priya sharma'});
+      expect((await b.txs.merchantAliasMap()).values, ['Wife']);
+      expect((await b.accounts.byId(1))!.lowBalanceMinor, 500000);
+      final row = (await b.db
+              .customSelect(
+                'SELECT type, transfer_dir d FROM transactions',
+              )
+              .get())
+          .single
+          .data;
+      expect(row['type'], 'TRANSFER');
+      expect(row['d'], -1);
+    });
+  });
 }

@@ -91,6 +91,7 @@ final backupSettings = <SettingKey<Object>>[
   SettingKeys.checkUpdates,
   SecuritySettings.autoLockMinutes,
   SecuritySettings.blockScreenshots,
+  SecuritySettings.shakeToHide,
   weeklySummaryKey,
   dailySummaryKey,
   billRemindersKey,
@@ -201,6 +202,7 @@ class BackupData {
         'excluded': t.excluded,
         'tags': t.tags,
         'inr': t.inrMinor,
+        'dir': t.transferDir,
         'sources': [
           for (final s in sources)
             {
@@ -261,6 +263,7 @@ class BackupData {
             'usage': enumToDb(a.usage),
             'manual': a.manualBalanceMinor,
             'manualAt': a.manualBalanceAt,
+            'lowBalance': a.lowBalanceMinor,
             'hidden': a.hidden,
             'balance': a.latestBalanceMinor,
             'limit': a.availableLimitMinor,
@@ -414,6 +417,8 @@ class BackupData {
             'platform': o.platform,
           },
       ],
+      'aliases': await _d.txs.merchantAliasMap(),
+      'neutralPayees': (await _d.txs.neutralPayeeEntries()).toList()..sort(),
       'settings': settings,
     };
   }
@@ -578,6 +583,9 @@ class BackupData {
         if (a['hidden'] == true) {
           await _d.accounts.setHidden(id, hidden: true);
         }
+        if (a['lowBalance'] != null) {
+          await _d.accounts.setLowBalance(id, a['lowBalance'] as int?);
+        }
       } else {
         if (existing.colorArgb == null && a['color'] != null) {
           await _d.accountAdmin?.setColor(existing.id, a['color'] as int?);
@@ -593,6 +601,12 @@ class BackupData {
         }
         if (existing.accountType == null && type != null) {
           await _d.accounts.setType(existing.id, type);
+        }
+        if (existing.lowBalanceMinor == null && a['lowBalance'] != null) {
+          await _d.accounts.setLowBalance(
+            existing.id,
+            a['lowBalance'] as int?,
+          );
         }
         if (existing.manualBalanceMinor == null && a['manual'] != null) {
           await _d.accounts.setManualBalance(
@@ -716,12 +730,25 @@ class BackupData {
               for (final g in (t['tags'] as List?) ?? const <Object?>[])
                 if (g is String) g,
             ],
+            transferDir: t['dir'] as int?,
           ),
         );
       }
     }
     final report = await _d.txs.ingestBatch(items);
     bump('transactions', report.inserted);
+
+    // Payee names shown instead of the bank's, and payees kept out of spend
+    // and income (FR-24-39).
+    for (final e in ((doc['aliases'] as Map?) ?? const {}).entries) {
+      await _d.txs.restoreMerchantAlias(e.key as String, e.value as String);
+    }
+    final have = await _d.txs.neutralPayeeEntries();
+    for (final n in (doc['neutralPayees'] as List?) ?? const <Object?>[]) {
+      if (n is String && !have.contains(n)) {
+        await _d.txs.markPayeeNeutral(n);
+      }
+    }
 
     // Per-row fields ingest cannot carry (category choices, sub-category).
     final byHash = {

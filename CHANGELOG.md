@@ -4,6 +4,10 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Shake to hide (Security & privacy): shake the phone to hide or show amounts. Off by default.
+- Backups now also carry merchant names you set, payees not counted, low-balance alerts and which way transfers moved.
+
 ## [0.0.12] - 2026-12-06
 
 ### Added

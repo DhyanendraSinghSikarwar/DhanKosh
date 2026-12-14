@@ -12,6 +12,7 @@ class IngestItem {
     this.excluded = false,
     this.tags = const [],
     this.phoneLast4s = const {},
+    this.transferDir,
   });
 
   final ParsedTransaction parsed;
@@ -31,6 +32,9 @@ class IngestItem {
   /// Restored tags (FR-08-29).
   final List<String> tags;
   final Set<String> phoneLast4s;
+
+  /// Restored direction of a transfer row, +1 in or -1 out (FR-13-28).
+  final int? transferDir;
 }
 
 enum IngestOutcome { inserted, merged, flagged, skipped }

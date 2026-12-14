@@ -37,6 +37,11 @@ Stream<bool> blockScreenshots(Ref ref) => ref
     .watch(settingsRepositoryProvider)
     .watch(SecuritySettings.blockScreenshots);
 
+/// Whether shaking the phone hides or shows amounts (FR-25-27).
+@Riverpod(keepAlive: true)
+Stream<bool> shakeToHide(Ref ref) =>
+    ref.watch(settingsRepositoryProvider).watch(SecuritySettings.shakeToHide);
+
 /// Stored activity log (F-22).
 @Riverpod(keepAlive: true)
 ActivityLogRepository activityLogRepository(Ref ref) =>

@@ -76,4 +76,7 @@ Status is kept in section 5.
 | W17 | Receipts done (FR-08-31, schema v14); groups, category split and people split not built |
 | W17b | Done: groups (F-39), split with people (F-40), category split (F-41); in More and on the transaction detail |
 | W16 | Skipped: DhanKosh already has merchant rules (exact/contains) and monthly budgets; multi-condition rules and budget groups are not built |
-| W13, W14, W15, W18 | Pending |
+| W13 | Done (FR-24-34..38) |
+| W14 | Skipped by the owner |
+| W15 | Done (FR-30-16) |
+| W18 | Done (FR-25-27) |
