@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.14] - 2026-12-14
+
 ### Added
 - Every card shows its bank's logo and network; tapping it gives a soft tint (none with pure black).
 - Many more outlets and platforms get a coloured brand badge on rows (Reliance Trends, Pantaloons, Zudio, Tanishq, Theobroma, Delhivery and more).
