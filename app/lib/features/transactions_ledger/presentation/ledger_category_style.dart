@@ -39,6 +39,41 @@ import 'package:parser_core/parser_core.dart' show Category;
       Category.other => (icon: Icons.category, color: AppIcons.blue),
     };
 
+/// Whether category icons are coloured (FR-28-32); provided at the app root so
+/// plain widgets need no providers. Defaults to coloured.
+class CategoryIconStyleScope extends InheritedWidget {
+  /// Creates the scope.
+  const CategoryIconStyleScope({
+    required this.colored,
+    required super.child,
+    super.key,
+  });
+
+  /// Coloured icons when true, one neutral tone when false.
+  final bool colored;
+
+  /// Whether icons below [context] are coloured.
+  static bool coloredOf(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<CategoryIconStyleScope>()
+          ?.colored ??
+      true;
+
+  @override
+  bool updateShouldNotify(CategoryIconStyleScope old) => colored != old.colored;
+}
+
+/// [categoryStyle] honouring the colored/simple icon setting (FR-28-32).
+({IconData icon, Color color}) categoryStyleOf(
+  BuildContext context,
+  Category c,
+) {
+  final s = categoryStyle(c);
+  return CategoryIconStyleScope.coloredOf(context)
+      ? s
+      : (icon: s.icon, color: Theme.of(context).colorScheme.onSurfaceVariant);
+}
+
 /// Donut / bar colours by rank, as in the approved mock; ranks past 6 grey.
 const List<Color> rankColors = [
   AppIcons.mint,

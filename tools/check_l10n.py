@@ -26,8 +26,31 @@ def unescape(s: str) -> str:
     return re.sub(r"\\(.)", lambda m: ESC.get(m.group(1), m.group(1)), s)
 
 
-def code_keys() -> set:
+EXTRA_FILES = [
+    ROOT / "app" / "packages" / "parser_core" / "lib" / "src" / "model" / "model.dart",
+    ROOT / "app" / "packages" / "parser_core" / "lib" / "src" / "merchant" / "subcategory_data.dart",
+]
+CATEGORY = re.compile(r"^\s+\w+\('([^']+)'\)[,;]\s*$", re.M)
+SUBCAT = re.compile(r"SubcategoryDef\(\s*'((?:[^'\\]|\\.)*)'", re.S)
+
+
+def name_keys() -> set:
+    """Category and sub-category names, which are shown through `Text` and so
+    need a catalogue entry although no `t('...')` call names them (FR-29-16)."""
     keys = set()
+    model, subs = EXTRA_FILES
+    if model.exists():
+        text = model.read_text()
+        start = text.find("enum Category")
+        end = text.find("}", start)
+        keys.update(CATEGORY.findall(text[start:end]))
+    if subs.exists():
+        keys.update(unescape(m) for m in SUBCAT.findall(subs.read_text()))
+    return keys
+
+
+def code_keys() -> set:
+    keys = set(name_keys())
     for f in LIB.rglob("*.dart"):
         if f.name.endswith((".g.dart", ".freezed.dart")):
             continue

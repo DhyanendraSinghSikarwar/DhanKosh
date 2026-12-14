@@ -141,6 +141,225 @@ const List<(String, String, int)> _monograms = [
   (r'physics\s*wallah|physicswallah', 'PhysicsWallah', 0xFF3D5AFE),
   (r'\bondc\b', 'ONDC', 0xFF2E7D32),
   (r'dmart\s*ready', 'DMart Ready', 0xFF00843D),
+  // Apparel and lifestyle
+  (r'reliance\s*trends|\btrends\b', 'Reliance Trends', 0xFFD81B60),
+  (r'reliance\s*(digital|retail|smart|fresh)', 'Reliance Retail', 0xFF1565C0),
+  ('pantaloons', 'Pantaloons', 0xFFE53935),
+  (r'\blifestyle\b(?!\s*(bill|store credit))', 'Lifestyle', 0xFFF9A825),
+  (r'\bwestside\b', 'Westside', 0xFF3E2723),
+  (r'\bzudio\b', 'Zudio', 0xFF212121),
+  (r'v[\s-]*mart|vishal\s*mega', 'V-Mart', 0xFFE53935),
+  (r'max\s*fashion|\bmax\s*retail', 'Max Fashion', 0xFFFFB300),
+  (r'shoppers?\s*stop', 'Shoppers Stop', 0xFF212121),
+  (r'h\s*&\s*m\b|\bh and m\b', 'H&M', 0xFFE50010),
+  (r'\bzara\b', 'Zara', 0xFF212121),
+  (r'\buniqlo\b', 'Uniqlo', 0xFFE60012),
+  ('levi.?s', "Levi's", 0xFFC41230),
+  (r'\bpuma\b', 'Puma', 0xFF212121),
+  (r'\bnike\b', 'Nike', 0xFF212121),
+  ('adidas', 'Adidas', 0xFF212121),
+  (r'bata\b', 'Bata', 0xFFE53935),
+  ('woodland', 'Woodland', 0xFF2E7D32),
+  (
+    r'allen\s*solly|van\s*heusen|peter\s*england|louis\s*philippe',
+    'Aditya Birla Fashion',
+    0xFF283593
+  ),
+  ('fabindia', 'Fabindia', 0xFFB71C1C),
+  (r'biba\b', 'Biba', 0xFFAD1457),
+  (r'\bw\s+for\s+woman', 'W', 0xFFAD1457),
+  ('raymond', 'Raymond', 0xFF1A237E),
+  ('manyavar', 'Manyavar', 0xFF8E24AA),
+  (r'\bjockey\b', 'Jockey', 0xFFD32F2F),
+  (r'\bfirstcry\b', 'FirstCry', 0xFFF57C00),
+  (r'\bhamleys\b', 'Hamleys', 0xFFD32F2F),
+  // Jewellery
+  ('tanishq', 'Tanishq', 0xFF8D6E63),
+  (r'malabar\s*gold', 'Malabar Gold', 0xFFB8860B),
+  (r'kalyan\s*jewel', 'Kalyan Jewellers', 0xFFB71C1C),
+  ('joyalukkas', 'Joyalukkas', 0xFFB8860B),
+  ('caratlane', 'CaratLane', 0xFF8E24AA),
+  ('bluestone', 'BlueStone', 0xFF1565C0),
+  (r'senco\s*gold|pc\s*jeweller|\btbz\b', 'Jeweller', 0xFFB8860B),
+  // Electronics and home
+  (r'reliance\s*digital', 'Reliance Digital', 0xFFE53935),
+  (r'vijay\s*sales', 'Vijay Sales', 0xFFE53935),
+  (r'poorvika|sangeetha\s*mobiles', 'Mobile retail', 0xFF1565C0),
+  (r'apple\s*(store|india)', 'Apple', 0xFF212121),
+  (r'\bsamsung\b', 'Samsung', 0xFF1428A0),
+  (r'\bmi\s*(store|home)|xiaomi', 'Xiaomi', 0xFFFF6900),
+  ('oneplus', 'OnePlus', 0xFFEB0029),
+  (r'boat\s*(lifestyle)?\b', 'boAt', 0xFFE53935),
+  (r'urban\s*company|urbanclap', 'Urban Company', 0xFF212121),
+  (r'home\s*centre|homecentre', 'Home Centre', 0xFF6A1B9A),
+  (r'\bhome\s*town\b|hometown', 'HomeTown', 0xFFE65100),
+  (r'godrej\s*interio', 'Godrej Interio', 0xFF00695C),
+  ('wakefit', 'Wakefit', 0xFF1976D2),
+  ('sleepwell|duroflex|sleepyhead', 'Mattress', 0xFF3949AB),
+  // Food and beverage
+  (r'barbeque\s*nation', 'Barbeque Nation', 0xFFD32F2F),
+  (r'subway\b', 'Subway', 0xFF2E7D32),
+  ('wendy', "Wendy's", 0xFFE2203D),
+  (r'taco\s*bell', 'Taco Bell', 0xFF702082),
+  ('baskin|dunkin', 'Baskin Robbins', 0xFFE91E63),
+  (r'\bbarista\b', 'Barista', 0xFF6D4C41),
+  ('chaayos', 'Chaayos', 0xFF2E7D32),
+  (r'chai\s*point', 'Chai Point', 0xFF00796B),
+  (r'third\s*wave', 'Third Wave', 0xFF212121),
+  (r'blue\s*tokai', 'Blue Tokai', 0xFF1565C0),
+  ('theobroma', 'Theobroma', 0xFF5D4037),
+  (r'wow!?\s*momo', 'Wow Momo', 0xFFF57C00),
+  (r'faasos|behrouz|oven\s*story|lunchbox', 'Rebel Foods', 0xFFD32F2F),
+  (r'biryani\s*by\s*kilo', 'Biryani By Kilo', 0xFFE65100),
+  ('bikanervala|bikaji', 'Bikanervala', 0xFFD32F2F),
+  (r'sagar\s*ratna|saravana|MTR\b', 'South Indian', 0xFF2E7D32),
+  (r'natural.?s\s*ice|naturals', 'Naturals', 0xFF43A047),
+  (r'\bamul\b', 'Amul', 0xFFD32F2F),
+  (r'mother\s*dairy', 'Mother Dairy', 0xFF1565C0),
+  (r'licious|freshtohome|fresh\s*to\s*home', 'Fresh meat', 0xFFD32F2F),
+  (r'country\s*delight|milkbasket', 'Dairy delivery', 0xFF2E7D32),
+  (
+    r'more\s*(retail|supermarket)|big\s*bazaar|spencer',
+    'Supermarket',
+    0xFFE65100
+  ),
+  (
+    r'star\s*bazaar|nature.?s\s*basket|ratnadeep|easyday',
+    'Supermarket',
+    0xFF1565C0
+  ),
+  (r'reliance\s*(fresh|smart)', 'Reliance Smart', 0xFF2E7D32),
+  // Health, beauty, fitness
+  ('medplus', 'MedPlus', 0xFF2E7D32),
+  (r'wellness\s*forever|frank\s*ross', 'Pharmacy', 0xFF00897B),
+  (r'dr\.?\s*lal|lal\s*path', 'Dr Lal PathLabs', 0xFFD32F2F),
+  ('thyrocare|metropolis|redcliffe|healthians', 'Diagnostics', 0xFF1565C0),
+  (r'fortis|manipal|max\s*healthcare|narayana|medanta', 'Hospital', 0xFFD32F2F),
+  (r'cult\.?fit|cure\.?fit', 'Cult.fit', 0xFFFF3278),
+  (r'gold.?s\s*gym|anytime\s*fitness', 'Gym', 0xFFFFB300),
+  (
+    r'\bnaturals\s*salon|lakme\s*salon|jawed\s*habib|green\s*trends',
+    'Salon',
+    0xFFAD1457
+  ),
+  ('sephora', 'Sephora', 0xFF212121),
+  ('purplle', 'Purplle', 0xFF8E24AA),
+  (r'mamaearth|honasa|plum\s*goodness', 'Honasa', 0xFF2E7D32),
+  (r'the\s*man\s*company|bombay\s*shaving', 'Grooming', 0xFF212121),
+  // Auto and fuel
+  (r'nayara|jio.?bp|essar\s*oil', 'Fuel', 0xFF1565C0),
+  (r'fastag|\bnetc\b', 'FASTag', 0xFFE65100),
+  (r'maruti|nexa\b', 'Maruti Suzuki', 0xFF1565C0),
+  ('hyundai', 'Hyundai', 0xFF002C5F),
+  (r'tata\s*motors', 'Tata Motors', 0xFF1565C0),
+  ('mahindra', 'Mahindra', 0xFFD32F2F),
+  (
+    r'bajaj\s*auto|hero\s*moto|tvs\s*motor|\bhonda\b',
+    'Two-wheeler',
+    0xFFD32F2F
+  ),
+  (r'ather\b|ola\s*electric', 'EV', 0xFF2E7D32),
+  ('cars24|spinny|cardekho', 'Cars', 0xFF6A1B9A),
+  (r'\bbounce\b|\byulu\b|\bvogo\b', 'Bike rental', 0xFFF9A825),
+  (r'park\+|park\s*plus', 'Park+', 0xFF1565C0),
+  // Utilities, telecom, broadband
+  ('bsnl|mtnl', 'BSNL', 0xFF1565C0),
+  (
+    r'act\s*fibernet|hathway|excitel|tata\s*play\s*fiber|you\s*broadband',
+    'Broadband',
+    0xFFE65100
+  ),
+  (r'tata\s*(play|sky)|dish\s*tv|d2h|sun\s*direct', 'DTH', 0xFFD32F2F),
+  (
+    r'tata\s*power|adani\s*(electricity|energy)|bescom|msedcl|torrent\s*power|bses|cesc|tneb|tangedco|kseb|uppcl',
+    'Electricity',
+    0xFFF9A825
+  ),
+  (
+    r'indane|bharat\s*gas|hp\s*gas|mahanagar\s*gas|\bmgl\b|\bigl\b|adani\s*gas',
+    'Gas',
+    0xFFE65100
+  ),
+  (r'bwssb|jal\s*board|water\s*(board|supply)', 'Water', 0xFF1565C0),
+  // Education
+  (r'vedantu|toppr|allen\s*career|aakash', 'Coaching', 0xFF1565C0),
+  (
+    r'upgrad|simplilearn|great\s*learning|scaler|coding\s*ninjas',
+    'Upskilling',
+    0xFFD32F2F
+  ),
+  ('duolingo', 'Duolingo', 0xFF58CC02),
+  ('linkedin', 'LinkedIn', 0xFF0A66C2),
+  // Digital, apps, subscriptions
+  (r'google\s*(play|one|cloud)', 'Google', 0xFF4285F4),
+  (r'apple\.com|itunes|icloud', 'Apple', 0xFF212121),
+  (r'microsoft|xbox|office\s*365', 'Microsoft', 0xFF00A4EF),
+  ('openai|chatgpt', 'OpenAI', 0xFF10A37F),
+  (r'anthropic|claude\.ai', 'Anthropic', 0xFFD97757),
+  (r'\badobe\b', 'Adobe', 0xFFFA0F00),
+  (r'\bcanva\b', 'Canva', 0xFF00C4CC),
+  (r'\bnotion\b', 'Notion', 0xFF212121),
+  (r'github|digitalocean|\baws\b|amazon\s*web', 'Cloud', 0xFF212121),
+  (r'dream11|mpl\b|my11circle|winzo', 'Gaming', 0xFFD32F2F),
+  (r'\bsteam\b|playstation|nintendo|epic\s*games', 'Gaming', 0xFF1565C0),
+  (
+    r'jiocinema|jiosaavn|wynk|apple\s*music|audible|kindle',
+    'Media',
+    0xFF6A1B9A
+  ),
+  (
+    r'tinder|bumble|shaadi|jeevansathi|bharat\s*matrimony',
+    'Dating',
+    0xFFE91E63
+  ),
+  ('olx|quikr', 'Classifieds', 0xFF00A5A8),
+  (r'nobroker|magicbricks|99\s*acres|housing\.com', 'Property', 0xFFE53935),
+  (r'swiggy\s*(genie|one)|zomato\s*gold', 'Membership', 0xFFFC8019),
+  // Logistics and courier
+  ('delhivery', 'Delhivery', 0xFFD32F2F),
+  (
+    r'blue\s*dart|dtdc|ecom\s*express|xpressbees|shadowfax|india\s*post|ekart',
+    'Courier',
+    0xFFE65100
+  ),
+  (r'porter\b|dunzo|borzo|shiprocket', 'Delivery', 0xFF1565C0),
+  // Travel and hospitality
+  (
+    r'taj\s*(hotels|group)|\bihcl\b|oberoi|itc\s*hotels|marriott|hyatt|radisson|lemon\s*tree|treebo|fabhotels',
+    'Hotel',
+    0xFF8D6E63
+  ),
+  (r'thomas\s*cook|sotc|cox\s*and\s*kings|yatra', 'Travel agent', 0xFF1565C0),
+  (
+    r'akasa|go\s*first|alliance\s*air|air\s*asia|star\s*air',
+    'Airline',
+    0xFF1565C0
+  ),
+  (
+    r'flixbus|abhibus|intrcity|zingbus|kallada|vrl\s*travels|srs\s*travels',
+    'Bus',
+    0xFFD32F2F
+  ),
+  (
+    r'nammayatri|metro\s*rail|dmrc|bmrc|bmtc|kmrl|mmrcl',
+    'Metro & bus',
+    0xFF1565C0
+  ),
+  // Cinema and fun
+  (r'inox|cinepolis|miraj|carnival\s*cinemas', 'Cinema', 0xFF6A1B9A),
+  (
+    r'wonderla|imagica|ramoji|essel\s*world|snow\s*world|fun\s*city',
+    'Theme park',
+    0xFFE65100
+  ),
+  // Government and insurance
+  (
+    r'hdfc\s*life|sbi\s*life|max\s*life|icici\s*pru|tata\s*aia|star\s*health|care\s*health|niva\s*bupa|new\s*india\s*assurance',
+    'Insurer',
+    0xFF1565C0
+  ),
+  (r'nps\s*trust|npscra|epfo|uidai', 'Government', 0xFF1565C0),
+  (r'\bcbdt\b|\bgstn\b|\bnsdl\b|\butiitsl\b', 'Tax', 0xFF2E7D32),
 ];
 
 /// Looks up the brand of a payee (FR-09-34). Pure.

@@ -6,7 +6,7 @@
 | Status | In progress (data layer, category picker, Rules screen and editor, Category detail (donut, 12-month trend, top merchants, budget, transactions, new sub-category) done; month stepper, expandable sub-rows, sub-category delete, logos, taxonomy catalogue pending); 2026-10-27 parity: brand logos (FR-09-32) and category icon picker (FR-09-33) done; sub-category dialog hook pending |
 | Priority | P0 |
 | Phase | 1 (core ledger + SMS; rule editor and category detail finish in Phase 4) |
-| Last Updated | 2026-12-06 |
+| Last Updated | 2026-12-14 |
 
 ## 1. Description
 
@@ -365,6 +365,7 @@ Route `category/{key}?month={month}`; key is the enum name or `custom:<id>`; mon
 - FR-09-32: Bank, payment app and merchant names shall map offline to one of 140 bundled logos (`assets/logos/<key>.webp`) with the Kotlin `AppLogos` rule order (specific, merchants, generic; banks separately); `BrandLogo` shows the logo or a letter avatar. Used on ledger rows (merchant logo, else bank logo) and account tiles.
 - FR-09-33: Custom categories and sub-categories shall store an icon key; the Kotlin icon set (46 general + 78 category icons) maps to Flutter `Icons` in `CategoryIcons`; the New category dialog has an icon picker (`showNameIconDialog`), custom category chips show the icon. The sub-category dialog can call the same helper.
 - FR-09-34: Transaction rows (Transactions list, Home Recent, detail) show the payee's brand logo instead of the category icon, and the amount takes the brand's colour (readability-adjusted; Flipkart yellow, Swiggy orange, PhonePe purple). Logos are the bundled ones (FR-09-32); Namma Yatri, Magicpin, District, Navi, Angel One, Paytm Money, Bajaj Finserv, Byju's, PhysicsWallah, ONDC have no bundled logo and get a monogram in their colour. Unknown payees keep the category icon.
+- FR-09-35: Tier 1-3 outlets without a bundled logo (apparel, jewellery, electronics, food chains, grocery, pharmacy and labs, fuel and auto, utilities, courier, hotels, cinemas, insurers and more, e.g. Reliance Trends, Pantaloons, Zudio, Tanishq) get a monogram in the brand colour on rows; no new logo files are bundled (trademarks).
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -685,3 +686,4 @@ Deferred: FR-09-14 month stepper, expandable sub-rows and sub-category delete (C
 | 2026-10-27 | Logos and icons | Kotlin parity |
 | 2026-11-06 | FR-09-20 merchant alias | PennyWise comparison, W2 |
 | 2026-12-06 | FR-09-34 brand logo and brand-coloured amount on rows | Owner request |
+| 2026-12-14 | FR-09-35 more outlet monograms | Owner request

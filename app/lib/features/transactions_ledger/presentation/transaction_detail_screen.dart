@@ -417,8 +417,8 @@ class _Body extends ConsumerWidget {
                     color: theme.colorScheme.surfaceContainerHighest,
                   ),
                   child: Icon(
-                    categoryStyle(tt.category).icon,
-                    color: categoryStyle(tt.category).color,
+                    categoryStyleOf(context, tt.category).icon,
+                    color: categoryStyleOf(context, tt.category).color,
                   ),
                 ),
               const SizedBox(width: 14),

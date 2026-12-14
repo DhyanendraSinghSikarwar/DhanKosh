@@ -70,6 +70,13 @@ class ThemingCustomisationScreen extends ConsumerWidget {
                   value: a.reduceMotion,
                   onChanged: (v) => _save(ref, a.copyWith(reduceMotion: v)),
                 ),
+                SwitchListTile(
+                  key: const Key('colored-icons-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t('Colored category icons')),
+                  value: a.coloredIcons,
+                  onChanged: (v) => _save(ref, a.copyWith(coloredIcons: v)),
+                ),
                 const SizedBox(height: 8),
                 Text(t('Date format'), style: text.labelLarge),
                 const SizedBox(height: 8),

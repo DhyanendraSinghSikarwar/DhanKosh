@@ -1,15 +1,15 @@
 // FR-09-34: brand logo and brand colour on transaction rows.
-import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/theme/semantic_colors.dart';
 import 'package:hisaab/features/categorization/domain/brand_logos.dart';
 import 'package:hisaab/features/categorization/domain/brand_style.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_tx_tile.dart';
-import 'package:hisaab/shared/widgets/tr_text.dart';
 
 import '../../support/fake_ledger.dart';
 
 void main() {
+  outletTests();
   test('every bundled logo has a brand colour (banks and apps)', () {
     final missing = [
       for (final k in BrandLogos.allKeys)
@@ -72,5 +72,17 @@ void main() {
       ),
     );
     expect(find.byKey(const Key('tx-brand-2')), findsNothing);
+  });
+}
+
+void outletTests() {
+  test('Tier 1-3 outlets get a monogram brand (FR-09-35)', () {
+    expect(BrandStyles.of('RELIANCE TRENDS')!.label, 'Reliance Trends');
+    expect(BrandStyles.of('Pantaloons Fashion')!.label, 'Pantaloons');
+    expect(BrandStyles.of('ZUDIO')!.label, 'Zudio');
+    expect(BrandStyles.of('Tanishq')!.label, 'Tanishq');
+    expect(BrandStyles.of('Theobroma Foods')!.label, 'Theobroma');
+    expect(BrandStyles.of('Delhivery Ltd')!.label, 'Delhivery');
+    expect(BrandStyles.of('Some Random Shop'), isNull);
   });
 }

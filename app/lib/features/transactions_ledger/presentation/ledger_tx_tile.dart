@@ -85,7 +85,7 @@ class LedgerTxTile extends StatelessWidget {
     final scheme = theme.colorScheme;
     final sem = theme.extension<SemanticColors>()!;
     final credit = tx.type == TransactionType.credit;
-    final style = categoryStyle(tx.category);
+    final style = categoryStyleOf(context, tx.category);
     final brand = BrandStyles.of(tx.merchant, tx.upiId);
     final last4 = tx.accountLast4;
     var amount = txAmountText(tx, masked: masked, whole: true);

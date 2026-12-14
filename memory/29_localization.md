@@ -6,7 +6,7 @@
 | Status | In progress (bundled YAML catalogues for 8 languages, `t()` on screens and the check tool are done; texts built from values, some dialogs and enum labels are still English; translations not yet reviewed by native speakers) |
 | Priority | P2 |
 | Phase | 5 (the `t()` lookup API is introduced in Phase 0 so all UI strings are wrapped from the start) |
-| Last Updated | 2026-11-06 |
+| Last Updated | 2026-12-14 |
 
 ## 1. Description
 
@@ -145,6 +145,7 @@ DataStore `language`: key `language` (en, hi, bn, te, mr, ta, gu, kn), default e
 - FR-29-17: Dates, numbers and currency keep the existing English / en-IN formatting regardless of language (parity with 2.9.8).
 - FR-29-18: (superseded by FR-29-05) Catalogues are app assets, not backup data.
 - FR-29-19: Screen text is written as `t('English text')` in the presentation layer (Text, title, subtitle, label, hint, tooltip); text built from values uses `{name}` placeholders and `args`. Text stored in the database or sent in a notification from a background run is not translated.
+- FR-29-20: Catalogues are JSON (`assets/l10n/<code>.json`, `{version, code, strings}`) keyed by the English text; the app-wide `Text` widget translates literal and dynamic labels (category and sub-category names included) through the active catalogue; blank values show English.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -391,3 +392,4 @@ Landed 2026-10-21: FR-29-01, 03..12, 14, 16..18 (TC via `test/features/localizat
 | 2026-10-21 | Phase 5 theming + localization landed | Phase 5 |
 | 2026-10-27 | Audit: packs and download confirmed done; string conversion to t() and pack removal still to verify | Kotlin parity audit |
 | 2026-11-06 | Catalogues are bundled YAML files (`assets/l10n/<code>.yaml`), download and delete removed (FR-29-05..10, 12, 14, 18 amended); about 800 screen texts moved to `t()` (FR-29-19); `tools/check_l10n.py` (FR-29-15) | Owner asked for language text kept in a file per language that shows at once on change (issue I-08) |
+| 2026-12-14 | JSON catalogues, translating Text widget, all 863 strings translated for hi, bn, gu, kn, mr, ta, te | Owner request: complete language switch

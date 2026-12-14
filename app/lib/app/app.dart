@@ -12,6 +12,7 @@ import 'package:hisaab/features/dashboard_home/domain/home_logic.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/onboarding_permissions/presentation/app_lifecycle_gate.dart';
 import 'package:hisaab/features/theming_customisation/domain/appearance.dart';
+import 'package:hisaab/features/transactions_ledger/presentation/ledger_category_style.dart';
 import 'package:hisaab/shared/ui/app_dates.dart';
 
 class HisaabApp extends ConsumerWidget {
@@ -56,13 +57,16 @@ class HisaabApp extends ConsumerWidget {
               // Reduce motion (FR-28-10): the setting or the phone's own.
               disableAnimations: mq.disableAnimations || a.reduceMotion,
             ),
-            child: LockGate(
-              child: AppLifecycleGate(
-                child: AlertsLifecycle(
-                  child: DeviceHooks(
-                    child: ShakeHide(
-                      child: StartupTasks(
-                        child: child ?? const SizedBox.shrink(),
+            child: CategoryIconStyleScope(
+              colored: a.coloredIcons,
+              child: LockGate(
+                child: AppLifecycleGate(
+                  child: AlertsLifecycle(
+                    child: DeviceHooks(
+                      child: ShakeHide(
+                        child: StartupTasks(
+                          child: child ?? const SizedBox.shrink(),
+                        ),
                       ),
                     ),
                   ),

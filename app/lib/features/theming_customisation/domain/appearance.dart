@@ -115,6 +115,7 @@ class AppearanceSettings {
     this.textSize = TextSize.standard,
     this.reduceMotion = false,
     this.dateStyle = DateStyle.auto,
+    this.coloredIcons = true,
   });
 
   /// Mode.
@@ -135,6 +136,9 @@ class AppearanceSettings {
   /// How dates are written (FR-28-31).
   final DateStyle dateStyle;
 
+  /// Category icons in colour; off draws them in one neutral tone (FR-28-32).
+  final bool coloredIcons;
+
   /// Copy with changes.
   AppearanceSettings copyWith({
     ThemeModeChoice? mode,
@@ -143,6 +147,7 @@ class AppearanceSettings {
     TextSize? textSize,
     bool? reduceMotion,
     DateStyle? dateStyle,
+    bool? coloredIcons,
   }) =>
       AppearanceSettings(
         mode: mode ?? this.mode,
@@ -151,6 +156,7 @@ class AppearanceSettings {
         textSize: textSize ?? this.textSize,
         reduceMotion: reduceMotion ?? this.reduceMotion,
         dateStyle: dateStyle ?? this.dateStyle,
+        coloredIcons: coloredIcons ?? this.coloredIcons,
       );
 }
 
@@ -162,6 +168,7 @@ abstract final class AppearanceKeys {
   static const textScalePct = SettingKey<int>('text_scale_pct', 100);
   static const reduceMotion = SettingKey<bool>('reduce_motion', false);
   static const dateStyle = SettingKey<String>('date_style', 'auto');
+  static const coloredIcons = SettingKey<bool>('colored_icons', true);
 
   /// Day each budget month starts on, 1 to 31 (FR-10-25).
   static const cycleDay = SettingKey<int>('budget_cycle_day', 1);
