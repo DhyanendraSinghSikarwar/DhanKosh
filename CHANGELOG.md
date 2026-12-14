@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.13] - 2026-12-14
+
 ### Added
 - NPS, APY, Sukanya Samriddhi and EPF contributions read from SMS are listed month by month with a total in the holding. A total you type in is kept, and later messages are added on top.
 - Shake to hide (Security & privacy): shake the phone to hide or show amounts. Off by default.
