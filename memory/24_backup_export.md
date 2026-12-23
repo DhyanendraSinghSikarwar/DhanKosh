@@ -6,7 +6,7 @@
 | Status | In progress (CSV done; encrypted full backup and restore, PDF summary and portfolio reports done with tests; device pickers, Kotlin-free; large-file timing and real-device restore untested; per-account card network, colour, limits, markup and merge/link restored) |
 | Priority | P1 |
 | Phase | 5 |
-| Last Updated | 2026-12-14 |
+| Last Updated | 2026-12-23 |
 
 ## 1. Description
 
@@ -169,6 +169,7 @@ Accounts' nicknames, balances, types, merges and hidden flags, custom categories
 37. FR-24-37: Backups are month-wise: `dhankosh-base.dkbk` holds everything except transactions and `dhankosh-YYYY-MM.dkbk` holds that month's transactions, each encrypted and each openable and restorable like a full backup. A run writes only parts whose content changed since that folder last received them, or whose file is missing, so one month can be read without the rest.
 38. FR-24-38: A sync over the history window changes the months it touches, and the next run rewrites exactly those files; a failing folder never stops the other copy, and the result (Backed up, Phone copy failed, Drive copy failed) is shown with the time.
 39. FR-24-39: Backups also carry merchant aliases, the payees not counted (FR-08-32), each account's low-balance threshold, each transfer row's direction and the Shake to hide setting, and a restore puts them back.
+- FR-24-40: CSV export prefixes text that a spreadsheet would run as a formula; import removes the prefix.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -480,3 +481,4 @@ Built 2026-10-26 (Fold adoption): FR-24-17..31 done. Code: `data/backup_crypto.d
 | 2026-10-27 | Backup carries and restores account colour, network, limits, markup, debit link and merge links (FR-24-33) | Kotlin parity |
 | 2026-11-15 | FR-24-34..38 automatic month-wise backup: phone always, Drive optional via the system folder picker | Owner request (scheduled folder backup) |
 | 2026-12-14 | FR-24-39 backup carries aliases, payees not counted, low-balance thresholds, transfer direction | Known gaps from the PennyWise work |
+| 2026-12-23 | FR-24-40 CSV formula escaping | Security audit |

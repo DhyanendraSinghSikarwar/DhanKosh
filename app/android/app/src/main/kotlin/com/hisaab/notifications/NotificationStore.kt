@@ -2,6 +2,7 @@ package com.hisaab.notifications
 
 import android.content.Context
 import com.hisaab.sms.BackgroundScheduler
+import com.hisaab.sms.QueueSealer
 import io.flutter.plugin.common.EventChannel
 import org.json.JSONArray
 import org.json.JSONObject
@@ -149,7 +150,7 @@ object NotificationStore {
     fun health(context: Context): Map<String, Any?> {
         val p = prefs(context)
         val queued = try {
-            JSONArray(p.getString(KEY_QUEUE, "[]")).length()
+            JSONArray(QueueSealer.open(p.getString(KEY_QUEUE, null))).length()
         } catch (e: Exception) {
             0
         }
@@ -165,7 +166,7 @@ object NotificationStore {
     @Synchronized
     private fun enqueue(context: Context, message: Map<String, Any?>) {
         val p = prefs(context)
-        val old = JSONArray(p.getString(KEY_QUEUE, "[]"))
+        val old = JSONArray(QueueSealer.open(p.getString(KEY_QUEUE, null)))
         val next = JSONArray()
         val start = maxOf(0, old.length() - MAX_QUEUE + 1)
         for (i in start until old.length()) next.put(old.get(i))
@@ -181,13 +182,13 @@ object NotificationStore {
             }
         }
         next.put(o)
-        p.edit().putString(KEY_QUEUE, next.toString()).apply()
+        p.edit().putString(KEY_QUEUE, QueueSealer.seal(next.toString())).apply()
     }
 
     @Synchronized
     fun drain(context: Context): List<Map<String, Any?>> {
         val p = prefs(context)
-        val arr = JSONArray(p.getString(KEY_QUEUE, "[]"))
+        val arr = JSONArray(QueueSealer.open(p.getString(KEY_QUEUE, null)))
         val out = ArrayList<Map<String, Any?>>(arr.length())
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)
@@ -216,13 +217,13 @@ object NotificationStore {
     fun ack(context: Context, items: List<Map<String, Any?>>) {
         val done = items.map { "${it["key"]}|${(it["postTime"] as Number).toLong()}" }.toSet()
         val p = prefs(context)
-        val old = JSONArray(p.getString(KEY_QUEUE, "[]"))
+        val old = JSONArray(QueueSealer.open(p.getString(KEY_QUEUE, null)))
         val next = JSONArray()
         for (i in 0 until old.length()) {
             val o = old.getJSONObject(i)
             val id = "${o.optString("key", "")}|${o.optLong("postTime", 0L)}"
             if (id !in done) next.put(o)
         }
-        p.edit().putString(KEY_QUEUE, next.toString()).apply()
+        p.edit().putString(KEY_QUEUE, QueueSealer.seal(next.toString())).apply()
     }
 }

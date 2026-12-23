@@ -34,6 +34,7 @@ class WidgetSync {
   int? _today;
   int? _month;
   bool? _hidden;
+  bool _locked = false;
 
   /// (Re)subscribes with the current day and month boundaries (local zone).
   void start() {
@@ -75,6 +76,16 @@ class WidgetSync {
           },
           onError: (Object _) {},
         ),
+      )
+      // App lock also masks the home screen (FR-30-17).
+      ..add(
+        _settings.watch(SettingKeys.appLock).listen(
+          (l) {
+            _locked = l;
+            _schedule();
+          },
+          onError: (Object _) {},
+        ),
       );
   }
 
@@ -102,7 +113,7 @@ class WidgetSync {
         buildSpendWidgetData(
           todayMinor: _today ?? 0,
           monthMinor: _month ?? 0,
-          hidden: _hidden,
+          hidden: _locked ? true : _hidden,
           now: _clock(),
         ),
       );

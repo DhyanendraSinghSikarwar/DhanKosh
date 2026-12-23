@@ -6,6 +6,7 @@ import 'package:hisaab/app/di/lock_skipper_provider.dart';
 import 'package:hisaab/app/di/phase4_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/core/platform_channels/widget_channel.dart';
+import 'package:hisaab/core/utils/combine_latest.dart';
 import 'package:hisaab/features/home_widget/data/widget_updater_impl.dart';
 import 'package:hisaab/features/home_widget/domain/extra_widget_sync.dart';
 import 'package:hisaab/features/home_widget/domain/widget_sync.dart';
@@ -62,8 +63,14 @@ final extraWidgetSyncProvider = Provider<ExtraWidgetSync>((ref) {
     budgets: budgets.watchAll(),
     categorySpend: budgets.watchCategoryTotals(from, to),
     bills: ref.watch(recurringRepositoryProvider).watchAll(),
-    hidden:
+    // Masked by Hide amounts or App lock (FR-30-17).
+    hidden: combineLatest<bool>(
+      [
         ref.watch(settingsRepositoryProvider).watch(SettingKeys.hideAmounts),
+        ref.watch(settingsRepositoryProvider).watch(SettingKeys.appLock),
+      ],
+      (v) => v.contains(true),
+    ),
     updater: const HomeWidgetExtraUpdater(),
   );
   ref.onDispose(sync.stop);

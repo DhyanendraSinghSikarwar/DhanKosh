@@ -71,18 +71,18 @@ object SmsStore {
     @Synchronized
     private fun enqueue(context: Context, message: Map<String, Any?>) {
         val p = prefs(context)
-        val old = JSONArray(p.getString(KEY_QUEUE, "[]"))
+        val old = JSONArray(QueueSealer.open(p.getString(KEY_QUEUE, null)))
         val next = JSONArray()
         val start = maxOf(0, old.length() - MAX_QUEUE + 1)
         for (i in start until old.length()) next.put(old.get(i))
         next.put(JSONObject(message))
-        p.edit().putString(KEY_QUEUE, next.toString()).apply()
+        p.edit().putString(KEY_QUEUE, QueueSealer.seal(next.toString())).apply()
     }
 
     @Synchronized
     fun drain(context: Context): List<Map<String, Any?>> {
         val p = prefs(context)
-        val arr = JSONArray(p.getString(KEY_QUEUE, "[]"))
+        val arr = JSONArray(QueueSealer.open(p.getString(KEY_QUEUE, null)))
         val out = ArrayList<Map<String, Any?>>(arr.length())
         for (i in 0 until arr.length()) {
             val o = arr.getJSONObject(i)

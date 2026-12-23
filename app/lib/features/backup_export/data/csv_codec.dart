@@ -33,6 +33,15 @@ String isoInstant(int ms) {
   return '$base${frac}Z';
 }
 
+final _formula = RegExp(r"^'*[=+\-@\t\r]");
+
+/// Stops a spreadsheet running text from a message as a formula (FR-24-40).
+String _cell(String v) => _formula.hasMatch(v) ? "'$v" : v;
+
+/// Undoes [_cell] on import.
+String _uncell(String v) =>
+    v.startsWith("'") && _formula.hasMatch(v.substring(1)) ? v.substring(1) : v;
+
 /// Header and one row per transaction, oldest first (FR-24-03/04).
 String exportCsv(List<LedgerTx> rows) {
   final sorted = [...rows]..sort((a, b) {
@@ -47,16 +56,16 @@ String exportCsv(List<LedgerTx> rows) {
         dec2(t.amountMinor),
         t.currency,
         enumName(t.type),
-        t.bankName,
+        _cell(t.bankName),
         t.accountLast4 ?? '',
         enumName(t.accountKind),
-        t.merchant ?? '',
+        _cell(t.merchant ?? ''),
         enumName(t.category),
         enumName(t.channel),
-        t.referenceNumber ?? '',
+        _cell(t.referenceNumber ?? ''),
         if (t.balanceMinor == null) '' else dec2(t.balanceMinor!),
-        t.upiId ?? '',
-        t.note ?? '',
+        _cell(t.upiId ?? ''),
+        _cell(t.note ?? ''),
         t.transactionHash,
       ],
   ];
@@ -104,7 +113,7 @@ ParsedTransaction? _parseLine(
   String? col(String name) {
     final i = idx[name];
     if (i == null || i >= line.length) return null;
-    final v = line[i].toString().trim();
+    final v = _uncell(line[i].toString().trim());
     return v.isEmpty ? null : v;
   }
 

@@ -23,7 +23,11 @@ QueryExecutor openEncryptedDatabase(DbKeyStore keyStore) {
         if (version.isEmpty) {
           throw const StorageFailure('SQLCipher is not available');
         }
-        db.execute("PRAGMA key = \"x'$key'\";");
+        db
+          ..execute("PRAGMA key = \"x'$key'\";")
+          // The app and the background worker share this file.
+          ..execute('PRAGMA busy_timeout = 5000;')
+          ..execute('PRAGMA journal_mode = WAL;');
       },
     );
   });

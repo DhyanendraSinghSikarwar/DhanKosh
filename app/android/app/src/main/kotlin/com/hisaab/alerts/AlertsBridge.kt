@@ -83,6 +83,8 @@ class AlertsBridge(context: Context) {
             .setContentText(body)
             .setStyle(Notification.BigTextStyle().bigText(body))
             .setAutoCancel(true)
+            // Lock screens that hide private content show no amounts (FR-25-29).
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
         val launch = app.packageManager.getLaunchIntentForPackage(app.packageName)
         if (launch != null) {
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)

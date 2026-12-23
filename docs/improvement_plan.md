@@ -12,10 +12,10 @@ The app stays free: no paid tier, ads or paid services. Nothing is released unti
 | 4 | Statement import keeps rows that carry user data | Done |
 | 5 | Notification queue cleared only after save | Done |
 | 6 | Merge keeps tags, splits, groups, receipt | Done |
-| 7 | Encrypt queued messages; widgets and lock screen respect app lock | Open |
-| 8 | Release fails without the signing key | Open |
-| 9 | Database WAL and busy timeout | Open |
-| 10 | IST month boundaries everywhere; CSV formula escaping | Open |
+| 7 | Encrypt queued messages; widgets and lock screen respect app lock | Done |
+| 8 | Release fails without the signing key | Done |
+| 9 | Database WAL and busy timeout | Done |
+| 10 | IST month boundaries everywhere; CSV formula escaping | CSV done; time zones open |
 
 ## Phase B: features (all free, on-device)
 

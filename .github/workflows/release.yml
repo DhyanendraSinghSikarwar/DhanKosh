@@ -121,8 +121,8 @@ jobs:
             } > app/android/key.properties
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::No signing secrets: the APK uses a throw-away debug key and cannot be updated in place."
-            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::error::Signing secrets are missing; refusing to release a debug-signed APK."
+            exit 1
           fi
           cd app
           flutter build apk --release \
