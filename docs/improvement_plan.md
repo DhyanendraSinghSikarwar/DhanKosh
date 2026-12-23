@@ -19,14 +19,15 @@ The app stays free: no paid tier, ads or paid services. Nothing is released unti
 
 ## Phase B: features (all free, on-device)
 
+Already in the app: Safe to spend (hidden by default, under Customise), price-change alerts.
+
 | # | Feature | For |
 |---|---|---|
-| 1 | Safe to spend | everyone |
-| 2 | Balance check against bank SMS | everyone |
+| 2 | Balance check against bank SMS (extend untracked gaps) | everyone |
 | 3 | Alerts for double charges, fees, spending spikes | everyone |
 | 4 | Monthly review | everyone |
 | 5 | GPay, PhonePe, Paytm statement import | UPI-only users |
-| 6 | Share a masked unrecognised message | users of unsupported banks |
+| 6 | Copy a masked unrecognised message (done) | users of unsupported banks |
 | 7 | Plain-language search | everyone |
 | 8 | Simple mode (fewer tabs and terms) | first-time, older users |
 | 9 | Cash wallet quick entry | cash users |

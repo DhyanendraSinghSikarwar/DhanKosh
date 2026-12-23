@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
@@ -11,6 +12,7 @@ import 'package:hisaab/core/money/money_formatter.dart';
 import 'package:hisaab/features/accounts_management/domain/account.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/features/transactions_ledger/domain/add_draft.dart';
+import 'package:hisaab/features/unrecognised_messages/domain/mask_message.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/unrecognised_message.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/usecases/add_from_unrecognised.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_providers.dart';
@@ -309,6 +311,22 @@ class _MessageCard extends ConsumerWidget {
                 child: Text(t('Ignore sender')),
               ),
               const Spacer(),
+              IconButton(
+                key: Key('copy_${message.id}'),
+                tooltip: t('Copy masked'),
+                onPressed: () async {
+                  await Clipboard.setData(
+                    ClipboardData(text: maskMessage(message.body)),
+                  );
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(t('Copied. Check names before sharing.')),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.copy_outlined),
+              ),
               FilledButton(
                 key: Key('add_${message.id}'),
                 onPressed: () => _add(context, ref),
