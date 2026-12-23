@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/core/errors/failure.dart';
 import 'package:hisaab/features/email_ingestion/data/email_settings_store.dart';
@@ -5,6 +7,7 @@ import 'package:hisaab/features/email_ingestion/data/processed_email_repository_
 import 'package:hisaab/features/email_ingestion/data/secure_email_credential_store.dart';
 import 'package:hisaab/features/email_ingestion/domain/entities/email_account.dart';
 import 'package:hisaab/features/email_ingestion/domain/entities/raw_email.dart';
+import 'package:hisaab/features/email_ingestion/domain/statement_attachments.dart';
 import 'package:hisaab/features/email_ingestion/domain/usecases/email_sync_runner.dart';
 import 'package:hisaab/features/email_ingestion/domain/usecases/manage_email_account.dart';
 import 'package:hisaab/features/email_ingestion/domain/usecases/sync_email.dart';
@@ -178,6 +181,29 @@ void main() {
     expect(r.emails, 1);
     expect(r.parsed, 0);
     expect(await env.count('processed_emails'), 1); // REJECTED, not re-read
+  });
+
+  test('attachments of an unknown sender wait until it is added (FR-03-24)',
+      () async {
+    imap.mails = [
+      RawEmail(
+        id: 'imap:<f@x>',
+        from: 'someone@unknown.example',
+        subject: 'Consolidated Account Statement',
+        receivedAt: t0.millisecondsSinceEpoch,
+        plain: 'Statement attached.',
+        attachments: [EmailAttachment(name: 'st.pdf', bytes: Uint8List(2))],
+      ),
+    ];
+    final r = await sync();
+    expect(r.unknownSenders, {'someone@unknown.example'});
+    expect(r.summary, contains('add the sender'));
+    expect(await env.count('processed_emails'), 0);
+    await ManageEmailAccount(imap: imap, settings: settings, credentials: creds)
+        .addSender('unknown.example');
+    final again = await sync();
+    expect(again.unknownSenders, isEmpty);
+    expect(await env.count('processed_emails'), 1);
   });
 
   test('HTML-only body is converted to text (FR-03-15)', () async {

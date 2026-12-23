@@ -11,6 +11,7 @@ class EmailSyncReport {
     this.skipped = 0,
     this.failed = 0,
     this.statements = 0,
+    this.unknownSenders = const {},
     this.millis = 0,
     this.error,
   });
@@ -49,6 +50,7 @@ class EmailSyncReport {
       skipped: sum((r) => r.skipped),
       failed: sum((r) => r.failed),
       statements: sum((r) => r.statements),
+      unknownSenders: {for (final r in reports) ...r.unknownSenders},
       millis: millis,
       error: error,
     );
@@ -81,6 +83,9 @@ class EmailSyncReport {
   /// Emailed statement files imported or waiting for a password (FR-03-16).
   final int statements;
 
+  /// Senders not on the list whose attachments were not imported (FR-03-24).
+  final Set<String> unknownSenders;
+
   /// Duration in ms.
   final int millis;
 
@@ -108,5 +113,7 @@ class EmailSyncReport {
       : '$mode: $emails emails, $parsed transactions '
           '($inserted new, $merged merged, $flagged to review'
           '${statements > 0 ? ', $statements statements' : ''}) '
-          'in ${(millis / 1000).toStringAsFixed(1)}s';
+          'in ${(millis / 1000).toStringAsFixed(1)}s'
+          '${unknownSenders.isEmpty ? '' : '. Files not imported from '
+              '${unknownSenders.join(', ')}; add the sender to import'}';
 }

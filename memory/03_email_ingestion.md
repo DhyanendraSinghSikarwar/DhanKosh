@@ -256,7 +256,9 @@ Status chip: Not connected / Sign in again / Paused / Connected; last synced tim
 | FR-03-21 | Report string `"<mode>: N emails, M transactions (a new, b merged, c to review) in Xs"` is shown on the Email card and in the activity log. |
 | FR-03-22 | Data sources Email card exposes status, last sync, toggle, connect/add/remove, senders editor and disconnect confirmation as in 2.12. |
 | FR-03-23 | A full batch of 300 never skips mail: the cursor moves only to the newest mail read, and processed ids do not count towards the limit. |
+| FR-03-24 | Attachments are imported only from listed senders; mail from others is held, its sender shown in the sync report, and read again after the sender is added. |
 | FR-03-23 | Done: a sync reads at most 300 new mails per mailbox (processed ids are not counted); after a full batch the cursor moves only to the newest mail read | `sync_email.dart`, `sync_email_test.dart` |
+| FR-03-24 | Done | `sync_email.dart`, `sync_email_test.dart` |
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -651,3 +653,4 @@ Parity round 2026-10-27 (agent D1). Design decisions where the Kotlin behaviour 
 | 2026-10-27 | Audit: Gmail sign-in is Not possible until the owner registers a Google OAuth client; 6-digit code, multiple mailboxes, nightly email scheduler and history-window UI confirmed not built; IMAP app-password sync confirmed done | Kotlin parity audit |
 | 2026-10-27 | 6-digit code over SMTP before a mailbox is saved, several mailboxes with on/off and per-mailbox secret and cursor, per-provider guide widget, nightly job registered independently of the SMS switch, history re-read clears all cursors, switched-off default senders | Kotlin parity (A10, A11, C12, C4, A7, C5) |
 | 2026-12-23 | FR-03-23 large mailboxes no longer skip mail past the first 300 | Audit: data loss |
+| 2026-12-23 | FR-03-24 files from unknown senders are no longer imported automatically | Audit: forged statements |

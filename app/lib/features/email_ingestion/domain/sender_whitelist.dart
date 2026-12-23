@@ -41,9 +41,10 @@ class SenderWhitelist {
 
   /// True when [from] (or its domain) is listed, or [subject] looks like a
   /// statement.
-  bool allows(String from, String subject) {
-    final all = this.all;
-    return SenderKeys.candidates(from).any(all.contains) ||
-        ParserRegistry.isStatementSubject(subject);
-  }
+  bool allows(String from, String subject) =>
+      lists(from) || ParserRegistry.isStatementSubject(subject);
+
+  /// True when [from] (or its domain) is listed. Attachments are imported
+  /// only from these (FR-03-24).
+  bool lists(String from) => SenderKeys.candidates(from).any(all.contains);
 }

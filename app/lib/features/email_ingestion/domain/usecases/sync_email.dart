@@ -146,6 +146,7 @@ class SyncEmail {
         started,
         elapsed,
         alreadyRead,
+        whitelist,
       );
     } on Object catch (e) {
       // Class name only: never the message, it may carry mail content.
@@ -163,6 +164,7 @@ class SyncEmail {
     DateTime started,
     int Function() elapsed,
     int alreadyRead,
+    SenderWhitelist whitelist,
   ) async {
     final seen = await _processed.processed(mails.map((m) => m.id));
     var emails = 0;
@@ -172,12 +174,19 @@ class SyncEmail {
     var skipped = alreadyRead;
     var failed = 0;
     var statements = 0;
+    final held = <String>{};
     for (final m in mails) {
       if (seen.contains(m.id)) {
         skipped++;
         continue;
       }
       emails++;
+      // A statement-like subject alone must not import files (FR-03-24). Not
+      // marked, so adding the sender reads it again.
+      if (m.attachments.isNotEmpty && !whitelist.lists(m.from)) {
+        held.add(m.from.toLowerCase());
+        continue;
+      }
       try {
         final text = EmailText.choose(m.plain, m.html);
         final outcome = await _ingest(
@@ -238,6 +247,7 @@ class SyncEmail {
       skipped: skipped,
       failed: failed,
       statements: statements,
+      unknownSenders: held,
       millis: elapsed(),
     );
     await _settings.setNeedsReauth(address, value: false);
