@@ -82,6 +82,33 @@ void main() {
     expect(await env.txs.watchReviewCount().first, 0);
   });
 
+  test('merge keeps tags of the folded row (FR-07-25)', () async {
+    final a = await env.ingest(parsed(ref: null));
+    final b = await env.ingest(
+      parsed(ref: null, source: Source.email, time: t0 + 2 * hour),
+    );
+    await env.txs.setTags(b.transactionId!, ['trip']);
+    await env.txs.mergeFlagged(b.transactionId!);
+    final rows = await env.db.select(env.db.transactionTags).get();
+    expect(rows.single.transactionId, a.transactionId);
+  });
+
+  test('statement coverage keeps tagged rows (FR-05-37)', () async {
+    final a = await env.ingest(parsed());
+    await env
+        .ingest(parsed(ref: '999999999999', amountMinor: 100, time: t0 + hour));
+    await env.txs.setTags(a.transactionId!, ['trip']);
+    final tx = (await env.txs.byId(a.transactionId!))!;
+    final removed = await env.txs.applyStatementCoverage(
+      bankName: tx.bankName,
+      last4: tx.accountLast4!,
+      fromMs: t0 - hour,
+      toMs: t0 + 2 * hour,
+    );
+    expect(removed, 1);
+    expect(await env.txs.byId(a.transactionId!), isNotNull);
+  });
+
   test('keepSeparate clears the flag and keeps both rows', () async {
     await env.ingest(parsed(ref: null));
     final b = await env.ingest(

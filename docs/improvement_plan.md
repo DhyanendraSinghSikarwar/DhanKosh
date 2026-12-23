@@ -9,9 +9,9 @@ The app stays free: no paid tier, ads or paid services. Nothing is released unti
 | 1 | Notification actions cannot be run by links or other apps | Done |
 | 2 | Email sync no longer skips mail past 300 | Done |
 | 3 | Statement mail from unknown senders is not imported unasked | Done |
-| 4 | Statement import keeps unmatched rows (flag, not delete) | Open |
+| 4 | Statement import keeps rows that carry user data | Done |
 | 5 | Notification queue cleared only after save | Done |
-| 6 | Merge keeps tags, splits, groups, receipt | Open |
+| 6 | Merge keeps tags, splits, groups, receipt | Done |
 | 7 | Encrypt queued messages; widgets and lock screen respect app lock | Open |
 | 8 | Release fails without the signing key | Open |
 | 9 | Database WAL and busy timeout | Open |

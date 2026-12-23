@@ -1242,6 +1242,7 @@ class TransactionRepositoryImpl implements TransactionRepository {
                 ..where((s) => s.transactionId.equals(r.id)))
               .get();
           if (srcs.isEmpty) continue;
+          if (await _hasUserData(r)) continue;
           final onlyMessages = srcs.every(
             (s) =>
                 s.source == enumToDb(Source.sms) ||
@@ -1303,6 +1304,69 @@ class TransactionRepositoryImpl implements TransactionRepository {
         await _foldInto(target, f);
       });
 
+  /// Whether the user added something to [r] that a statement row would not
+  /// carry (FR-05-37).
+  Future<bool> _hasUserData(TransactionRow r) async {
+    if (r.excluded || r.customCategoryId != null) return true;
+    final links = [
+      _db.select(_db.transactionTags)
+        ..where((t) => t.transactionId.equals(r.id)),
+      _db.select(_db.txGroupMembers)
+        ..where((t) => t.transactionId.equals(r.id)),
+      _db.select(_db.personEntries)..where((t) => t.transactionId.equals(r.id)),
+      _db.select(_db.txParts)..where((t) => t.transactionId.equals(r.id)),
+    ];
+    for (final q in links) {
+      if ((await q.get()).isNotEmpty) return true;
+    }
+    return false;
+  }
+
+  /// Moves tags, groups, shares and the category split of [f] to [target]
+  /// before [f] is deleted (FR-07-25).
+  Future<void> _moveUserData(TransactionRow f, TransactionRow target) async {
+    final tags = await (_db.select(_db.transactionTags)
+          ..where((t) => t.transactionId.equals(f.id)))
+        .get();
+    for (final t in tags) {
+      await _db.into(_db.transactionTags).insert(
+            t.copyWith(transactionId: target.id),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
+    final groups = await (_db.select(_db.txGroupMembers)
+          ..where((t) => t.transactionId.equals(f.id)))
+        .get();
+    for (final g in groups) {
+      await _db.into(_db.txGroupMembers).insert(
+            g.copyWith(transactionId: target.id),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
+    await (_db.update(_db.personEntries)
+          ..where((t) => t.transactionId.equals(f.id)))
+        .write(PersonEntriesCompanion(transactionId: Value(target.id)));
+    // A split adds up to its payment's amount, so it moves only whole.
+    final kept = await (_db.select(_db.txParts)
+          ..where((t) => t.transactionId.equals(target.id)))
+        .get();
+    if (kept.isEmpty && f.amountMinor == target.amountMinor) {
+      await (_db.update(_db.txParts)
+            ..where((t) => t.transactionId.equals(f.id)))
+          .write(TxPartsCompanion(transactionId: Value(target.id)));
+    }
+    if (target.customCategoryId == null && f.customCategoryId != null) {
+      await _patch(
+        target.id,
+        TransactionsCompanion(
+          category: Value(f.category),
+          subcategory: Value(f.subcategory),
+          customCategoryId: Value(f.customCategoryId),
+        ),
+      );
+    }
+  }
+
   /// Folds [f] into [target]: fills gaps, moves sources, deletes [f].
   Future<void> _foldInto(TransactionRow target, TransactionRow f) async {
     final tLast4 = target.accountLast4;
@@ -1326,9 +1390,12 @@ class TransactionRepositoryImpl implements TransactionRepository {
               : tLast4,
         ),
         note: Value(target.note ?? f.note),
+        receipt: Value(target.receipt ?? f.receipt),
+        excluded: Value(target.excluded || f.excluded),
         confidence: Value(max(target.confidence, f.confidence)),
       ),
     );
+    await _moveUserData(f, target);
     await (_db.update(_db.transactionSources)
           ..where((s) => s.transactionId.equals(f.id)))
         .write(
