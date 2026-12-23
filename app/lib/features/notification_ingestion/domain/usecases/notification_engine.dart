@@ -91,7 +91,7 @@ class NotificationEngine {
       await configure();
       await _sub?.cancel();
       _sub = _source.live.listen(
-        (n) => unawaited(_safe(n)),
+        (n) => unawaited(_handleAndAck([n])),
         onError: (Object _) {},
       );
       await drain();
@@ -162,11 +162,23 @@ class NotificationEngine {
   /// Ingests notifications queued natively. Never throws.
   Future<void> drain() async {
     try {
-      for (final n in await _source.drainPending()) {
-        await _safe(n);
-      }
+      await _handleAndAck(await _source.drainPending());
     } on Object {
       // Native side missing.
+    }
+  }
+
+  /// Acknowledges only what was stored; a failure stays queued (FR-04-24).
+  Future<void> _handleAndAck(List<AppNotification> items) async {
+    final stored = <AppNotification>[];
+    for (final n in items) {
+      if (await _safe(n)) stored.add(n);
+    }
+    if (stored.isEmpty) return;
+    try {
+      await _source.ack(stored);
+    } on Object {
+      // Read again next time; ingest is idempotent.
     }
   }
 
@@ -215,7 +227,7 @@ class NotificationEngine {
     _sub = null;
   }
 
-  Future<void> _safe(AppNotification n) async {
+  Future<bool> _safe(AppNotification n) async {
     try {
       final started = DateTime.now();
       final r = await _handle(n);
@@ -226,6 +238,7 @@ class NotificationEngine {
         fields: {'outcome': r.outcome?.name, 'skip': r.skip?.name},
       );
       await _record(r, started);
+      return true;
     } on Object catch (e) {
       // One bad notification never stops the engine.
       AppLog.instance.error(
@@ -233,6 +246,7 @@ class NotificationEngine {
         'notif.failed',
         fields: errorFields(e),
       );
+      return false;
     }
   }
 

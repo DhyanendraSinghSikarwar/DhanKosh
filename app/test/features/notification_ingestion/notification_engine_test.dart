@@ -33,10 +33,12 @@ class FakeNotificationSource implements NotificationSource {
   @override
   Future<List<AppNotification>> drainPending() async {
     if (unavailable) throw StateError('no native');
-    final out = [...pending];
-    pending.clear();
-    return out;
+    return [...pending];
   }
+
+  @override
+  Future<void> ack(List<AppNotification> handled) async =>
+      pending.removeWhere(handled.contains);
 
   @override
   Future<bool> hasAccess() async => access;

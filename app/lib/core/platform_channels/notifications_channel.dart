@@ -156,7 +156,15 @@ class NotificationsChannel extends ChannelBase {
   /// Opens the system notification-listener settings (FR-04-16).
   Future<void> openAccessSettings() => invoke<void>('openAccessSettings');
 
-  /// Returns and clears notifications queued while Dart was not listening.
+  /// Removes stored notifications from the native queue (FR-04-24).
+  Future<void> ackPending(List<({String key, int postTime})> items) =>
+      invoke<void>('ackPending', {
+        'items': [
+          for (final i in items) {'key': i.key, 'postTime': i.postTime},
+        ],
+      });
+
+  /// Returns notifications not yet acknowledged.
   Future<List<RawNotification>> drainPending() async {
     final list = await invoke<List<Object?>>('drainPending');
     return [

@@ -60,8 +60,11 @@ abstract interface class NotificationSource {
   /// Notifications arriving while the engine runs.
   Stream<AppNotification> get live;
 
-  /// Notifications queued natively while Dart was away; clears the queue.
+  /// Notifications queued natively and not yet acknowledged.
   Future<List<AppNotification>> drainPending();
+
+  /// Removes [handled] from the queue once stored (FR-04-24).
+  Future<void> ack(List<AppNotification> handled);
 
   /// Whether system notification access is granted.
   Future<bool> hasAccess();

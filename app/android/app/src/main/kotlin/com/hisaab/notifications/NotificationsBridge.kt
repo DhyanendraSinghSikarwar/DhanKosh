@@ -72,6 +72,11 @@ class NotificationsBridge(context: Context) {
                 result.success(null)
             }
             "drainPending" -> result.success(NotificationStore.drain(context))
+            "ackPending" -> {
+                val items = call.argument<List<Map<String, Any?>>>("items") ?: emptyList()
+                NotificationStore.ack(context, items)
+                result.success(null)
+            }
             "seenPackages" -> result.success(NotificationStore.seen(context))
             "forgetSeen" -> {
                 NotificationStore.forgetSeen(context)

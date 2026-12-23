@@ -28,6 +28,8 @@ class _Source implements NotificationSource {
   @override
   Future<List<AppNotification>> drainPending() async => const [];
   @override
+  Future<void> ack(List<AppNotification> handled) async {}
+  @override
   Future<bool> hasAccess() async => true;
   @override
   Future<int> sdkInt() async => 34;

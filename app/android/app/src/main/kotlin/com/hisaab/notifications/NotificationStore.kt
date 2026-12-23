@@ -7,9 +7,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Notification hand-off (FR-04-01, FR-04-02). Delivers to Dart over the EventChannel when a
- * listener is attached, otherwise persists a small SharedPreferences queue that Dart drains with
- * `drainPending`. Notification text is never logged and the queue is cleared on drain.
+ * Notification hand-off (FR-04-01, FR-04-02). Every message goes into a small SharedPreferences
+ * queue, is also sent over the EventChannel when a listener is attached, and leaves the queue only
+ * when Dart acknowledges it as stored (FR-04-24). Notification text is never logged.
  */
 object NotificationStore {
     private const val PREFS = "hisaab_notifications"
@@ -102,6 +102,7 @@ object NotificationStore {
     }
 
     fun deliver(context: Context, message: Map<String, Any?>) {
+        enqueue(context, message)
         val s = sink
         if (s != null) {
             try {
@@ -111,7 +112,6 @@ object NotificationStore {
                 // fall through to the queue
             }
         }
-        enqueue(context, message)
         // No Dart listener (app closed): wake a headless engine to ingest the queue now, as for
         // SMS, instead of leaving the payment unseen until the app is next opened (FR-04-21).
         try {
@@ -208,7 +208,21 @@ object NotificationStore {
                 ),
             )
         }
-        p.edit().remove(KEY_QUEUE).apply()
         return out
+    }
+
+    /** Removes the queued messages Dart has stored, matched by key and post time. */
+    @Synchronized
+    fun ack(context: Context, items: List<Map<String, Any?>>) {
+        val done = items.map { "${it["key"]}|${(it["postTime"] as Number).toLong()}" }.toSet()
+        val p = prefs(context)
+        val old = JSONArray(p.getString(KEY_QUEUE, "[]"))
+        val next = JSONArray()
+        for (i in 0 until old.length()) {
+            val o = old.getJSONObject(i)
+            val id = "${o.optString("key", "")}|${o.optLong("postTime", 0L)}"
+            if (id !in done) next.put(o)
+        }
+        p.edit().putString(KEY_QUEUE, next.toString()).apply()
     }
 }

@@ -38,6 +38,11 @@ class NotificationSourceImpl implements NotificationSource {
       ];
 
   @override
+  Future<void> ack(List<AppNotification> handled) => _channel.ackPending([
+        for (final n in handled) (key: n.key, postTime: n.postTime),
+      ]);
+
+  @override
   Future<bool> hasAccess() => _channel.isAccessEnabled();
 
   @override
