@@ -87,6 +87,7 @@ class AlertsBridge(context: Context) {
         if (launch != null) {
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             if (route != null) launch.putExtra(EXTRA_ROUTE, route)
+            launch.putExtra(EXTRA_TOKEN, routeToken(app))
             var flags = PendingIntent.FLAG_UPDATE_CURRENT
             if (Build.VERSION.SDK_INT >= 23) flags = flags or PendingIntent.FLAG_IMMUTABLE
             builder.setContentIntent(PendingIntent.getActivity(app, id, launch, flags))
@@ -155,6 +156,10 @@ class AlertsBridge(context: Context) {
 
     companion object {
         const val EXTRA_ROUTE = "hisaab_route"
+        private const val EXTRA_TOKEN = "hisaab_route_token"
+        private const val ROUTE_PREFS = "hisaab_route"
+        private const val KEY_TOKEN = "token"
+        private const val ACTION_PATH = "/alert-action"
         private const val EXTRA_SHARED_DONE = "hisaab_shared_done"
 
         const val WINDOW_PREFS = "hisaab_window"
@@ -256,10 +261,29 @@ class AlertsBridge(context: Context) {
             }
         }
 
-        /** Called by MainActivity for the launch intent and onNewIntent. */
-        fun captureRoute(intent: Intent?) {
-            val route = intent?.getStringExtra(EXTRA_ROUTE)
-            if (route != null) pendingRoute = route
+        /** Secret only this app's own notifications carry (FR-21-36). */
+        @Synchronized
+        private fun routeToken(context: Context): String {
+            val prefs = context.getSharedPreferences(ROUTE_PREFS, Context.MODE_PRIVATE)
+            prefs.getString(KEY_TOKEN, null)?.let { return it }
+            val token = java.util.UUID.randomUUID().toString()
+            prefs.edit().putString(KEY_TOKEN, token).apply()
+            return token
+        }
+
+        /**
+         * Called by MainActivity for the launch intent and onNewIntent. The
+         * activity is exported, so an action route from another app (no token)
+         * is dropped.
+         */
+        fun captureRoute(context: Context, intent: Intent?) {
+            val route = intent?.getStringExtra(EXTRA_ROUTE) ?: return
+            if (route.startsWith(ACTION_PATH) &&
+                intent.getStringExtra(EXTRA_TOKEN) != routeToken(context)
+            ) {
+                return
+            }
+            pendingRoute = route
         }
     }
 }

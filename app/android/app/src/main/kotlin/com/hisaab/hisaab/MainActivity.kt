@@ -67,13 +67,13 @@ class MainActivity : FlutterFragmentActivity() {
             folderPicker.launch(null)
         }
         AlertsBridge.secureHandler = { on -> runOnUiThread { applySecure(on) } }
-        AlertsBridge.captureRoute(intent)
+        AlertsBridge.captureRoute(this, intent)
         AlertsBridge.captureShared(this, intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        AlertsBridge.captureRoute(intent)
+        AlertsBridge.captureRoute(this, intent)
         AlertsBridge.captureShared(this, intent)
     }
 

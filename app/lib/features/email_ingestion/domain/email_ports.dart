@@ -9,12 +9,14 @@ abstract interface class ImapClient {
 
   /// Mail received on or after [since] (date granularity) for which
   /// [accept] says yes, oldest first, at most [limit]. Bodies are fetched
-  /// only for accepted mail (FR-03-09).
+  /// only for accepted mail (FR-03-09). Ids [done] reports are left out and
+  /// do not count towards [limit] (FR-03-23).
   Future<List<RawEmail>> fetchSince(
     EmailAccount account,
     String password, {
     required DateTime since,
     required bool Function(String from, String subject) accept,
+    Future<Set<String>> Function(Iterable<String> ids)? done,
     int limit = 300,
   });
 }

@@ -6,7 +6,7 @@
 | Status | In progress (rules done; posting engine, native `alerts` channel, Alerts settings screen and launch-route handling landed but native Kotlin unverified on device; card reminders, untracked-change alerts, new-transaction/balance/statement notifications, action buttons and AlertsWorker scheduling pending; 2026-10-26: weekly summary (rule, engine check, toggle) added); 2026-10-27 parity: Card reminders, new-transaction alerts with category buttons and action routes (FR-21-22..25); untracked-change alerts still pending; Kotlin buttons uncompiled |
 | Priority | P1 |
 | Phase | 4 |
-| Last Updated | 2026-11-12 |
+| Last Updated | 2026-12-23 |
 
 ## 1. Description
 
@@ -185,6 +185,7 @@ Scaffold "Notifications & alerts" with cards:
 33. FR-21-33: A new SMS or payment-app transaction notification reads "What was this for? · <bank> ••<last4>" with up to three buttons: the category the app chose (or its best guess when it chose Other), "Not an expense" ("Not income" for a credit; the row stays but leaves every total) and More…. Tapping a category saves and learns it.
 34. FR-21-34: Mail and statement rows never post a notification; only rows with an SMS or payment-app source do. What mail leaves to decide (possible duplicates) shows in the app (Home Needs attention, Review).
 35. FR-21-35: A new-transaction notification fades after 24 hours, and opening the app removes the ones still in the bar, so only unread ones stay.
+36. FR-21-36: Notification actions that change data run only from a tap on the app's own notification. Kotlin accepts an `/alert-action` route only with the app's private token; Dart runs it only when opened by that tap. Links and other apps just land on Home.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -536,3 +537,4 @@ FR status additions: done FR-21-05, 06, 07 (posted), 14, 16, 17 (no resume re-ch
 | 2026-11-09 | FR-21-31 price-change alert | PennyWise comparison, W10 |
 | 2026-11-09 | FR-21-32 no alert for paid bills | Owner-reported issue |
 | 2026-11-12 | FR-21-33..35 PennyWise-style new-transaction notification, no bar notification for mail or statements, unread-only | Owner request |
+| 2026-12-23 | FR-21-36 notification actions no longer run from links or other apps (`alert_action_trust_test.dart`) | Security audit |

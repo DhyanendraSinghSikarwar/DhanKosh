@@ -132,6 +132,23 @@ void main() {
     expect(imap.lastSince, first.subtract(const Duration(days: 1)));
   });
 
+  test('a full batch leaves the rest for the next sync (FR-03-23)', () async {
+    imap.mails = [
+      for (var i = 0; i < SyncEmail.fetchLimit + 1; i++)
+        mail('m$i', text: 'no payment here', at: t0.add(Duration(seconds: i))),
+    ];
+    final first = await sync();
+    expect(first.emails, SyncEmail.fetchLimit);
+    final second = await sync();
+    expect(second.emails, 1);
+    expect(
+      imap.lastSince,
+      t0
+          .add(const Duration(seconds: SyncEmail.fetchLimit - 1))
+          .subtract(const Duration(days: 1)),
+    );
+  });
+
   test('non-whitelisted sender is never read; custom sender is (FR-03-12)',
       () async {
     imap.mails = [mail('imap:<c@x>', from: 'bank@mybank.example')];

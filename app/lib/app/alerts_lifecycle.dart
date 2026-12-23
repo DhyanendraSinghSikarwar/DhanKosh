@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/alerts_providers.dart';
 import 'package:hisaab/app/router.dart';
+import 'package:hisaab/features/alerts_reminders/presentation/alert_action_screen.dart';
 
 /// On start and every resume: runs the alert checks (FR-21-13) and opens the
 /// screen of the alert the user tapped (FR-21-15). Never throws.
@@ -66,7 +67,8 @@ class _AlertsLifecycleState extends ConsumerState<AlertsLifecycle>
     if (match.isError) {
       router.go('/home');
     } else {
-      openWithBack(router, route);
+      // The only path that may run a notification action (FR-21-36).
+      openWithBack(router, route, extra: notificationTap);
     }
   }
 

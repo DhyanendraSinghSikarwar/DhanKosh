@@ -66,6 +66,9 @@ class SyncEmail {
 
   static const _overlap = Duration(days: 1);
 
+  /// Mails read per mailbox in one sync (FR-03-23).
+  static const fetchLimit = 300;
+
   /// Syncs every enabled mailbox in turn and returns one combined report;
   /// never throws (FR-03-06). A failing mailbox does not stop the others;
   /// the combined `error` is the first failure.
@@ -114,6 +117,7 @@ class SyncEmail {
         removed: await _settings.removedDefaultSenders(),
       );
 
+      var alreadyRead = 0;
       final List<RawEmail> mails;
       try {
         mails = await _imap.fetchSince(
@@ -121,6 +125,11 @@ class SyncEmail {
           password,
           since: since,
           accept: whitelist.allows,
+          done: (ids) async {
+            final read = await _processed.processed(ids);
+            alreadyRead += read.length;
+            return read;
+          },
         );
       } on AuthFailure {
         await _settings.setNeedsReauth(address, value: true);
@@ -130,7 +139,14 @@ class SyncEmail {
       } on NetworkFailure {
         return EmailSyncReport.failed('network', millis: elapsed());
       }
-      return await _process(address, mails, full, started, elapsed);
+      return await _process(
+        address,
+        mails,
+        full,
+        started,
+        elapsed,
+        alreadyRead,
+      );
     } on Object catch (e) {
       // Class name only: never the message, it may carry mail content.
       return EmailSyncReport.failed(
@@ -146,13 +162,14 @@ class SyncEmail {
     bool full,
     DateTime started,
     int Function() elapsed,
+    int alreadyRead,
   ) async {
     final seen = await _processed.processed(mails.map((m) => m.id));
     var emails = 0;
     var inserted = 0;
     var merged = 0;
     var flagged = 0;
-    var skipped = 0;
+    var skipped = alreadyRead;
     var failed = 0;
     var statements = 0;
     for (final m in mails) {
@@ -226,9 +243,17 @@ class SyncEmail {
     await _settings.setNeedsReauth(address, value: false);
     // A failed message keeps the cursor so it is retried (overlap window).
     if (failed == 0) {
+      // A full batch may have left newer mail behind: move only as far as the
+      // newest one read, so the next sync continues from there (FR-03-23).
+      var cursor = started.millisecondsSinceEpoch;
+      if (mails.length >= fetchLimit) {
+        final newest =
+            mails.fold(0, (t, m) => m.receivedAt > t ? m.receivedAt : t);
+        if (newest > 0 && newest < cursor) cursor = newest;
+      }
       await _settings.saveSync(
         address,
-        at: started.millisecondsSinceEpoch,
+        at: cursor,
         report: report.summary,
       );
     } else {

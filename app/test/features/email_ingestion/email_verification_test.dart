@@ -31,6 +31,7 @@ class _PerAccountImap extends FakeImap {
     String password, {
     required DateTime since,
     required bool Function(String from, String subject) accept,
+    Future<Set<String>> Function(Iterable<String> ids)? done,
     int limit = 300,
   }) async {
     asked.add(account.address);

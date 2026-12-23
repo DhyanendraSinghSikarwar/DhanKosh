@@ -220,8 +220,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/alert-action',
-        builder: (_, state) =>
-            AlertActionScreen(query: state.uri.queryParameters),
+        builder: (_, state) => AlertActionScreen(
+          query: state.uri.queryParameters,
+          trusted: state.extra == notificationTap,
+        ),
       ),
       GoRoute(
         path: '/groups',
@@ -460,14 +462,14 @@ const _tabRoots = {
 
 /// Opens [location] with Home underneath, so Back always has somewhere to go
 /// (FR-17-49). A tab root or an unknown place just opens.
-void openWithBack(GoRouter router, String location) {
+void openWithBack(GoRouter router, String location, {Object? extra}) {
   final path = Uri.parse(location).path;
   if (_tabRoots.contains(path) || path == '/welcome' || path == '/loading') {
-    router.go(location);
+    router.go(location, extra: extra);
     return;
   }
   router.go('/home');
-  unawaited(router.push<void>(location));
+  unawaited(router.push<void>(location, extra: extra));
 }
 
 /// After a cold start or a restore that lands on one inner page with nothing

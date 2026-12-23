@@ -28,6 +28,7 @@ class FakeImap implements ImapClient {
     String password, {
     required DateTime since,
     required bool Function(String from, String subject) accept,
+    Future<Set<String>> Function(Iterable<String> ids)? done,
     int limit = 300,
   }) async {
     fetches++;
@@ -35,7 +36,11 @@ class FakeImap implements ImapClient {
     lastPassword = password;
     final e = error;
     if (e != null) throw e;
-    return mails.where((m) => accept(m.from, m.subject)).toList();
+    final read = await done?.call(mails.map((m) => m.id)) ?? const {};
+    return mails
+        .where((m) => !read.contains(m.id) && accept(m.from, m.subject))
+        .take(limit)
+        .toList();
   }
 }
 

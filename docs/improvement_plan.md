@@ -1,0 +1,37 @@
+# Improvement plan (from the 2026-12-23 audit)
+
+The app stays free: no paid tier, ads or paid services. Nothing is released until the owner approves screenshots of the tabs.
+
+## Phase A: fixes
+
+| # | Fix | Status |
+|---|---|---|
+| 1 | Notification actions cannot be run by links or other apps | Done |
+| 2 | Email sync no longer skips mail past 300 | Done |
+| 3 | Statement mail from unknown senders is not imported unasked | Open |
+| 4 | Statement import keeps unmatched rows (flag, not delete) | Open |
+| 5 | Notification queue cleared only after save | Open |
+| 6 | Merge keeps tags, splits, groups, receipt | Open |
+| 7 | Encrypt queued messages; widgets and lock screen respect app lock | Open |
+| 8 | Release fails without the signing key | Open |
+| 9 | Database WAL and busy timeout | Open |
+| 10 | IST month boundaries everywhere; CSV formula escaping | Open |
+
+## Phase B: features (all free, on-device)
+
+| # | Feature | For |
+|---|---|---|
+| 1 | Safe to spend | everyone |
+| 2 | Balance check against bank SMS | everyone |
+| 3 | Alerts for double charges, fees, spending spikes | everyone |
+| 4 | Monthly review | everyone |
+| 5 | GPay, PhonePe, Paytm statement import | UPI-only users |
+| 6 | Share a masked unrecognised message | users of unsupported banks |
+| 7 | Plain-language search | everyone |
+| 8 | Simple mode (fewer tabs and terms) | first-time, older users |
+| 9 | Cash wallet quick entry | cash users |
+| 10 | Business / personal book summaries | freelancers, shop owners |
+
+## Phase C: before release
+- Run on a real phone (Kotlin code has never run on a device).
+- Screenshots of every tab for approval.

@@ -6,7 +6,7 @@
 | Status | In progress (IMAP app-password sync, 6-digit code verification over SMTP, several mailboxes with on/off, per-provider guides, nightly sync independent of the SMS switch and history re-read done; Gmail OAuth/API NOT built) |
 | Priority | P1 |
 | Phase | 2 |
-| Last Updated | 2026-10-27 |
+| Last Updated | 2026-12-23 |
 
 ## 1. Description
 
@@ -255,6 +255,8 @@ Status chip: Not connected / Sign in again / Paused / Connected; last synced tim
 | FR-03-20 | Never log mail content, passwords or tokens; sync log holds counts, timing and error class names. |
 | FR-03-21 | Report string `"<mode>: N emails, M transactions (a new, b merged, c to review) in Xs"` is shown on the Email card and in the activity log. |
 | FR-03-22 | Data sources Email card exposes status, last sync, toggle, connect/add/remove, senders editor and disconnect confirmation as in 2.12. |
+| FR-03-23 | A full batch of 300 never skips mail: the cursor moves only to the newest mail read, and processed ids do not count towards the limit. |
+| FR-03-23 | Done: a sync reads at most 300 new mails per mailbox (processed ids are not counted); after a full batch the cursor moves only to the newest mail read | `sync_email.dart`, `sync_email_test.dart` |
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -623,7 +625,7 @@ Decisions and deviations:
 - Non-secret state lives in the settings table as strings: `email_accounts` (JSON list; per mailbox `address`, `provider`, `host`, `port`, `enabled`, `lastSync`, `report`, `reauth`), `email_custom_senders` and `email_removed_senders` (JSON lists). The single-mailbox keys of the first build (`email_address` and friends) are no longer read; that build never shipped. Cleared values are empty strings.
 - `SecureStore` has no delete; wipe writes an empty string.
 - `SyncEmail` takes an `IngestEmail` function; `lib/app/di/email_providers.dart` binds it to `IngestMessage.detail(..., source: Source.email, messageId)`. SMS and email of one payment end as one transaction with two sources (dedup in the ledger).
-- The use case reads at most 300 allowed emails per sync.
+- The use case reads at most 300 new allowed emails per sync (FR-03-23).
 
 Tests: `test/features/email_ingestion/sync_email_test.dart` (TC-03-01, 03-03, 03-06, 03-07, 03-08, 03-12, 03-16, 03-18 equivalents plus SMS+email dedup), `email_text_and_client_test.dart` (TC-03-10, error mapping), `email_settings_screen_test.dart` (TC-03-17 subset), `test/core/db/migration_v1_v2_test.dart`.
 
@@ -648,3 +650,4 @@ Parity round 2026-10-27 (agent D1). Design decisions where the Kotlin behaviour 
 | 2026-10-25 | Corrected status: attachments implemented | Doc fix |
 | 2026-10-27 | Audit: Gmail sign-in is Not possible until the owner registers a Google OAuth client; 6-digit code, multiple mailboxes, nightly email scheduler and history-window UI confirmed not built; IMAP app-password sync confirmed done | Kotlin parity audit |
 | 2026-10-27 | 6-digit code over SMTP before a mailbox is saved, several mailboxes with on/off and per-mailbox secret and cursor, per-provider guide widget, nightly job registered independently of the SMS switch, history re-read clears all cursors, switched-off default senders | Kotlin parity (A10, A11, C12, C4, A7, C5) |
+| 2026-12-23 | FR-03-23 large mailboxes no longer skip mail past the first 300 | Audit: data loss |

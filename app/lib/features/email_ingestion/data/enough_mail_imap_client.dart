@@ -37,6 +37,7 @@ class EnoughMailImapClient implements ImapClient {
     String password, {
     required DateTime since,
     required bool Function(String from, String subject) accept,
+    Future<Set<String>> Function(Iterable<String> ids)? done,
     int limit = 300,
   }) =>
       _session(account, password, (c) async {
@@ -57,8 +58,10 @@ class EnoughMailImapClient implements ImapClient {
             em.MessageSequence.fromIds(chunk),
             '(UID ENVELOPE INTERNALDATE)',
           );
+          final read = await done?.call(env.messages.map(_id)) ?? const {};
           for (final m in env.messages) {
             if (out.length >= limit) break;
+            if (read.contains(_id(m))) continue;
             final from = _from(m);
             final subject = m.decodeSubject() ?? m.envelope?.subject ?? '';
             if (!accept(from, subject)) continue;
@@ -83,22 +86,24 @@ class EnoughMailImapClient implements ImapClient {
     return a.first.email;
   }
 
+  static String _id(em.MimeMessage m) {
+    final msgId = m.getHeaderValue('message-id') ?? m.envelope?.messageId;
+    return (msgId != null && msgId.trim().isNotEmpty)
+        ? 'imap:${msgId.trim()}'
+        : 'imap:uid:${m.uid ?? m.sequenceId}';
+  }
+
   static RawEmail _toRaw(
     em.MimeMessage env,
     em.MimeMessage body,
     String from,
     String subject,
   ) {
-    final msgId = env.getHeaderValue('message-id') ?? env.envelope?.messageId;
-    final uid = env.uid ?? env.sequenceId;
-    final id = (msgId != null && msgId.trim().isNotEmpty)
-        ? 'imap:${msgId.trim()}'
-        : 'imap:uid:$uid';
     final date = body.decodeDate() ??
         env.envelope?.date ??
         DateTime.tryParse(env.internalDate ?? '');
     return RawEmail(
-      id: id,
+      id: _id(env),
       from: from,
       subject: subject,
       receivedAt: date?.millisecondsSinceEpoch ?? 0,
