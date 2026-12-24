@@ -72,6 +72,28 @@ enum PaletteId {
       );
 }
 
+/// Moving background behind every page (FR-28-33).
+enum BackgroundEffect {
+  none('None'),
+  snowfall('Snowfall'),
+  rain('Rain'),
+  starlight('Starlight'),
+  fireflies('Fireflies'),
+  bubbles('Bubbles'),
+  petals('Petals');
+
+  const BackgroundEffect(this.label);
+
+  /// Display label.
+  final String label;
+
+  /// Effect by stored name; [none] when unknown.
+  static BackgroundEffect parse(String? name) => values.firstWhere(
+        (e) => e.name == name,
+        orElse: () => BackgroundEffect.none,
+      );
+}
+
 /// Text size steps (FR-28-09).
 enum TextSize {
   small('Small', 0.9),
@@ -116,6 +138,7 @@ class AppearanceSettings {
     this.reduceMotion = false,
     this.dateStyle = DateStyle.auto,
     this.coloredIcons = true,
+    this.effect = BackgroundEffect.none,
   });
 
   /// Mode.
@@ -139,6 +162,9 @@ class AppearanceSettings {
   /// Category icons in colour; off draws them in one neutral tone (FR-28-32).
   final bool coloredIcons;
 
+  /// Moving background.
+  final BackgroundEffect effect;
+
   /// Copy with changes.
   AppearanceSettings copyWith({
     ThemeModeChoice? mode,
@@ -148,6 +174,7 @@ class AppearanceSettings {
     bool? reduceMotion,
     DateStyle? dateStyle,
     bool? coloredIcons,
+    BackgroundEffect? effect,
   }) =>
       AppearanceSettings(
         mode: mode ?? this.mode,
@@ -157,6 +184,7 @@ class AppearanceSettings {
         reduceMotion: reduceMotion ?? this.reduceMotion,
         dateStyle: dateStyle ?? this.dateStyle,
         coloredIcons: coloredIcons ?? this.coloredIcons,
+        effect: effect ?? this.effect,
       );
 }
 
@@ -168,6 +196,7 @@ abstract final class AppearanceKeys {
   static const textScalePct = SettingKey<int>('text_scale_pct', 100);
   static const reduceMotion = SettingKey<bool>('reduce_motion', false);
   static const dateStyle = SettingKey<String>('date_style', 'auto');
+  static const effect = SettingKey<String>('background_effect', 'none');
   static const coloredIcons = SettingKey<bool>('colored_icons', true);
 
   /// Day each budget month starts on, 1 to 31 (FR-10-25).

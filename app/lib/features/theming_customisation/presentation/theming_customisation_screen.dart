@@ -82,6 +82,7 @@ class ThemingCustomisationScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 SegmentedButton<DateStyle>(
                   key: const Key('date-style-selector'),
+                  showSelectedIcon: false,
                   segments: [
                     for (final s in DateStyle.values)
                       ButtonSegment(
@@ -126,6 +127,7 @@ class ThemingCustomisationScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 SegmentedButton<TextSize>(
                   key: const Key('text-size-selector'),
+                  showSelectedIcon: false,
                   segments: [
                     for (final s in TextSize.values)
                       ButtonSegment(value: s, label: Text(t(s.label))),
@@ -136,6 +138,22 @@ class ThemingCustomisationScreen extends ConsumerWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 16),
+          Text(t('Background'), style: text.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final e in BackgroundEffect.values)
+                ChoiceChip(
+                  key: Key('background-${e.name}'),
+                  label: Text(t(e.label)),
+                  selected: a.effect == e,
+                  onSelected: (_) => _save(ref, a.copyWith(effect: e)),
+                ),
+            ],
           ),
           for (final g in PaletteGroup.values) ...[
             const SizedBox(height: 16),

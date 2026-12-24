@@ -32,7 +32,7 @@ class AppCard extends StatelessWidget {
     return Padding(
       padding: margin,
       child: Material(
-        color: scheme.surfaceContainer,
+        color: Theme.of(context).cardTheme.color ?? scheme.surfaceContainer,
         shape: shape,
         clipBehavior: Clip.antiAlias,
         child: InkWell(

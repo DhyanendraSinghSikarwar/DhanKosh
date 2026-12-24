@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount} ವಹಿವಾಟು",
     "{what} with no message, {v} to {v2}": "{what} ಸಂದೇಶ ಇಲ್ಲದೆ, {v} ರಿಂದ {v2}",
     "‹ All categories": "‹ ಎಲ್ಲಾ ವರ್ಗಗಳು",
-    "‹ Back": "‹ ಹಿಂದೆ"
+    "‹ Back": "‹ ಹಿಂದೆ",
+    "Background": "ಹಿನ್ನೆಲೆ",
+    "Snowfall": "ಹಿಮಪಾತ",
+    "Rain": "ಮಳೆ",
+    "Starlight": "ನಕ್ಷತ್ರ ಬೆಳಕು",
+    "Fireflies": "ಮಿಂಚುಹುಳುಗಳು",
+    "Bubbles": "ಗುಳ್ಳೆಗಳು",
+    "Petals": "ದಳಗಳು"
   }
 }

@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount} లావాదేవీలు",
     "{what} with no message, {v} to {v2}": "{what} సందేశం లేకుండా, {v} నుండి {v2}",
     "‹ All categories": "‹ అన్ని వర్గాలు",
-    "‹ Back": "‹ వెనుకకు"
+    "‹ Back": "‹ వెనుకకు",
+    "Background": "నేపథ్యం",
+    "Snowfall": "హిమపాతం",
+    "Rain": "వర్షం",
+    "Starlight": "నక్షత్ర కాంతి",
+    "Fireflies": "మిణుగురులు",
+    "Bubbles": "బుడగలు",
+    "Petals": "రేకులు"
   }
 }

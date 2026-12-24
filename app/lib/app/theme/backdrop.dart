@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hisaab/app/theme/background_effect_layer.dart';
+import 'package:hisaab/features/theming_customisation/domain/appearance.dart';
 
 /// Backdrop colours of the active palette and mode (FR-28-08), carried in the
 /// theme so each page can paint its own backdrop.
@@ -12,6 +14,8 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
     required this.glows,
     required this.dark,
     this.glowStrength = 1,
+    this.effect = BackgroundEffect.none,
+    this.accent = Colors.transparent,
   });
 
   /// Calm base colour (the scheme surface).
@@ -29,6 +33,12 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
   /// Palette glow strength (FOLD 0.25).
   final double glowStrength;
 
+  /// Moving background (FR-28-33).
+  final BackgroundEffect effect;
+
+  /// Palette accent the effect may use.
+  final Color accent;
+
   /// `k = (dark ? 1 : 0.62) x glowStrength` (FR-28-08).
   double get k => (dark ? 1.0 : 0.62) * glowStrength;
 
@@ -43,6 +53,8 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
     List<Color>? glows,
     bool? dark,
     double? glowStrength,
+    BackgroundEffect? effect,
+    Color? accent,
   }) =>
       BackdropTheme(
         base: base ?? this.base,
@@ -50,6 +62,8 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
         glows: glows ?? this.glows,
         dark: dark ?? this.dark,
         glowStrength: glowStrength ?? this.glowStrength,
+        effect: effect ?? this.effect,
+        accent: accent ?? this.accent,
       );
 
   @override
@@ -138,6 +152,14 @@ class Backdrop extends StatelessWidget {
             ),
           ),
         ),
+        if (t.effect != BackgroundEffect.none)
+          Positioned.fill(
+            child: BackgroundEffectLayer(
+              effect: t.effect,
+              dark: t.dark,
+              accent: t.accent,
+            ),
+          ),
         child,
       ],
     );

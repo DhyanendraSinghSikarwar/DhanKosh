@@ -4,6 +4,9 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Customise > Background: Snowfall, Rain, Starlight, Fireflies, Bubbles or Petals behind every screen.
+
 ### Fixed
 - The month forecast on Analysis is no longer lower than what you already spent.
 - Net worth chart shows round axis labels.

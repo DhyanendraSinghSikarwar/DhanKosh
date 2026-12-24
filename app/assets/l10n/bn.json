@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount}টি লেনদেন",
     "{what} with no message, {v} to {v2}": "{what} বার্তা ছাড়া, {v} থেকে {v2}",
     "‹ All categories": "‹ সব বিভাগ",
-    "‹ Back": "‹ পিছনে"
+    "‹ Back": "‹ পিছনে",
+    "Background": "পটভূমি",
+    "Snowfall": "তুষারপাত",
+    "Rain": "বৃষ্টি",
+    "Starlight": "তারার আলো",
+    "Fireflies": "জোনাকি",
+    "Bubbles": "বুদবুদ",
+    "Petals": "পাপড়ি"
   }
 }

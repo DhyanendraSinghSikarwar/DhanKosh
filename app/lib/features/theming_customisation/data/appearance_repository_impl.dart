@@ -58,6 +58,11 @@ class AppearanceRepositoryImpl implements AppearanceRepository {
                 ),
           )
           ..add(
+            _store.watch(AppearanceKeys.effect).listen(
+                  (v) => emit(cur.copyWith(effect: BackgroundEffect.parse(v))),
+                ),
+          )
+          ..add(
             _store.watch(AppearanceKeys.dateStyle).listen(
                   (v) => emit(cur.copyWith(dateStyle: DateStyle.of(v))),
                 ),
@@ -81,6 +86,7 @@ class AppearanceRepositoryImpl implements AppearanceRepository {
     await _store.write(AppearanceKeys.reduceMotion, s.reduceMotion);
     await _store.write(AppearanceKeys.dateStyle, s.dateStyle.name);
     await _store.write(AppearanceKeys.coloredIcons, s.coloredIcons);
+    await _store.write(AppearanceKeys.effect, s.effect.name);
     await _store.write(
       AppearanceKeys.textScalePct,
       (s.textSize.factor * 100).round(),

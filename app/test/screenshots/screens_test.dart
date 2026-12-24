@@ -2,7 +2,7 @@
 // for visual review. Skipped unless SHOTS_DIR is set:
 //   SHOTS_DIR=/tmp/shots flutter test test/screenshots
 // Optional: SHOT_HEIGHT (logical px, default 1700), SHOT_SCALE (default 2),
-// SHOT_ONLY (comma separated names to capture).
+// SHOT_ONLY (comma separated names to capture), SHOT_EFFECT (background).
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -79,6 +79,8 @@ void main() {
         final s = c.read(settingsRepositoryProvider);
         await s.write(AppearanceKeys.mode, ThemeModeChoice.dark.name);
         await s.write(SettingKeys.hideAmounts, false);
+        final effect = Platform.environment['SHOT_EFFECT'];
+        if (effect != null) await s.write(AppearanceKeys.effect, effect);
         ids = await seedDummyData(h.db, DateTime.now());
       });
 
@@ -176,6 +178,8 @@ void main() {
         'bills': '/bills',
         'card_detail': '/cards/${ids.cardIds.first}',
         'profile': '/profile',
+        'tracker': '/tracker',
+        'customise': '/settings/appearance',
         'support': '/settings/support',
         'news': '/news',
       }.entries) {

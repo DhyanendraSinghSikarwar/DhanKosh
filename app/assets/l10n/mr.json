@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount} व्यवहार",
     "{what} with no message, {v} to {v2}": "{what} संदेशाशिवाय, {v} ते {v2}",
     "‹ All categories": "‹ सर्व श्रेणी",
-    "‹ Back": "‹ मागे"
+    "‹ Back": "‹ मागे",
+    "Background": "पार्श्वभूमी",
+    "Snowfall": "हिमवर्षाव",
+    "Rain": "पाऊस",
+    "Starlight": "तारकाप्रकाश",
+    "Fireflies": "काजवे",
+    "Bubbles": "बुडबुडे",
+    "Petals": "पाकळ्या"
   }
 }

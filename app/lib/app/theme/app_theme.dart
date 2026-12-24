@@ -21,13 +21,16 @@ abstract final class AppTheme {
     Brightness b, {
     bool pureBlack = false,
     bool backdrop = false,
+    BackgroundEffect effect = BackgroundEffect.none,
   }) {
     var spec = allPaletteSpecs[palette.index];
     if (pureBlack && b == Brightness.dark) spec = spec.pureBlack();
     final scheme = b == Brightness.dark ? spec.dark : spec.light;
     final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-    // The backdrop is off on true black (no gradients over pure black).
-    final withBackdrop = backdrop && !(pureBlack && b == Brightness.dark);
+    // No gradients over pure black; a chosen effect still draws on it.
+    final trueBlack = pureBlack && b == Brightness.dark;
+    final withBackdrop =
+        backdrop && (!trueBlack || effect != BackgroundEffect.none);
     return base.copyWith(
       scaffoldBackgroundColor:
           withBackdrop ? Colors.transparent : scheme.surface,
@@ -44,7 +47,10 @@ abstract final class AppTheme {
           : null,
       textTheme: _tabular(base.textTheme),
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainer,
+        // A moving background shows faintly through cards (FR-28-33).
+        color: effect == BackgroundEffect.none
+            ? scheme.surfaceContainer
+            : scheme.surfaceContainer.withValues(alpha: 0.82),
         elevation: 0,
         margin: EdgeInsets.zero,
         surfaceTintColor: Colors.transparent,
@@ -81,10 +87,16 @@ abstract final class AppTheme {
         if (withBackdrop)
           BackdropTheme(
             base: scheme.surface,
-            bottom: b == Brightness.dark ? spec.bottomDark : spec.bottomLight,
+            bottom: trueBlack
+                ? scheme.surface
+                : b == Brightness.dark
+                    ? spec.bottomDark
+                    : spec.bottomLight,
             glows: spec.glows,
             dark: b == Brightness.dark,
-            glowStrength: spec.glowStrength,
+            glowStrength: trueBlack ? 0 : spec.glowStrength,
+            effect: effect,
+            accent: scheme.primary,
           ),
       ],
     );

@@ -157,6 +157,11 @@ void main() {
     );
     await settle(t);
     expect(find.text('Appearance'), findsOneWidget);
+    await t.dragUntilVisible(
+      find.byKey(const Key('palette-classic')),
+      find.byType(ListView),
+      const Offset(0, -200),
+    );
     expect(find.text('Classic'), findsWidgets);
     await t.dragUntilVisible(
       find.byKey(const Key('palette-spiceDune')),

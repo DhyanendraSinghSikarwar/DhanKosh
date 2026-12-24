@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount} વ્યવહાર",
     "{what} with no message, {v} to {v2}": "{what} સંદેશ વિના, {v} થી {v2}",
     "‹ All categories": "‹ બધી શ્રેણીઓ",
-    "‹ Back": "‹ પાછળ"
+    "‹ Back": "‹ પાછળ",
+    "Background": "બેકગ્રાઉન્ડ",
+    "Snowfall": "હિમવર્ષા",
+    "Rain": "વરસાદ",
+    "Starlight": "તારાનો પ્રકાશ",
+    "Fireflies": "આગિયા",
+    "Bubbles": "પરપોટા",
+    "Petals": "પાંખડીઓ"
   }
 }

@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount} लेन-देन",
     "{what} with no message, {v} to {v2}": "{what} बिना संदेश के, {v} से {v2}",
     "‹ All categories": "‹ सभी श्रेणियाँ",
-    "‹ Back": "‹ वापस"
+    "‹ Back": "‹ वापस",
+    "Background": "पृष्ठभूमि",
+    "Snowfall": "बर्फ़बारी",
+    "Rain": "बारिश",
+    "Starlight": "तारों की रोशनी",
+    "Fireflies": "जुगनू",
+    "Bubbles": "बुलबुले",
+    "Petals": "पंखुड़ियाँ"
   }
 }

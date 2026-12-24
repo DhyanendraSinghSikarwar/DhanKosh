@@ -865,6 +865,13 @@
   "{txCount} txns": "{txCount} txns",
   "{what} with no message, {v} to {v2}": "{what} with no message, {v} to {v2}",
   "‹ All categories": "‹ All categories",
-  "‹ Back": "‹ Back"
- }
+  "‹ Back": "‹ Back",
+    "Background": "Background",
+    "Snowfall": "Snowfall",
+    "Rain": "Rain",
+    "Starlight": "Starlight",
+    "Fireflies": "Fireflies",
+    "Bubbles": "Bubbles",
+    "Petals": "Petals"
+  }
 }

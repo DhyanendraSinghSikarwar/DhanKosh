@@ -29,12 +29,18 @@ class HisaabApp extends ConsumerWidget {
     return MaterialApp.router(
       title: t('DhanKosh'),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.build(a.palette, Brightness.light, backdrop: true),
+      theme: AppTheme.build(
+        a.palette,
+        Brightness.light,
+        backdrop: true,
+        effect: a.effect,
+      ),
       darkTheme: AppTheme.build(
         a.palette,
         Brightness.dark,
         pureBlack: a.pureBlack,
         backdrop: true,
+        effect: a.effect,
       ),
       themeMode: switch (a.mode) {
         ThemeModeChoice.system => ThemeMode.system,

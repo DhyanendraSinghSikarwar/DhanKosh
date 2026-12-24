@@ -865,6 +865,13 @@
     "{txCount} txns": "{txCount} பரிவர்த்தனை",
     "{what} with no message, {v} to {v2}": "{what} செய்தி இல்லாமல், {v} முதல் {v2}",
     "‹ All categories": "‹ அனைத்து வகைகள்",
-    "‹ Back": "‹ பின்"
+    "‹ Back": "‹ பின்",
+    "Background": "பின்னணி",
+    "Snowfall": "பனிப்பொழிவு",
+    "Rain": "மழை",
+    "Starlight": "நட்சத்திர ஒளி",
+    "Fireflies": "மின்மினிகள்",
+    "Bubbles": "குமிழிகள்",
+    "Petals": "இதழ்கள்"
   }
 }
