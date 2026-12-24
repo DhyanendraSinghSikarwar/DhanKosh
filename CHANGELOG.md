@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.15] - 2026-12-24
+
 ### Added
 - More > IPO and insurance: IPO applications (blocked, released, allotted) and insurance policies (cover, premium, due date), read from SMS and email.
 - Unrecognised messages can be copied with private details masked.
