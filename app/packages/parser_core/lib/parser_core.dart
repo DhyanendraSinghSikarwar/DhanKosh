@@ -41,6 +41,7 @@ export 'src/registry/parser_registry.dart';
 export 'src/registry/sender_keys.dart';
 export 'src/rules/balance_notice.dart';
 export 'src/rules/card_bill.dart';
+export 'src/rules/ipo_insurance.dart';
 export 'src/rules/rejection_rules.dart';
 export 'src/statement/api.dart';
 export 'src/statement/card_due.dart' show CardDue, CardDueParser;

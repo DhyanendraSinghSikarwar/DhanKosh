@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:hisaab/features/credit_cards/domain/card_due_repository.dart';
 import 'package:hisaab/features/credit_cards/domain/card_models.dart';
+import 'package:hisaab/features/ipo_insurance/domain/tracker.dart';
 import 'package:hisaab/features/portfolio/domain/asset_class.dart' as pf;
 import 'package:hisaab/features/portfolio/domain/holding.dart' as pf;
 import 'package:hisaab/features/portfolio/domain/holding_repository.dart';
@@ -41,7 +42,9 @@ class IngestMessage {
     HoldingRepository? holdings,
     ApplyStatementAccounts? accounts,
     SenderOverridesCache? senderOverrides,
+    TrackerRepository? tracker,
   })  : _ledger = ledger,
+        _tracker = tracker,
         _overrides = senderOverrides,
         _accounts = accounts,
         _cardDues = cardDues,
@@ -53,6 +56,7 @@ class IngestMessage {
   final TransactionRepository _ledger;
   final CardDueRepository? _cardDues;
   final HoldingRepository? _holdings;
+  final TrackerRepository? _tracker;
   final ApplyStatementAccounts? _accounts;
   final Future<Set<String>> Function()? _tails;
   final ParserRegistry _registry;
@@ -216,6 +220,10 @@ class IngestMessage {
             ) ||
             stored;
       }
+    }
+    // FR-42-05: IPO and insurance updates.
+    if (await _tracker?.capture(message.body, message.sender, at) ?? false) {
+      stored = true;
     }
     final holdings = _holdings;
     if (holdings != null) {

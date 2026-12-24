@@ -211,6 +211,7 @@ GIF reference of every existing screen: [assets_reference/_screens_index.md](ass
 | 39 | Transaction Groups | [39_transaction_groups.md](memory/39_transaction_groups.md) | P2 | 5 | Done |
 | 40 | Split with People | [40_people_split.md](memory/40_people_split.md) | P2 | 5 | Done |
 | 41 | Category Split | [41_category_split.md](memory/41_category_split.md) | P2 | 5 | Done |
+| 42 | IPO & Insurance Tracker | [42_ipo_insurance.md](memory/42_ipo_insurance.md) | P2 | 5 | In Progress |
 
 ## 13. Roadmap / Milestones
 

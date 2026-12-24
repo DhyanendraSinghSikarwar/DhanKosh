@@ -9,6 +9,7 @@ import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/app/di/security_providers.dart';
 import 'package:hisaab/app/di/sender_providers.dart';
 import 'package:hisaab/app/di/statement_import_providers.dart';
+import 'package:hisaab/app/di/tracker_providers.dart';
 import 'package:hisaab/app/di/unrecognised_providers.dart';
 import 'package:hisaab/core/platform_channels/background_channel.dart';
 import 'package:hisaab/core/platform_channels/permissions_channel.dart';
@@ -123,6 +124,7 @@ IngestMessage ingestMessage(Ref ref) => IngestMessage(
       holdings: ref.watch(holdingRepositoryProvider),
       accounts: ref.watch(applyStatementAccountsProvider),
       senderOverrides: ref.watch(senderOverridesCacheProvider),
+      tracker: ref.watch(trackerRepositoryProvider),
     );
 
 /// Builds a ScanSms; onProgress feeds the Settings progress line.

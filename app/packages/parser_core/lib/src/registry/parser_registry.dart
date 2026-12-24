@@ -92,7 +92,51 @@ class ParserRegistry {
   /// card-issuer senders the generic parser takes. Looks at the sender only,
   /// so it is cheap enough to run on every inbox row.
   bool accepts(String sender) =>
-      isKnownSender(sender) || (_fallback?.canHandle(sender, '') ?? false);
+      isKnownSender(sender) ||
+      (_fallback?.canHandle(sender, '') ?? false) ||
+      isTrackerSender(sender);
+
+  /// Insurer and IPO registrar mail domains. Their files are not statements.
+  static const List<String> trackerDomains = [
+    'licindia.in',
+    'hdfclife.com',
+    'iciciprulife.com',
+    'sbilife.co.in',
+    'maxlifeinsurance.com',
+    'axismaxlife.com',
+    'tataaia.com',
+    'bajajallianz.co.in',
+    'icicilombard.com',
+    'hdfcergo.com',
+    'starhealth.in',
+    'nivabupa.com',
+    'careinsurance.com',
+    'acko.com',
+    'godigit.com',
+    'linkintime.co.in',
+    'in.mpms.mufg.com',
+    'bigshareonline.com',
+  ];
+
+  static const Set<String> _trackerHeaders = {
+    'LICIND',
+    'HDFCLI',
+    'ICICIP',
+    'ICICIL',
+    'SBILIF',
+    'MAXLIF',
+    'TATAAI',
+    'HDFCEG',
+    'STARHL',
+    'NIVABU',
+    'CAREHL',
+  };
+
+  /// Whether [sender] is an insurer or IPO registrar.
+  static bool isTrackerSender(String sender) =>
+      SenderKeys.candidates(sender).any(
+        (k) => trackerDomains.contains(k) || _trackerHeaders.contains(k),
+      );
 
   BankParser? _parserFor(String sender, String body) {
     final p = resolve(sender);
@@ -166,6 +210,7 @@ class ParserRegistry {
   List<String> get defaultEmailSenders => {
         for (final p in parsers.whereType<BaseBankParser>()) ...p.emailSenders,
         ...statementSenders,
+        ...trackerDomains,
       }.toList();
 
   /// CAS and broker statements (CAMS, KFintech, NSDL, CDSL, brokers), EPFO, and

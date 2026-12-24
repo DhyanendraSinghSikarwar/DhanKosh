@@ -52,7 +52,16 @@ class DataResetRepositoryImpl implements DataResetRepository {
                 rank(a.actualTableName).compareTo(rank(b.actualTableName)),
           );
         for (final t in tables) {
-          if (keepSettings && t.actualTableName == 'settings') continue;
+          if (keepSettings && t.actualTableName == 'settings') {
+            // Read from messages, so it goes with them (FR-42-07).
+            await _db.customUpdate(
+              "DELETE FROM settings WHERE key IN ('ipo_applications', "
+              "'insurance_policies')",
+              updates: {t},
+              updateKind: UpdateKind.delete,
+            );
+            continue;
+          }
           await _db.customUpdate(
             'DELETE FROM ${t.actualTableName}',
             updates: {t},

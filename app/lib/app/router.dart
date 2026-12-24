@@ -33,6 +33,8 @@ import 'package:hisaab/features/expense_tracking/presentation/expense_tracking_s
 import 'package:hisaab/features/forex_rates/presentation/forex_rates_screen.dart';
 import 'package:hisaab/features/forex_rates/presentation/forex_tile.dart';
 import 'package:hisaab/features/income_tracking/presentation/income_tracking_screen.dart';
+import 'package:hisaab/features/ipo_insurance/presentation/tracker_screen.dart';
+import 'package:hisaab/features/ipo_insurance/presentation/tracker_tile.dart';
 import 'package:hisaab/features/loans/presentation/loan_detail_screen.dart';
 import 'package:hisaab/features/loans/presentation/loan_link_prompt_screen.dart';
 import 'package:hisaab/features/loans/presentation/loans_screen.dart';
@@ -218,6 +220,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           txId: int.tryParse(state.pathParameters['txId'] ?? '') ?? 0,
         ),
       ),
+      GoRoute(path: '/tracker', builder: (_, __) => const TrackerScreen()),
       GoRoute(
         path: '/alert-action',
         builder: (_, state) => AlertActionScreen(
@@ -379,6 +382,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   rulesTile: RulesTile(),
                   groupsTile: GroupsTile(),
                   peopleTile: PeopleTile(),
+                  trackerTile: TrackerTile(),
                   neutralPayeesTile: NeutralPayeesTile(),
                   securityTile: SecurityTile(),
                   activityTile: ActivityTile(),

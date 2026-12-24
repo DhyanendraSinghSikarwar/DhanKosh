@@ -43,3 +43,4 @@ One line per feature file. Each file is the single source of truth for its featu
 - [39_transaction_groups.md](39_transaction_groups.md) - **Transaction Groups**: bundle payments, see what a trip cost (Done)
 - [40_people_split.md](40_people_split.md) - **Split with People**: share a payment, track who owes what (Done)
 - [41_category_split.md](41_category_split.md) - **Category Split**: one payment in several categories (Done)
+- [42_ipo_insurance.md](42_ipo_insurance.md) - **IPO & Insurance Tracker**: IPO status and insurance policies from SMS and email (In Progress)

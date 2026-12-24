@@ -4,6 +4,21 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- More > IPO and insurance: IPO applications (blocked, released, allotted) and insurance policies (cover, premium, due date), read from SMS and email.
+- Unrecognised messages can be copied with private details masked.
+
+### Changed
+- Files mailed by senders you have not listed are no longer imported automatically.
+- Widgets hide amounts while app lock is on.
+
+### Fixed
+- Links and other apps can no longer change your payments.
+- Email sync no longer skips mail in large mailboxes.
+- Payment notifications are kept until saved.
+- Merging and statement import keep your tags, splits and groups.
+- Queued messages are stored encrypted, and notifications are private on the lock screen.
+
 ## [0.0.14] - 2026-12-14
 
 ### Added

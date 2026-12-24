@@ -9,6 +9,7 @@ import 'package:hisaab/features/email_ingestion/domain/entities/raw_email.dart';
 import 'package:hisaab/features/email_ingestion/domain/sender_whitelist.dart';
 import 'package:hisaab/features/sms_ingestion/domain/entities/sms_scan.dart'
     show IngestOutcome;
+import 'package:parser_core/parser_core.dart' show ParserRegistry;
 
 /// Parses one email body and stores the transaction through the ledger.
 /// Outcome of handing one emailed statement file over (FR-03-16).
@@ -199,7 +200,8 @@ class SyncEmail {
         // already imported answers skipped, so a retry never repeats it.
         var fileCount = 0;
         final handler = _statement;
-        if (handler != null) {
+        // Insurer and registrar files are not statements (FR-42-06).
+        if (handler != null && !ParserRegistry.isTrackerSender(m.from)) {
           for (var i = 0; i < m.attachments.length; i++) {
             final a = m.attachments[i];
             final r = await handler(
