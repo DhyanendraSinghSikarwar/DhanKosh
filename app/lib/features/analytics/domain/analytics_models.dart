@@ -165,6 +165,9 @@ class Forecast {
   final int dailyRate;
 
   int get likely => expected.last;
+
+  /// What is still expected after today.
+  int get toCome => likely - (actual.isEmpty ? 0 : actual.last);
   int get lowEnd => low.last;
   int get highEnd => high.last;
 

@@ -1,3 +1,4 @@
+import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart' show Book;
 import 'package:hisaab/features/transactions_ledger/domain/ledger_filter.dart';
 import 'package:parser_core/parser_core.dart';
@@ -54,7 +55,7 @@ String? bookUsage(Book b) => switch (b) {
 /// `[fromMs, toMs)` in epoch ms; null bounds are open.
 typedef PeriodRange = ({int? fromMs, int? toMs});
 
-/// Resolves [kind] to a local-time range (FR-20-04, FR-20-05).
+/// Resolves [kind] to a range on India time (FR-20-04, FR-20-05, FR-20-27).
 ///
 /// [customStart] / [customEnd] are inclusive dates; a missing end equals the
 /// start.
@@ -64,43 +65,46 @@ PeriodRange periodRange(
   DateTime? customStart,
   DateTime? customEnd,
 }) {
-  int ms(DateTime d) => d.millisecondsSinceEpoch;
+  final today = Ist.dateOf(now.millisecondsSinceEpoch);
   switch (kind) {
     case PeriodKind.all:
       return (fromMs: null, toMs: null);
     case PeriodKind.thisMonth:
       return (
-        fromMs: ms(DateTime(now.year, now.month)),
-        toMs: ms(DateTime(now.year, now.month + 1)),
+        fromMs: Ist.startMs(today.year, today.month, 1),
+        toMs: Ist.startMs(today.year, today.month + 1, 1),
       );
     case PeriodKind.lastMonth:
       return (
-        fromMs: ms(DateTime(now.year, now.month - 1)),
-        toMs: ms(DateTime(now.year, now.month)),
+        fromMs: Ist.startMs(today.year, today.month - 1, 1),
+        toMs: Ist.startMs(today.year, today.month, 1),
       );
     case PeriodKind.thisWeek:
-      final start = DateTime(now.year, now.month, now.day - (now.weekday - 1));
+      final monday = today.day - (today.weekday - 1);
       return (
-        fromMs: ms(start),
-        toMs: ms(DateTime(start.year, start.month, start.day + 7)),
+        fromMs: Ist.startMs(today.year, today.month, monday),
+        toMs: Ist.startMs(today.year, today.month, monday + 7),
       );
     case PeriodKind.thisFy:
     case PeriodKind.lastFy:
-      final fy = now.month >= 4 ? now.year : now.year - 1;
+      final fy = today.month >= 4 ? today.year : today.year - 1;
       final y = kind == PeriodKind.thisFy ? fy : fy - 1;
-      return (fromMs: ms(DateTime(y, 4)), toMs: ms(DateTime(y + 1, 4)));
+      return (fromMs: Ist.startMs(y, 4, 1), toMs: Ist.startMs(y + 1, 4, 1));
     case PeriodKind.last12Months:
       return (
-        fromMs: ms(DateTime(now.year, now.month - 11)),
-        toMs: ms(DateTime(now.year, now.month + 1)),
+        fromMs: Ist.startMs(today.year, today.month - 11, 1),
+        toMs: Ist.startMs(today.year, today.month + 1, 1),
       );
     case PeriodKind.custom:
       if (customStart == null) return (fromMs: null, toMs: null);
       final end = customEnd ?? customStart;
       return (
-        fromMs:
-            ms(DateTime(customStart.year, customStart.month, customStart.day)),
-        toMs: ms(DateTime(end.year, end.month, end.day + 1)),
+        fromMs: Ist.startMs(
+          customStart.year,
+          customStart.month,
+          customStart.day,
+        ),
+        toMs: Ist.startMs(end.year, end.month, end.day + 1),
       );
   }
 }

@@ -6,7 +6,7 @@
 | Status | In progress (Phase 4 UI plus Kotlin chart parity 2026-10-27: tap-select donut with sub-category drill, stacked 12-month bars with average, tappable heat grid, Sankey and fan chart painters, savings-rate line, diverging compare, filter bar with custom range and account/card scope, section order from the layout store; Book wiring through `usage`; month sheet, recurring plan wiring, cash-basis monthly bars deferred) ; 2026-10-31 mockups applied: Spend/Trends/Cash flow/Forecast sub-tabs, Book tag |
 | Priority | P1 |
 | Phase | 4 |
-| Last Updated | 2026-10-31 |
+| Last Updated | 2026-12-24 |
 
 ## 1. Description
 
@@ -123,6 +123,7 @@ Inputs for rules: DEBIT, `!needsReview`, currency INR, amounts as raw `amountMin
 15. FR-18-15: Cash projection uses liquid accounts with a known balance; subtracts recurring bills, adds recurring incomes, skips non-debit credit-card charges, includes non-monthly insurance premiums, and subtracts the daily rate each day; reports start, end, lowest and its date, bill and income counts; shows the shortfall box when the lowest < 0; shows an empty note when no liquid balance is known.
 16. FR-18-16: Compare shows this vs previous period spend with change, and per-category rows sorted by absolute difference, percent per the rule in section 10, bar capped at +-50%, tap opens the category.
 17. FR-18-17: Insights engine produces up to 5 insights in the order pace, category drift, regular payments, biggest expense, weekend share with the thresholds in section 10.
+30. FR-18-30: The Spend card forecast is the cash-basis headline plus what is still expected (bills and daily rate), so it is never below the amount spent.
 18. FR-18-18: All sums are over rupee-valued amounts (`inrMinor`, else `amountMinor` when INR, else 0), exclude TRANSFER-category rows from spend and income, and are masked when amounts are hidden.
 19. FR-18-19: Empty and insufficient-data states use the exact texts in section 2; nothing renders until the ledger slice has loaded.
 20. FR-18-20: Every chart point or bar that is tappable opens the matching drill-down (category screen, transaction, month sheet) with the month where applicable.
@@ -527,3 +528,4 @@ Fold adoption 2026-10-26: `domain/insight_extras.dart` (pure), `presentation/ana
 | 2026-10-27 | Headline Spent/Income/Net use the cash basis (`LedgerMath.spent/income` call `SpendCalc.totals`); category views keep card purchases; `LedgerMath.cardPurchases` for the card figure; Book and account scope providers added (memory 20) | Kotlin parity, ADR-0011 |
 | 2026-10-31 | Analysis sub-tab strip (Spend, Trends, Cash flow, Forecast; pinned under the filter bar) replaces the Spend/Cash/Forecast/Compare segments; every card sits in exactly one sub-tab (Spend: insights, KPIs, categories, merchants, budgets; Trends: monthly, when, compare, subscriptions, card utilisation; Cash flow: income flow, sources, savings rate; Forecast: fan, 30-day cash); layout-store order applies within each sub-tab; Book chips replaced by a Book tag beside the title (FR-18-01; tests: sub-tab switching, Book tag) | Approved Transactions/Analysis mockups |
 | 2026-10-31 | Analysis matched to approved mock: pill tab strip, dropdown filter chips, Total spent and Daily spend (Line/Bars) cards, percent-legend donut, mock-styled stacked bars, diverging compare, heat grid (12a first, Tap a cell), Sankey with single Income node, Income against spend paired bars, savings line with end dot, fan with budget label, cash balance line; `ChartCard` and shared chart widgets under `shared/widgets/charts`; Category detail restyled; amount labels on axes masked when hidden | Analysis matched to approved mock |
+| 2026-12-24 | FR-18-30 forecast matches the headline basis | Forecast showed less than already spent |

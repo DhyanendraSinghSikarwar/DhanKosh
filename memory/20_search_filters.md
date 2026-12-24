@@ -6,7 +6,7 @@
 | Status | In progress (Phase 1: search and filters done; Fold adoption 2026-10-26: Source filter and amount range on the Transactions tab; Calendar and By-merchant honour the filters; global Book/Period store pending) ; 2026-10-27 shared Book and Period stores added (not persisted) ; 2026-10-31 mockups applied: source dropdown replaces Accounts/Cards chips, Book chips removed from the filter bar (Book set in More), BookTag widget ; 2026-10-31 Transactions tab matched to approved mock |
 | Priority | P0 |
 | Phase | 1 |
-| Last Updated | 2026-10-31 |
+| Last Updated | 2026-12-24 |
 
 ## 1. Description
 
@@ -144,6 +144,7 @@ There is no cross-tab global search; the v2 spec lists FTS5 search as proposed.
 3. FR-20-03: The Period pill opens a sheet with This week, the current month, Last month, This FY, Last FY, Last 12 months and Custom…, and marks the active option; the period is not persisted and resets to the current month on each launch.
 4. FR-20-04: Custom opens a date-range picker titled "Choose dates"; Apply is disabled until a start date is chosen; a missing end date equals the start; the range is inclusive.
 5. FR-20-05: Period ranges and labels follow the table in section 2.2, including `fyStart` (1 April), Monday-start weeks, the 12-month window and the default custom range.
+- FR-20-27: Period ranges, widgets included, start and end at India midnight whatever the phone time zone.
 6. FR-20-06: The previous period is the previous calendar month for MONTH and LAST_MONTH and the equal-length preceding period for all other kinds.
 7. FR-20-07: `setKind(MONTH)` resets the month to the current month; `setMonth` and `shiftMonth` set kind MONTH; opening Transactions with `month=YYYY-MM` sets that month once per visit.
 8. FR-20-08: The ledger slice is recomputed whenever the filter, transactions or accounts change, off the UI thread, and exposes period rows, previous-period rows, the 12-month window rows, the 12 month list and visible accounts.
@@ -467,3 +468,4 @@ Deferred: FR-20-01/02 (global Book store, persistence), FR-20-03 This week / FY 
 | 2026-10-27 | Shared Period store (7 presets + custom), Book store and chips, account/card scope provider, Accounts/Cards chips (FR-20-22..24; persistence of Book/Period across launches still open) | Kotlin parity |
 | 2026-10-31 | Source dropdown (key source_dropdown) replaces the Accounts/Cards chips in the filter bar; Book chips removed from the filter bar (Book is chosen in More); BookTag and TabTitle added to scope_bar.dart (FR-08-23, FR-20-23; tests: source dropdown filters, view dropdown switches, Book tag) | Approved Transactions/Analysis mockups |
 | 2026-10-31 | Transactions matched to approved mock: advanced filters (type, account, category, source, amount range, Clear) moved into a bottom sheet opened by the title-row filter button with an active-filter count badge (ledger_filter_button, ledger_filter_badge); search behind the title-row search icon (ledger_search_toggle); filter bar is now period chips plus the optional search field; source dropdown is expanded half-width with option 'All' (FR-20-03, FR-20-11..16, FR-20-21; tests updated) | Transactions matched to approved mock |
+| 2026-12-24 | FR-20-27 India time everywhere | Totals differed outside India |

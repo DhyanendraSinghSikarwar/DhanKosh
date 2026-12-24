@@ -4,6 +4,11 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Fixed
+- The month forecast on Analysis is no longer lower than what you already spent.
+- Net worth chart shows round axis labels.
+- Month totals use India time everywhere, also when travelling.
+
 ## [0.0.15] - 2026-12-24
 
 ### Added

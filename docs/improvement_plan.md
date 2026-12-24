@@ -15,7 +15,7 @@ The app stays free: no paid tier, ads or paid services. Nothing is released unti
 | 7 | Encrypt queued messages; widgets and lock screen respect app lock | Done |
 | 8 | Release fails without the signing key | Done |
 | 9 | Database WAL and busy timeout | Done |
-| 10 | IST month boundaries everywhere; CSV formula escaping | CSV done; time zones open |
+| 10 | IST month boundaries everywhere; CSV formula escaping | Done |
 
 ## Phase B: features (all free, on-device)
 

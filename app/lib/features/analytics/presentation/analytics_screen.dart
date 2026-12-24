@@ -142,7 +142,11 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 tip: 'Expenses exclude card purchases and include card bill '
                     'payments. Card purchases: '
                     '${money(cash.cardPurchasesMinor)}. Same total as Home.',
-                forecast: d.forecast?.likely,
+                // On the headline's cash basis, so it is never below it
+                // (FR-18-30).
+                forecast: d.forecast == null
+                    ? null
+                    : cash.spentMinor + d.forecast!.toCome,
                 forecastDay: to,
               ),
               if (from != null && to != null)

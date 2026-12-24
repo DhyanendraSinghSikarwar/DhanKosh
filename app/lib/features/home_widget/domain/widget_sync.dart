@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/home_widget/domain/build_spend_widget_data.dart';
 import 'package:hisaab/features/home_widget/domain/widget_updater.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
@@ -36,20 +37,18 @@ class WidgetSync {
   bool? _hidden;
   bool _locked = false;
 
-  /// (Re)subscribes with the current day and month boundaries (local zone).
+  /// (Re)subscribes with the current day and month boundaries (India time).
   void start() {
     stop();
     _stopped = false;
-    final now = _clock();
-    final dayStart = DateTime(now.year, now.month, now.day);
-    final monthStart = DateTime(now.year, now.month);
+    final today = Ist.dateOf(_clock().millisecondsSinceEpoch);
+    final dayStart = Ist.startMs(today.year, today.month, today.day);
+    final monthStart = Ist.startMs(today.year, today.month, 1);
     // Far-future upper bound so the live window always reaches "now".
-    final to = DateTime(now.year + 1).millisecondsSinceEpoch;
+    final to = Ist.startMs(today.year + 1, 1, 1);
     _subs
       ..add(
-        _tx
-            .watchTotals(fromMs: dayStart.millisecondsSinceEpoch, toMs: to)
-            .listen(
+        _tx.watchTotals(fromMs: dayStart, toMs: to).listen(
           (t) {
             _today = t.spentMinor + t.investedMinor;
             _schedule();
@@ -58,9 +57,7 @@ class WidgetSync {
         ),
       )
       ..add(
-        _tx
-            .watchTotals(fromMs: monthStart.millisecondsSinceEpoch, toMs: to)
-            .listen(
+        _tx.watchTotals(fromMs: monthStart, toMs: to).listen(
           (t) {
             _month = t.spentMinor + t.investedMinor;
             _schedule();

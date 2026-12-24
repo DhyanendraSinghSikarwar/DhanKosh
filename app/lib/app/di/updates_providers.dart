@@ -7,6 +7,7 @@ import 'package:hisaab/app/di/phase4_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
 import 'package:hisaab/core/platform_channels/widget_channel.dart';
 import 'package:hisaab/core/utils/combine_latest.dart';
+import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/home_widget/data/widget_updater_impl.dart';
 import 'package:hisaab/features/home_widget/domain/extra_widget_sync.dart';
 import 'package:hisaab/features/home_widget/domain/widget_sync.dart';
@@ -52,9 +53,9 @@ final widgetSyncProvider = Provider<WidgetSync>((ref) {
 
 /// Keeps the Balance, Budget and Bills widgets current (FR-30-16).
 final extraWidgetSyncProvider = Provider<ExtraWidgetSync>((ref) {
-  final now = DateTime.now();
-  final from = DateTime(now.year, now.month).millisecondsSinceEpoch;
-  final to = DateTime(now.year, now.month + 1).millisecondsSinceEpoch;
+  final today = Ist.dateOf(DateTime.now().millisecondsSinceEpoch);
+  final from = Ist.startMs(today.year, today.month, 1);
+  final to = Ist.startMs(today.year, today.month + 1, 1);
   final budgets = ref.watch(budgetRepositoryProvider);
   final sync = ExtraWidgetSync(
     accounts: ref

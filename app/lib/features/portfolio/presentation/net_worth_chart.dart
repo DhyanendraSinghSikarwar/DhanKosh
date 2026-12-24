@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart' hide Text;
 import 'package:hisaab/features/localization/domain/language.dart';
@@ -10,6 +12,22 @@ const _months = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
+
+/// Axis bounds on round multiples of one step, about three steps, holding
+/// [lo] to [hi] and zero when nothing is negative (FR-16-46).
+({double minY, double maxY, double step}) netWorthAxis(double lo, double hi) {
+  final bottom = lo < 0 ? lo : 0.0;
+  final top = hi > bottom ? hi : bottom + 1;
+  final raw = (top - bottom) / 3;
+  final unit = math.pow(10, (math.log(raw) / math.ln10).floor()).toDouble();
+  final step =
+      unit * const [1, 2, 2.5, 5, 10].firstWhere((c) => c * unit >= raw);
+  return (
+    minY: (bottom / step).floor() * step,
+    maxY: (top / step).ceil() * step,
+    step: step,
+  );
+}
 
 /// Net worth line over [points] with filled area, end dot and axis labels
 /// (FR-16-05). Needs two or more points; [masked] hides the value axis.
@@ -46,9 +64,7 @@ class NetWorthChart extends StatelessWidget {
     final values = [for (final p in points) p.netMinor / 100];
     final hi = values.reduce((a, b) => a > b ? a : b);
     final lo = values.reduce((a, b) => a < b ? a : b);
-    final minY = lo < 0 ? lo * 1.1 : 0.0;
-    final maxY = hi <= minY ? minY + 1 : hi * 1.08;
-    final step = (maxY - minY) / 3;
+    final (:minY, :maxY, :step) = netWorthAxis(lo, hi);
     String month(double x) {
       final d = DateTime.utc(1970).add(Duration(days: first + x.round()));
       return _months[d.month - 1];
