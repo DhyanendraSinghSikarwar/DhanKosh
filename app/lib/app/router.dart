@@ -15,6 +15,8 @@ import 'package:hisaab/features/alerts_reminders/presentation/alert_action_scree
 import 'package:hisaab/features/alerts_reminders/presentation/alerts_reminders_screen.dart';
 import 'package:hisaab/features/alerts_reminders/presentation/alerts_tile.dart';
 import 'package:hisaab/features/analytics/presentation/analytics_screen.dart';
+import 'package:hisaab/features/analytics/presentation/monthly_review_screen.dart';
+import 'package:hisaab/features/analytics/presentation/monthly_review_tile.dart';
 import 'package:hisaab/features/backup_export/presentation/backup_export_screen.dart';
 import 'package:hisaab/features/backup_export/presentation/backup_tile.dart';
 import 'package:hisaab/features/categorization/presentation/category_detail_screen.dart';
@@ -222,6 +224,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/tracker', builder: (_, __) => const TrackerScreen()),
       GoRoute(
+        path: '/monthly-review',
+        builder: (_, __) => const MonthlyReviewScreen(),
+      ),
+      GoRoute(
         path: '/alert-action',
         builder: (_, state) => AlertActionScreen(
           query: state.uri.queryParameters,
@@ -383,6 +389,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   groupsTile: GroupsTile(),
                   peopleTile: PeopleTile(),
                   trackerTile: TrackerTile(),
+                  reviewTile: MonthlyReviewTile(),
                   neutralPayeesTile: NeutralPayeesTile(),
                   securityTile: SecurityTile(),
                   activityTile: ActivityTile(),

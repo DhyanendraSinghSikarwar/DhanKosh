@@ -179,6 +179,7 @@ void main() {
         'card_detail': '/cards/${ids.cardIds.first}',
         'profile': '/profile',
         'tracker': '/tracker',
+        'review': '/monthly-review',
         'customise': '/settings/appearance',
         'support': '/settings/support',
         'news': '/news',

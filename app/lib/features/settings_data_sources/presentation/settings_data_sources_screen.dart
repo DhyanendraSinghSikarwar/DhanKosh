@@ -34,6 +34,7 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
     this.groupsTile,
     this.peopleTile,
     this.trackerTile,
+    this.reviewTile,
     this.securityTile,
     this.activityTile,
     this.neutralPayeesTile,
@@ -85,6 +86,9 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
 
   /// IPO and insurance (F-42).
   final Widget? trackerTile;
+
+  /// Monthly review (FR-18-31).
+  final Widget? reviewTile;
 
   /// Security & privacy entry (F-25), embedded by the app.
   final Widget? securityTile;
@@ -221,6 +225,7 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
               if (rulesTile != null) rulesTile!,
               if (groupsTile != null) groupsTile!,
               if (peopleTile != null) peopleTile!,
+              if (reviewTile != null) reviewTile!,
               if (trackerTile != null) trackerTile!,
               if (forexTile != null) forexTile!,
               if (newsTile != null) newsTile!,

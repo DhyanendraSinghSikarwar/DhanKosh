@@ -9,6 +9,7 @@ import 'package:hisaab/features/analytics/domain/analytics_view.dart';
 import 'package:hisaab/features/analytics/domain/civil_date.dart';
 import 'package:hisaab/features/analytics/domain/insight_extras.dart';
 import 'package:hisaab/features/analytics/domain/ledger_math.dart';
+import 'package:hisaab/features/analytics/domain/monthly_review.dart';
 import 'package:hisaab/features/search_filters/domain/ledger_view_state.dart';
 import 'package:hisaab/features/tax_centre/domain/tax_deductions.dart';
 import 'package:hisaab/features/tax_centre/domain/tax_income.dart';
@@ -141,6 +142,22 @@ Stream<AnalyticsView> analyticsView(Ref ref) async* {
       from: from,
       to: to,
     );
+  }
+}
+
+/// Review of the month [monthsBack] before the current one (FR-18-31).
+@riverpod
+Stream<MonthlyReview> monthlyReview(Ref ref, int monthsBack) async* {
+  final today = _todayIst();
+  final month = addMonths(DateTime.utc(today.year, today.month), -monthsBack);
+  final repo = ref.watch(transactionRepositoryProvider);
+  await for (final txs in repo.watch(
+    LedgerFilter(
+      fromMs: epochMsOf(addMonths(month, -1)),
+      toMs: epochMsOf(addMonths(month, 1)),
+    ),
+  )) {
+    yield MonthlyReview.of(txs, month);
   }
 }
 

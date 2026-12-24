@@ -872,6 +872,16 @@
     "Starlight": "நட்சத்திர ஒளி",
     "Fireflies": "மின்மினிகள்",
     "Bubbles": "குமிழிகள்",
-    "Petals": "இதழ்கள்"
+    "Petals": "இதழ்கள்",
+    "Monthly review": "மாத மதிப்பாய்வு",
+    "No payments in this month.": "இந்த மாதம் பணம் செலுத்தல் இல்லை.",
+    "Summary": "சுருக்கம்",
+    "Month before": "அதற்கு முந்தைய மாதம்",
+    "Left from income": "வருமானத்தில் மீதி",
+    "Top categories": "முக்கிய வகைகள்",
+    "Biggest payments": "பெரிய செலுத்தல்கள்",
+    "Bank fees and charges": "வங்கிக் கட்டணங்கள்",
+    "None found": "எதுவும் இல்லை",
+    "Totals, biggest payments and bank fees": "மொத்தம், பெரிய செலுத்தல்கள், வங்கிக் கட்டணம்"
   }
 }

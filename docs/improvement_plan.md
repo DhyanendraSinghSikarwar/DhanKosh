@@ -25,7 +25,7 @@ Already in the app: Safe to spend (hidden by default, under Customise), price-ch
 |---|---|---|
 | 2 | Balance check against bank SMS (extend untracked gaps) | everyone |
 | 3 | Alerts for double charges, fees, spending spikes | everyone |
-| 4 | Monthly review | everyone |
+| 4 | Monthly review with bank fees (done) | everyone |
 | 5 | GPay, PhonePe, Paytm statement import | UPI-only users |
 | 6 | Copy a masked unrecognised message (done) | users of unsupported banks |
 | 7 | Plain-language search | everyone |

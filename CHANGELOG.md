@@ -5,6 +5,7 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 ## [Unreleased]
 
 ### Added
+- More > Monthly review: totals, top categories, biggest payments and bank fees for any month.
 - Customise > Background: Snowfall, Rain, Starlight, Fireflies, Bubbles or Petals behind every screen.
 
 ### Fixed
