@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.22] - 2026-12-25
+
 ### Added
 - Rupee rain and Dollar rain backgrounds.
 
