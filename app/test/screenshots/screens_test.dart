@@ -176,6 +176,7 @@ void main() {
         'more': '/more',
         'accounts': '/accounts',
         'bills': '/bills',
+        'cards': '/cards',
         'card_detail': '/cards/${ids.cardIds.first}',
         'profile': '/profile',
         'tracker': '/tracker',
