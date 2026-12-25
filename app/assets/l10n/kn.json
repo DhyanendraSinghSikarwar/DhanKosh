@@ -884,6 +884,12 @@
     "None found": "ಏನೂ ಸಿಗಲಿಲ್ಲ",
     "Totals, biggest payments and bank fees": "ಒಟ್ಟು, ದೊಡ್ಡ ಪಾವತಿಗಳು ಮತ್ತು ಬ್ಯಾಂಕ್ ಶುಲ್ಕ",
     "Spending warnings": "ಖರ್ಚಿನ ಎಚ್ಚರಿಕೆ",
-    "Double charges and unusual spending": "ಎರಡು ಬಾರಿ ಕಡಿತ ಮತ್ತು ಅಸಾಮಾನ್ಯ ಖರ್ಚು"
+    "Double charges and unusual spending": "ಎರಡು ಬಾರಿ ಕಡಿತ ಮತ್ತು ಅಸಾಮಾನ್ಯ ಖರ್ಚು",
+    "Refunds to check": "ಪರಿಶೀಲಿಸಬೇಕಾದ ಮರುಪಾವತಿಗಳು",
+    "{refundCount} to check": "{refundCount} ಪರಿಶೀಲಿಸಿ",
+    "Yes leaves both out of spend, income and budgets.": "ಹೌದು ಎಂದರೆ ಎರಡೂ ಖರ್ಚು, ಆದಾಯ ಮತ್ತು ಬಜೆಟ್‌ನಿಂದ ಹೊರಗುಳಿಯುತ್ತವೆ.",
+    "Spend": "ಖರ್ಚು",
+    "Not a match": "ಹೊಂದಿಕೆಯಿಲ್ಲ",
+    "Yes, remove both": "ಹೌದು, ಎರಡನ್ನೂ ತೆಗೆದುಹಾಕಿ"
   }
 }

@@ -4,7 +4,11 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Fixed
+- Transactions marked Left out no longer count in category, merchant and analysis views.
+
 ### Added
+- Refunds to check: the app finds the spend behind a refund and, after you confirm, leaves both out of all totals.
 - Spending warnings: a notification for a possible double charge or unusually high category spending (switch in Alerts).
 
 ## [0.0.16] - 2026-12-24

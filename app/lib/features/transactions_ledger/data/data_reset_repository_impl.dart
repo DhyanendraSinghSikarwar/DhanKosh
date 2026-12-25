@@ -56,7 +56,7 @@ class DataResetRepositoryImpl implements DataResetRepository {
             // Read from messages, so it goes with them (FR-42-07).
             await _db.customUpdate(
               "DELETE FROM settings WHERE key IN ('ipo_applications', "
-              "'insurance_policies')",
+              "'insurance_policies', 'refund_rejected')",
               updates: {t},
               updateKind: UpdateKind.delete,
             );

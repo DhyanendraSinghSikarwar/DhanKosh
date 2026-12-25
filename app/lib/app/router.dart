@@ -90,6 +90,7 @@ import 'package:hisaab/features/transactions_ledger/presentation/add_transaction
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_tx_tile.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/neutral_payees_screen.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/neutral_payees_tile.dart';
+import 'package:hisaab/features/transactions_ledger/presentation/refund_review_screen.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/learned_senders_screen.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_screen.dart';
 import 'package:hisaab/features/unrecognised_messages/presentation/unrecognised_tile.dart';
@@ -223,6 +224,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/tracker', builder: (_, __) => const TrackerScreen()),
+      GoRoute(
+        path: '/refunds',
+        builder: (_, __) => const RefundReviewScreen(),
+      ),
       GoRoute(
         path: '/monthly-review',
         builder: (_, __) => const MonthlyReviewScreen(),

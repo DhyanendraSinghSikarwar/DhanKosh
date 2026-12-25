@@ -884,6 +884,12 @@
     "None found": "कुछ नहीं मिला",
     "Totals, biggest payments and bank fees": "कुल योग, बड़े भुगतान और बैंक शुल्क",
     "Spending warnings": "खर्च की चेतावनी",
-    "Double charges and unusual spending": "दोहरी कटौती और असामान्य खर्च"
+    "Double charges and unusual spending": "दोहरी कटौती और असामान्य खर्च",
+    "Refunds to check": "जाँचने के रिफ़ंड",
+    "{refundCount} to check": "{refundCount} जाँचें",
+    "Yes leaves both out of spend, income and budgets.": "हाँ चुनने पर दोनों खर्च, आय और बजट से हट जाते हैं।",
+    "Spend": "खर्च",
+    "Not a match": "मेल नहीं है",
+    "Yes, remove both": "हाँ, दोनों हटाएँ"
   }
 }

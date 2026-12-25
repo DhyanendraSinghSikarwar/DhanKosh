@@ -70,7 +70,9 @@ abstract final class ReportBuilders {
     final cash = SpendCalc.totals(inRange, context: txs);
     final spent = cash.spentMinor;
     final earned = cash.incomeMinor;
-    final spend = rows.where((t) => t.type == TransactionType.debit).toList();
+    final spend = rows
+        .where((t) => t.type == TransactionType.debit && !t.excluded)
+        .toList();
     final categorised = spend.fold(0, (a, t) => a + _inr(t));
 
     final byCat = <Category, int>{};

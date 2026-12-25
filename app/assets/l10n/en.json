@@ -884,6 +884,12 @@
     "None found": "None found",
     "Totals, biggest payments and bank fees": "Totals, biggest payments and bank fees",
     "Spending warnings": "Spending warnings",
-    "Double charges and unusual spending": "Double charges and unusual spending"
+    "Double charges and unusual spending": "Double charges and unusual spending",
+    "Refunds to check": "Refunds to check",
+    "{refundCount} to check": "{refundCount} to check",
+    "Yes leaves both out of spend, income and budgets.": "Yes leaves both out of spend, income and budgets.",
+    "Spend": "Spend",
+    "Not a match": "Not a match",
+    "Yes, remove both": "Yes, remove both"
   }
 }

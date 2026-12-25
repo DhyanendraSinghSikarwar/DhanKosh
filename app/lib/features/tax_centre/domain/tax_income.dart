@@ -96,7 +96,8 @@ abstract final class TaxIncome {
 
     final inPeriod = live.where((t) {
       final d = day(t);
-      return !d.isBefore(start) &&
+      return !t.excluded &&
+          !d.isBefore(start) &&
           !d.isAfter(end) &&
           t.type == TransactionType.credit &&
           t.category != Category.transfer;

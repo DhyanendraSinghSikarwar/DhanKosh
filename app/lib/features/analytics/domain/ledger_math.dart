@@ -76,13 +76,17 @@ abstract final class LedgerMath {
       t.inrMinor ?? (t.currency == 'INR' ? t.amountMinor : 0);
 
   static bool isSpend(LedgerTx t) =>
-      t.type == TransactionType.debit && t.category != Category.transfer;
+      !t.excluded &&
+      t.type == TransactionType.debit &&
+      t.category != Category.transfer;
   // Card credits are never income (ADR-0011, FR-10-20).
   static bool isIncome(LedgerTx t) =>
+      !t.excluded &&
       t.type == TransactionType.credit &&
       t.category != Category.transfer &&
       !SpendCalc.isCard(t);
-  static bool isInvest(LedgerTx t) => t.type == TransactionType.investment;
+  static bool isInvest(LedgerTx t) =>
+      !t.excluded && t.type == TransactionType.investment;
 
   static int _sum(Iterable<LedgerTx> l) => l.fold(0, (a, t) => a + rupees(t));
 

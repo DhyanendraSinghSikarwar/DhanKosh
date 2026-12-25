@@ -110,7 +110,11 @@ abstract final class TaxDeductionDetector {
   }) {
     final rows = txs
         .where(
-          (t) => !t.needsReview && t.timestamp >= fromMs && t.timestamp <= toMs,
+          (t) =>
+              !t.needsReview &&
+              !t.excluded &&
+              t.timestamp >= fromMs &&
+              t.timestamp <= toMs,
         )
         .toList();
     final invest =

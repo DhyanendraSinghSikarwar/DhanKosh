@@ -884,6 +884,12 @@
     "None found": "ఏమీ లేదు",
     "Totals, biggest payments and bank fees": "మొత్తాలు, పెద్ద చెల్లింపులు, బ్యాంక్ రుసుములు",
     "Spending warnings": "ఖర్చు హెచ్చరికలు",
-    "Double charges and unusual spending": "రెండుసార్లు కోత, అసాధారణ ఖర్చు"
+    "Double charges and unusual spending": "రెండుసార్లు కోత, అసాధారణ ఖర్చు",
+    "Refunds to check": "తనిఖీ చేయాల్సిన రీఫండ్‌లు",
+    "{refundCount} to check": "{refundCount} తనిఖీ చేయండి",
+    "Yes leaves both out of spend, income and budgets.": "అవును అంటే రెండూ ఖర్చు, ఆదాయం, బడ్జెట్ నుండి తొలగుతాయి.",
+    "Spend": "ఖర్చు",
+    "Not a match": "సరిపోలలేదు",
+    "Yes, remove both": "అవును, రెండూ తొలగించు"
   }
 }

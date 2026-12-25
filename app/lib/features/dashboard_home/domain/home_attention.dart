@@ -48,6 +48,7 @@ List<AttentionItem> buildAttention({
   required int unreadableStatements,
   required List<DueIn> cards,
   String? updateVersion,
+  int refundCount = 0,
 }) {
   bool soon(DueIn d) => d.days <= attentionDays;
   final due = [...bills.where(soon)]..sort((a, b) => a.days.compareTo(b.days));
@@ -61,6 +62,13 @@ List<AttentionItem> buildAttention({
         title: t('{reviewCount} to review', args: {'reviewCount': reviewCount}),
         detail: t('Possible duplicates'),
         route: '/review',
+      ),
+    if (refundCount > 0)
+      AttentionItem(
+        kind: AttentionKind.duplicates,
+        title: t('{refundCount} to check', args: {'refundCount': refundCount}),
+        detail: t('Refunds to check'),
+        route: '/refunds',
       ),
     if (due.isNotEmpty)
       AttentionItem(

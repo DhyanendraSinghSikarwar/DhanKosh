@@ -884,6 +884,12 @@
     "None found": "কিছু পাওয়া যায়নি",
     "Totals, biggest payments and bank fees": "মোট হিসাব, বড় পেমেন্ট ও ব্যাঙ্ক ফি",
     "Spending warnings": "খরচের সতর্কতা",
-    "Double charges and unusual spending": "দুবার কাটা ও অস্বাভাবিক খরচ"
+    "Double charges and unusual spending": "দুবার কাটা ও অস্বাভাবিক খরচ",
+    "Refunds to check": "যাচাই করার রিফান্ড",
+    "{refundCount} to check": "{refundCount}টি যাচাই করুন",
+    "Yes leaves both out of spend, income and budgets.": "হ্যাঁ দিলে দুটোই খরচ, আয় ও বাজেট থেকে বাদ যাবে।",
+    "Spend": "খরচ",
+    "Not a match": "মিল নেই",
+    "Yes, remove both": "হ্যাঁ, দুটোই সরান"
   }
 }

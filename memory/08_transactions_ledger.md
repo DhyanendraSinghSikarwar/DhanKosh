@@ -6,7 +6,7 @@
 | Status | In progress (data layer, core UI, transfer/EMI pairing, Calendar, By merchant, multi-select done; OCR, gaps, own-transfer form, split pending) ; 2026-10-27 parity: By category, Card/Account chips, payee-account map and own-transfer form done; 2026-10-27 parity: screenshot OCR fill done (FR-08-26); gaps, own-transfer and split are other items ; 2026-10-31 mockups applied: source and view dropdowns, Book tag ; 2026-10-31 Transactions tab matched to approved mock |
 | Priority | P0 |
 | Phase | 1 |
-| Last Updated | 2026-12-06 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -186,6 +186,8 @@ Calendar segment (`TransactionsScreen.kt:225-244`): the day value is the sum of 
 - FR-08-30: Quick add by link. `hisaab://app/transactions/add?amount=450&merchant=chai&category=food&type=in` opens Add pre-filled (every parameter optional, bad ones ignored). A launcher long-press shortcut "Add transaction" (`res/xml/shortcuts.xml`) opens the same screen empty. Not built: a Quick Settings tile and a one-tap sheet over other apps.
 - FR-08-31: Receipts (detail row "Receipt"; column `transactions.receipt`, schema v14). One photo per transaction from the camera or gallery, resized to at most 1920 px at quality 85, kept in the app's own `receipts` folder; full-screen view with Replace and Remove. Deleting the transaction from its detail screen deletes the photo. Photos are not in the encrypted backup, and deleting rows in bulk leaves their files.
 - FR-08-32: More > Payees not counted keeps a list of names and UPI ids (family, the user's own account at another bank; the user's own name is always on it). A debit or credit to or from a listed payee is stored as a transfer (note "Not counted: excluded payee", direction remembered), so money sent and sent back counts as neither spend nor income, while balances still move. Adding a payee also converts its earlier rows; removing it restores them; a transaction's detail row "This payee" toggles it. A name of two or more words matches when every word is in the payee's name; one word only matches that exact name.
+- FR-08-33: Offer a spend/refund pair when a later credit (within 90 days, not salary or transfer) has the same amount and currency as a debit and is in the Refund category, or has its payee or bank reference. Part refunds are not offered.
+- FR-08-34: Home > Needs attention leads to Refunds to check. Nothing changes until the user answers: Yes sets both rows Left out (counted in no spend, income, budget, category or analysis figure; balances unchanged; reversible on each row); Not a match remembers the pair and offers the next best spend.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -503,3 +505,4 @@ Still deferred: own-transfer form in the Add screen, `reclassifyCardBills` sweep
 | 2026-11-09 | FR-08-30 quick add link and launcher shortcut | PennyWise comparison, W9 |
 | 2026-11-09 | FR-08-31 receipt photo per transaction | PennyWise comparison, W17 |
 | 2026-12-06 | FR-08-32 payees not counted as spend or income | Owner request (money sent to wife and back) |
+| 2026-12-25 | FR-08-33, FR-08-34 refund matching; left-out rows no longer counted in category views, round-ups, tax and reports (`refund_match_test.dart`) | Owner request |

@@ -884,6 +884,12 @@
     "None found": "எதுவும் இல்லை",
     "Totals, biggest payments and bank fees": "மொத்தம், பெரிய செலுத்தல்கள், வங்கிக் கட்டணம்",
     "Spending warnings": "செலவு எச்சரிக்கைகள்",
-    "Double charges and unusual spending": "இருமுறை கழிவு, வழக்கத்தை மீறிய செலவு"
+    "Double charges and unusual spending": "இருமுறை கழிவு, வழக்கத்தை மீறிய செலவு",
+    "Refunds to check": "சரிபார்க்க வேண்டிய பணத்திரும்பல்கள்",
+    "{refundCount} to check": "{refundCount} சரிபார்க்கவும்",
+    "Yes leaves both out of spend, income and budgets.": "ஆம் என்றால் இரண்டும் செலவு, வருமானம், பட்ஜெட்டில் இருந்து நீங்கும்.",
+    "Spend": "செலவு",
+    "Not a match": "பொருந்தவில்லை",
+    "Yes, remove both": "ஆம், இரண்டையும் நீக்கு"
   }
 }

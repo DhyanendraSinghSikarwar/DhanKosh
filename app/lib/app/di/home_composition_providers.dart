@@ -4,6 +4,7 @@ import 'package:hisaab/app/di/budget_providers.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
 import 'package:hisaab/app/di/portfolio_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
+import 'package:hisaab/app/di/refund_providers.dart';
 import 'package:hisaab/app/di/scope_providers.dart';
 import 'package:hisaab/app/di/security_providers.dart';
 import 'package:hisaab/app/di/statement_import_providers.dart';
@@ -132,6 +133,7 @@ final homeAttentionProvider = Provider<List<AttentionItem>>((ref) {
           (name: c.name, days: c.dueDay! - todayDay),
     ],
     updateVersion: ref.watch(homeUpdateVersionProvider),
+    refundCount: ref.watch(refundPairsProvider).value?.length ?? 0,
   );
 });
 

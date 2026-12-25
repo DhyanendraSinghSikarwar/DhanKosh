@@ -41,6 +41,7 @@ abstract final class RoundUp {
     for (final t in txs) {
       if (t.type != TransactionType.debit ||
           t.needsReview ||
+          t.excluded ||
           t.duplicateOfId != null ||
           t.category == Category.transfer ||
           t.timestamp < fromMs ||
