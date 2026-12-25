@@ -239,7 +239,7 @@ DataStore `app_settings`: `theme` (SYSTEM / LIGHT / DARK, default SYSTEM), `them
 FR-28-33: Customise > Background: None (default), Snowfall, Rain, Starlight, Fireflies, Bubbles, Petals, Rupee rain, Dollar rain. Drawn behind page content, also on pure black, ignores touch, and stays still only when Animate background is off or Reduce motion is on (FR-28-35).
 FR-28-34: Simple mode (Customise switch, off by default): the tab bar keeps Home, Transactions and More; More hides senders, tax, rules, groups, people, IPO and insurance, forex, news, payees not counted and the diagnostic log. Nothing is deleted.
 FR-28-35: Customise shows "Animate background" when a moving background is chosen. On by default with the effect's own motion and colours; off holds the same picture still. Switching on carries on from there. Only this switch and the in-app Reduce motion stop it; the phone's remove-animations setting does not (changed 2026-12-25).
-FR-28-36: Rupee rain (500 stone grey, 200 yellow, 1000 rose) and Dollar rain: vector notes with paper texture that sway, turn and flip. No portrait, issuer or signature; marked SPECIMEN.
+FR-28-36: Rupee rain (500 stone grey, 200 yellow, 1000 rose) and Dollar rain: vector notes with paper texture that sway, turn and flip. Drawn portraits: Gandhi on the rupee notes, Washington on the $1 note. No issuer or signature; marked SPECIMEN.
 - FR-28-27: A Reduce motion switch in Customise shall skip decorative motion (page transitions, spring and count-up) even when the phone allows it; effective value is `setting || system disableAnimations`, applied through `MediaQuery.disableAnimations`.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
