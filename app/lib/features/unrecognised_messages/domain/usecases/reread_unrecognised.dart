@@ -6,7 +6,10 @@ import 'package:hisaab/features/unrecognised_messages/domain/unrecognised_reposi
 class RereadUnrecognised {
   /// Creates the use case. The second argument stores a message and says
   /// whether it was understood.
-  const RereadUnrecognised(this._queue, this._read);
+  const RereadUnrecognised(this._queue, this._read, {this.isAdvert});
+
+  /// Waiting adverts are dismissed (FR-38-17).
+  final bool Function(UnrecognisedMessage m)? isAdvert;
 
   final UnrecognisedRepository _queue;
   final Future<bool> Function(UnrecognisedMessage m) _read;
@@ -15,8 +18,13 @@ class RereadUnrecognised {
   Future<int> call() async {
     var done = 0;
     for (final m in await _queue.watchFresh().first) {
-      if (m.source != UnrecognisedSource.sms || m.body.isEmpty) continue;
+      if (m.body.isEmpty) continue;
       try {
+        if (isAdvert?.call(m) ?? false) {
+          await _queue.dismiss(m.id);
+          continue;
+        }
+        if (m.source != UnrecognisedSource.sms) continue;
         if (!await _read(m)) continue;
         await _queue.markAdded(m.id);
         done++;

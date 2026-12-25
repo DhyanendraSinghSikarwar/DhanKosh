@@ -60,6 +60,7 @@ final rereadUnrecognisedProvider = Provider<RereadUnrecognised>((ref) {
       );
       return d.outcome != IngestOutcome.rejected;
     },
+    isAdvert: (m) => GenericExtractor.isAdvert(m.sender, m.body),
   );
 });
 

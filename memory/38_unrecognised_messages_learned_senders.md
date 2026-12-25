@@ -73,6 +73,7 @@ N/A - the Kotlin app has no such feature. Designed from a study of how a competi
 | FR-38-14 | A payment-app notification the strict parser could not read, that states its direction and scores at least 70 (`GenericExtractor.autoBookAt`), is added to the ledger at once through the same path as Add (result `booked`), so it shows in Transactions without a tap; a vague or direction-guessed one still waits in the queue. How soon it appears depends on Android waking the background job, which can be late on a phone in battery saver. |
 | FR-38-15 | Copy masked puts the message on the clipboard with links, UPI ids, emails, greeting names and digits replaced. |
 | FR-38-16 | At each app start (Android) the waiting SMS are read again; any a parser now understands is stored under its original id and leaves the list |
+| FR-38-17 | Adverts are never queued or booked: a `-P` header, or selling words (T&C, turn X into Y, start saving, cashback, offers, assured returns) with no money having moved. Waiting adverts are dismissed at the next start |
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 - Offline and on-device; the queue lives in the SQLCipher database.
@@ -181,3 +182,4 @@ Landed 2026-11-06 (issue I-02). Reader, queue, learned senders, screens, hooks a
 | 2026-11-09 | FR-38-14 auto-book clear notifications | Owner-reported issue |
 | 2026-12-23 | FR-38-15 copy a masked message | Parser reports for unsupported banks |
 | 2026-12-25 | FR-38-16 re-read waiting messages (`reread_test.dart`) | Messages stayed after the parser learnt them |
+| 2026-12-25 | FR-38-17 drop adverts (`advert_test.dart`) | PhonePe offers listed as payments |

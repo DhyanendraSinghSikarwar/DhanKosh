@@ -111,6 +111,40 @@ abstract final class GenericExtractor {
     r'ignore\s+if\s+(?:already\s+)?paid|in\s+arrears|due\s+on)\b',
   );
 
+  static final RegExp _dltPromo = RegExp(r'-P$', caseSensitive: false);
+
+  // Money that has actually moved: such a message is never an advert, even
+  // with an offer printed under it.
+  static final RegExp _moved = rx(
+    r'\b(?:debited|credited|spent|withdrawn|deposited|received|sent|paid|'
+    r'deducted|transferred|refunded|reversed|charged|successful(?:ly)?)\b',
+  );
+
+  // Wording that sells something.
+  static final RegExp _advert = rx(
+    r'\bt\s*&\s*cs?\b|\bterms\s+apply\b|'
+    r'\bturn\b.{0,60}?\binto\b|'
+    r'\b(?:start|begin)\s+(?:your\s+)?(?:\w+\s+)?'
+    r'(?:saving|investing|sip|journey)\b|'
+    r'\b(?:start|invest|shop|order|book|buy|apply|recharge|upgrade|explore)\s+'
+    r'(?:now|today)\b|'
+    r'\binvest\b.{0,30}?\b(?:daily|monthly|in\s+mutual\s+funds)\b|'
+    r'\bset\s*up\s+(?:a\s+)?daily\b|\bmaximi[sz]e\b|'
+    r'\b(?:assured|guaranteed)\s+(?:\w+\s+)?returns?\b|'
+    r'\b(?:cash\s*back|offers?|coupons?|vouchers?|rewards?)\b|'
+    r'\b(?:win|claim|unlock|grab|hurry)\b|\bknow\s+more\b|'
+    r'\bup\s*to\s+(?:₹|rs\.?|inr)|\d\s*%\s*off\b|\bflat\s+(?:₹|rs|inr)',
+  );
+
+  /// Whether this is an advertisement rather than money moving (FR-38-17):
+  /// a promotional header (`-P`), or selling words with nothing having moved.
+  static bool isAdvert(String sender, String body) {
+    if (_dltPromo.hasMatch(sender.trim())) return true;
+    final text = TextNormalizer.normalize(body);
+    return !_moved.hasMatch(text) &&
+        (_advert.hasMatch(text) || _advert.hasMatch(body));
+  }
+
   /// Whether [sender] is a person's phone number, which is never a bank.
   static bool isPhoneSender(String sender) =>
       _phone.hasMatch(sender.replaceAll(RegExp(r'[\s-]'), ''));
@@ -144,7 +178,7 @@ abstract final class GenericExtractor {
     String body, {
     required bool guessDirection,
   }) {
-    if (isPhoneSender(sender)) return null;
+    if (isPhoneSender(sender) || isAdvert(sender, body)) return null;
     final text = TextNormalizer.normalize(body);
     if (text.length < 12) return null;
     final lower = text.toLowerCase();
