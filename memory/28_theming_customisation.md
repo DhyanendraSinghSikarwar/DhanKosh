@@ -238,6 +238,7 @@ DataStore `app_settings`: `theme` (SYSTEM / LIGHT / DARK, default SYSTEM), `them
 - FR-28-32: Setting "Colored category icons" (default on): off draws every category icon in one neutral tone; applied to transaction rows and detail through `CategoryIconStyleScope`.
 FR-28-33: Customise > Background: None (default), Snowfall, Rain, Starlight, Fireflies, Bubbles, Petals. Drawn behind page content, also on pure black, ignores touch, and stays still when Reduce motion or the phone's animation setting is on.
 FR-28-34: Simple mode (Customise switch, off by default): the tab bar keeps Home, Transactions and More; More hides senders, tax, rules, groups, people, IPO and insurance, forex, news, payees not counted and the diagnostic log. Nothing is deleted.
+FR-28-35: Customise shows "Animate background" when a moving background is chosen. On by default with the effect's own motion and colours; off holds the same picture still. Switching on carries on from there. The phone's remove-animations setting still wins.
 - FR-28-27: A Reduce motion switch in Customise shall skip decorative motion (page transitions, spring and count-up) even when the phone allows it; effective value is `setting || system disableAnimations`, applied through `MediaQuery.disableAnimations`.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
@@ -526,3 +527,4 @@ Layout store landed 2026-10-27: `features/theming_customisation/domain/section_l
 | 2026-12-14 | FR-28-32 colored or simple category icons | Owner request
 | 2026-12-24 | FR-28-33 moving backgrounds | Owner request |
 | 2026-12-25 | FR-28-34 simple mode | Improvement plan |
+| 2026-12-25 | FR-28-35 stop background motion (`background_motion_test.dart`) | Owner request |

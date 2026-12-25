@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/alerts_providers.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
@@ -6,11 +7,13 @@ import 'package:hisaab/features/notification_ingestion/domain/entities/app_notif
 import 'package:hisaab/features/notification_ingestion/domain/entities/payment_app.dart';
 import 'package:hisaab/features/notification_ingestion/domain/notification_ids.dart';
 import 'package:hisaab/features/sms_ingestion/domain/entities/inbox_sms.dart';
+import 'package:hisaab/features/sms_ingestion/domain/entities/sms_scan.dart';
 import 'package:hisaab/features/unrecognised_messages/data/unrecognised_repository_impl.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/unrecognised_message.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/unrecognised_repository.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/usecases/add_from_unrecognised.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/usecases/offer_unrecognised.dart';
+import 'package:hisaab/features/unrecognised_messages/domain/usecases/reread_unrecognised.dart';
 import 'package:hisaab/features/unrecognised_messages/domain/usecases/scan_missed_messages.dart';
 import 'package:parser_core/parser_core.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -39,6 +42,26 @@ AddFromUnrecognised addFromUnrecognised(Ref ref) => AddFromUnrecognised(
       queue: ref.watch(unrecognisedRepositoryProvider),
       ledger: ref.watch(transactionRepositoryProvider),
     );
+
+/// Books waiting messages the parsers now understand (FR-38-16).
+final rereadUnrecognisedProvider = Provider<RereadUnrecognised>((ref) {
+  final ingest = ref.watch(ingestMessageProvider);
+  return RereadUnrecognised(
+    ref.watch(unrecognisedRepositoryProvider),
+    (m) async {
+      final d = await ingest.detail(
+        InboxSms(
+          sender: m.sender,
+          body: m.body,
+          receivedAt: m.receivedAt,
+        ),
+        // The original id, so a later inbox scan skips it.
+        messageId: m.sourceMessageId,
+      );
+      return d.outcome != IngestOutcome.rejected;
+    },
+  );
+});
 
 /// Live SMS from a sender no parser accepts: queued only for senders the user
 /// taught the app (FR-38-07).

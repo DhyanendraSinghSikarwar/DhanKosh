@@ -16,6 +16,7 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
     this.glowStrength = 1,
     this.effect = BackgroundEffect.none,
     this.accent = Colors.transparent,
+    this.motion = true,
   });
 
   /// Calm base colour (the scheme surface).
@@ -39,6 +40,9 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
   /// Palette accent the effect may use.
   final Color accent;
 
+  /// Whether the background moves (FR-28-35).
+  final bool motion;
+
   /// `k = (dark ? 1 : 0.62) x glowStrength` (FR-28-08).
   double get k => (dark ? 1.0 : 0.62) * glowStrength;
 
@@ -55,6 +59,7 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
     double? glowStrength,
     BackgroundEffect? effect,
     Color? accent,
+    bool? motion,
   }) =>
       BackdropTheme(
         base: base ?? this.base,
@@ -64,6 +69,7 @@ class BackdropTheme extends ThemeExtension<BackdropTheme> {
         glowStrength: glowStrength ?? this.glowStrength,
         effect: effect ?? this.effect,
         accent: accent ?? this.accent,
+        motion: motion ?? this.motion,
       );
 
   @override
@@ -158,6 +164,7 @@ class Backdrop extends StatelessWidget {
               effect: t.effect,
               dark: t.dark,
               accent: t.accent,
+              motion: t.motion,
             ),
           ),
         child,

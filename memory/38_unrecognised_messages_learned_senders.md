@@ -6,7 +6,7 @@
 | Status | In Progress (generic reader, encrypted queue, learned senders, queue and Learned senders screens, live and notification hooks, inbox scan done; "Spent X at Y?" alert and native verification pending) |
 | Priority | P1 |
 | Phase | 5 |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 Some messages are real payments that no bank format recognises: a new bank, a changed wording, a payment app whose notification says only an amount. Until now they were dropped without a trace. This feature keeps the ones that look like payments in a review queue, shows what each looks like ("Looks like: ₹1,250 debit · Zomato · ••4821") and lets the user add it with one tap. After one confirmation the sender is learned and its later messages are offered straight away.
@@ -72,6 +72,7 @@ N/A - the Kotlin app has no such feature. Designed from a study of how a competi
 | FR-38-13 | "Spent ₹X at Y?" alert for a learned sender's message, tap opens Add pre-filled; Add and Not a payment actions. Done: `AlertRules.learnedSenderAlert`, `AlertKind.learnedSender`, `hisaab://unrecognised/<id>` opens the list, `unrecNot` dismisses (notification id base 600000). Posted from `liveSmsOffer` only when the sender is learned. Tap/Add open the list, not the form. |
 | FR-38-14 | A payment-app notification the strict parser could not read, that states its direction and scores at least 70 (`GenericExtractor.autoBookAt`), is added to the ledger at once through the same path as Add (result `booked`), so it shows in Transactions without a tap; a vague or direction-guessed one still waits in the queue. How soon it appears depends on Android waking the background job, which can be late on a phone in battery saver. |
 | FR-38-15 | Copy masked puts the message on the clipboard with links, UPI ids, emails, greeting names and digits replaced. |
+| FR-38-16 | At each app start (Android) the waiting SMS are read again; any a parser now understands is stored under its original id and leaves the list |
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 - Offline and on-device; the queue lives in the SQLCipher database.
@@ -179,3 +180,4 @@ Landed 2026-11-06 (issue I-02). Reader, queue, learned senders, screens, hooks a
 | 2026-11-06 | FR-38-13 done: "Spent ₹X at Y?" alert for learned senders | Issue I-02b |
 | 2026-11-09 | FR-38-14 auto-book clear notifications | Owner-reported issue |
 | 2026-12-23 | FR-38-15 copy a masked message | Parser reports for unsupported banks |
+| 2026-12-25 | FR-38-16 re-read waiting messages (`reread_test.dart`) | Messages stayed after the parser learnt them |

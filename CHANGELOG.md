@@ -4,6 +4,13 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- "Animate background" switch: stop snowfall, rain and the other effects, keeping the picture.
+
+### Fixed
+- Simple mode did not switch on.
+- Messages the app now understands leave the Unrecognised list and are booked.
+
 ## [0.0.20] - 2026-12-25
 
 ### Added

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show kProfileMode, kReleaseMode;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
+import 'package:hisaab/app/di/unrecognised_providers.dart';
 import 'package:hisaab/app/di/updates_providers.dart';
 import 'package:hisaab/app/router.dart';
 import 'package:hisaab/core/platform_channels/background_channel.dart';
@@ -39,6 +40,7 @@ class _StartupTasksState extends ConsumerState<StartupTasks>
       unawaited(_logStart('app.start'));
       _run();
       unawaited(_startUpdateChores());
+      unawaited(_rereadUnrecognised());
     });
   }
 
@@ -109,6 +111,16 @@ class _StartupTasksState extends ConsumerState<StartupTasks>
       );
     } on Object {
       // Reminders then wait for the next time the app is opened.
+    }
+  }
+
+  /// Once per start, Android only (FR-38-16).
+  Future<void> _rereadUnrecognised() async {
+    if (!Platform.isAndroid || !mounted) return;
+    try {
+      await ref.read(rereadUnrecognisedProvider)();
+    } on Object {
+      // The list is read again at the next start.
     }
   }
 

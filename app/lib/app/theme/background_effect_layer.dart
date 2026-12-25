@@ -4,15 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:hisaab/features/theming_customisation/domain/appearance.dart';
 
-/// Moving background (FR-28-33). Still when animations are off.
+/// Moving background (FR-28-33). Still when the user stops it or the phone
+/// turns animations off (FR-28-35).
 class BackgroundEffectLayer extends StatefulWidget {
   /// Creates the layer.
   const BackgroundEffectLayer({
     required this.effect,
     required this.dark,
     required this.accent,
+    this.motion = true,
     super.key,
   });
+
+  /// Whether the user wants it to move.
+  final bool motion;
 
   /// What to draw.
   final BackgroundEffect effect;
@@ -29,22 +34,39 @@ class BackgroundEffectLayer extends StatefulWidget {
 
 class _BackgroundEffectLayerState extends State<BackgroundEffectLayer>
     with SingleTickerProviderStateMixin {
-  final _seconds = ValueNotifier<double>(0);
+  // Starts a little in, so a still frame is well scattered.
+  final _seconds = ValueNotifier<double>(4);
   late final Ticker _ticker;
+  double _from = 4;
 
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker((d) => _seconds.value = d.inMicroseconds / 1e6);
+    _ticker = createTicker(
+      (d) => _seconds.value = _from + d.inMicroseconds / 1e6,
+    );
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(BackgroundEffectLayer old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  // Stopping keeps every particle where it is; starting carries on from there.
+  void _sync() {
+    final still = !widget.motion ||
+        (MediaQuery.maybeDisableAnimationsOf(context) ?? false);
     if (still) {
       _ticker.stop();
     } else if (!_ticker.isActive) {
+      _from = _seconds.value;
       _ticker.start();
     }
   }

@@ -34,6 +34,7 @@ class HisaabApp extends ConsumerWidget {
         Brightness.light,
         backdrop: true,
         effect: a.effect,
+        effectMotion: a.effectMotion,
       ),
       darkTheme: AppTheme.build(
         a.palette,
@@ -41,6 +42,7 @@ class HisaabApp extends ConsumerWidget {
         pureBlack: a.pureBlack,
         backdrop: true,
         effect: a.effect,
+        effectMotion: a.effectMotion,
       ),
       themeMode: switch (a.mode) {
         ThemeModeChoice.system => ThemeMode.system,

@@ -135,6 +135,21 @@ void main() {
     expect(got.pureBlack, true);
   });
 
+  test('every switch is read back (FR-28-34, FR-28-35)', () async {
+    final env = TestEnv();
+    addTearDown(env.db.close);
+    final repo = AppearanceRepositoryImpl(env.settings);
+    await repo.save(
+      const AppearanceSettings(simpleMode: true, effectMotion: false),
+    );
+    final got = await repo
+        .watch()
+        .firstWhere((s) => s.simpleMode && !s.effectMotion)
+        .timeout(const Duration(seconds: 5));
+    expect(got.simpleMode, true);
+    expect(got.effectMotion, false);
+  });
+
   testWidgets('Customise screen applies palette immediately (TC-28-12/13)',
       (t) async {
     final env = TestEnv();

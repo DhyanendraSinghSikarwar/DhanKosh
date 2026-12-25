@@ -140,6 +140,7 @@ class AppearanceSettings {
     this.coloredIcons = true,
     this.effect = BackgroundEffect.none,
     this.simpleMode = false,
+    this.effectMotion = true,
   });
 
   /// Mode.
@@ -169,6 +170,9 @@ class AppearanceSettings {
   /// Fewer tabs and rows for everyday use (FR-28-34).
   final bool simpleMode;
 
+  /// Whether the background moves; off holds it still (FR-28-35).
+  final bool effectMotion;
+
   /// Copy with changes.
   AppearanceSettings copyWith({
     ThemeModeChoice? mode,
@@ -180,6 +184,7 @@ class AppearanceSettings {
     bool? coloredIcons,
     BackgroundEffect? effect,
     bool? simpleMode,
+    bool? effectMotion,
   }) =>
       AppearanceSettings(
         mode: mode ?? this.mode,
@@ -191,6 +196,7 @@ class AppearanceSettings {
         coloredIcons: coloredIcons ?? this.coloredIcons,
         effect: effect ?? this.effect,
         simpleMode: simpleMode ?? this.simpleMode,
+        effectMotion: effectMotion ?? this.effectMotion,
       );
 }
 
@@ -205,6 +211,7 @@ abstract final class AppearanceKeys {
   static const effect = SettingKey<String>('background_effect', 'none');
   static const coloredIcons = SettingKey<bool>('colored_icons', true);
   static const simpleMode = SettingKey<bool>('simple_mode', false);
+  static const effectMotion = SettingKey<bool>('background_motion', true);
 
   /// Day each budget month starts on, 1 to 31 (FR-10-25).
   static const cycleDay = SettingKey<int>('budget_cycle_day', 1);

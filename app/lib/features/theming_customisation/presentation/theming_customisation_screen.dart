@@ -163,6 +163,14 @@ class ThemingCustomisationScreen extends ConsumerWidget {
                 ),
             ],
           ),
+          if (a.effect != BackgroundEffect.none)
+            SwitchListTile(
+              key: const Key('background-motion-switch'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(t('Animate background')),
+              value: a.effectMotion,
+              onChanged: (v) => _save(ref, a.copyWith(effectMotion: v)),
+            ),
           for (final g in PaletteGroup.values) ...[
             const SizedBox(height: 16),
             Text(t(g.label), style: text.titleSmall),

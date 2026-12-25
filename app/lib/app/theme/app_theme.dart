@@ -22,6 +22,7 @@ abstract final class AppTheme {
     bool pureBlack = false,
     bool backdrop = false,
     BackgroundEffect effect = BackgroundEffect.none,
+    bool effectMotion = true,
   }) {
     var spec = allPaletteSpecs[palette.index];
     if (pureBlack && b == Brightness.dark) spec = spec.pureBlack();
@@ -97,6 +98,7 @@ abstract final class AppTheme {
             glowStrength: trueBlack ? 0 : spec.glowStrength,
             effect: effect,
             accent: scheme.primary,
+            motion: effectMotion,
           ),
       ],
     );
