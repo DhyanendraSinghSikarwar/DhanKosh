@@ -4,6 +4,9 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Cash spend from the Home menu: amount, one tap, saved.
+
 ### Changed
 - Notifications are laid out in short, clear lines and use a proper status bar icon.
 

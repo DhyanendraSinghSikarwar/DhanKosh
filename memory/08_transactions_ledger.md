@@ -188,6 +188,7 @@ Calendar segment (`TransactionsScreen.kt:225-244`): the day value is the sum of 
 - FR-08-32: More > Payees not counted keeps a list of names and UPI ids (family, the user's own account at another bank; the user's own name is always on it). A debit or credit to or from a listed payee is stored as a transfer (note "Not counted: excluded payee", direction remembered), so money sent and sent back counts as neither spend nor income, while balances still move. Adding a payee also converts its earlier rows; removing it restores them; a transaction's detail row "This payee" toggles it. A name of two or more words matches when every word is in the payee's name; one word only matches that exact name.
 - FR-08-33: Offer a spend/refund pair when a later credit (within 90 days, not salary or transfer) has the same amount and currency as a debit and is in the Refund category, or has its payee or bank reference. Part refunds are not offered.
 - FR-08-34: Home > Needs attention leads to Refunds to check. Nothing changes until the user answers: Yes sets both rows Left out (counted in no spend, income, budget, category or analysis figure; balances unchanged; reversible on each row); Not a match remembers the pair and offers the next best spend.
+- FR-08-35: Cash spend (Home menu, `/transactions/cash`): type an amount, tap a category; saved as a manual spend named Cash, dated now, with no account.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -506,3 +507,4 @@ Still deferred: own-transfer form in the Add screen, `reclassifyCardBills` sweep
 | 2026-11-09 | FR-08-31 receipt photo per transaction | PennyWise comparison, W17 |
 | 2026-12-06 | FR-08-32 payees not counted as spend or income | Owner request (money sent to wife and back) |
 | 2026-12-25 | FR-08-33, FR-08-34 refund matching; left-out rows no longer counted in category views, round-ups, tax and reports (`refund_match_test.dart`) | Owner request |
+| 2026-12-25 | FR-08-35 cash quick entry (`cash_quick_screen_test.dart`) | Improvement plan |

@@ -87,6 +87,7 @@ import 'package:hisaab/features/transaction_groups/presentation/groups_screen.da
 import 'package:hisaab/features/transaction_groups/presentation/groups_tile.dart';
 import 'package:hisaab/features/transactions_ledger/domain/add_draft.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/add_transaction_screen.dart';
+import 'package:hisaab/features/transactions_ledger/presentation/cash_quick_screen.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/ledger_tx_tile.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/neutral_payees_screen.dart';
 import 'package:hisaab/features/transactions_ledger/presentation/neutral_payees_tile.dart';
@@ -125,6 +126,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => TransactionDetailRoute(
           id: int.parse(state.pathParameters['id']!),
         ),
+      ),
+      GoRoute(
+        path: '/transactions/cash',
+        builder: (_, __) => const CashQuickScreen(),
       ),
       GoRoute(
         path: '/transactions/add',

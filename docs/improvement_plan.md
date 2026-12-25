@@ -30,7 +30,7 @@ Already in the app: Safe to spend (hidden by default, under Customise), price-ch
 | 6 | Copy a masked unrecognised message (done) | users of unsupported banks |
 | 7 | Plain-language search (done, English) | everyone |
 | 8 | Simple mode (fewer tabs and terms) | first-time, older users |
-| 9 | Cash wallet quick entry | cash users |
+| 9 | Cash wallet quick entry (done) | cash users |
 | 10 | Business / personal book summaries | freelancers, shop owners |
 
 ## Phase C: before release

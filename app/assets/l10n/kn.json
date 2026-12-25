@@ -898,6 +898,7 @@
     "Unbilled so far": "ಇಲ್ಲಿಯವರೆಗೆ ಬಿಲ್ ಆಗದ",
     "Balance does not match": "ಬ್ಯಾಲೆನ್ಸ್ ಹೊಂದುತ್ತಿಲ್ಲ",
     "Money moved with no message": "ಸಂದೇಶವಿಲ್ಲದೆ ಹಣ ಸರಿದಿದೆ",
-    "Bank said {amount} on {date}": "{date} ರಂದು ಬ್ಯಾಂಕ್ {amount} ಎಂದು ತಿಳಿಸಿದೆ"
+    "Bank said {amount} on {date}": "{date} ರಂದು ಬ್ಯಾಂಕ್ {amount} ಎಂದು ತಿಳಿಸಿದೆ",
+    "Cash spend": "ನಗದು ಖರ್ಚು"
   }
 }

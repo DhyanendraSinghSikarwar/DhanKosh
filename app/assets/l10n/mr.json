@@ -898,6 +898,7 @@
     "Unbilled so far": "आतापर्यंत अनबिल्ड",
     "Balance does not match": "शिल्लक जुळत नाही",
     "Money moved with no message": "संदेशाशिवाय पैसे हलले",
-    "Bank said {amount} on {date}": "{date} रोजी बँकेने {amount} सांगितले"
+    "Bank said {amount} on {date}": "{date} रोजी बँकेने {amount} सांगितले",
+    "Cash spend": "रोख खर्च"
   }
 }

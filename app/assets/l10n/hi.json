@@ -898,6 +898,7 @@
     "Unbilled so far": "अब तक अनबिल्ड",
     "Balance does not match": "बैलेंस मेल नहीं खाता",
     "Money moved with no message": "बिना संदेश के पैसा गया या आया",
-    "Bank said {amount} on {date}": "{date} को बैंक ने {amount} बताया"
+    "Bank said {amount} on {date}": "{date} को बैंक ने {amount} बताया",
+    "Cash spend": "नकद खर्च"
   }
 }

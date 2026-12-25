@@ -132,6 +132,8 @@ class HomeHeader extends ConsumerWidget {
             switch (v) {
               case 'add':
                 unawaited(context.push('/transactions/add'));
+              case 'cash':
+                unawaited(context.push('/transactions/cash'));
               case 'accounts':
                 unawaited(context.push('/accounts'));
               case 'edit':
@@ -143,6 +145,11 @@ class HomeHeader extends ConsumerWidget {
               key: const Key('home_add'),
               value: 'add',
               child: Text(t('Add transaction')),
+            ),
+            PopupMenuItem(
+              key: const Key('home_cash'),
+              value: 'cash',
+              child: Text(t('Cash spend')),
             ),
             PopupMenuItem(
               key: const Key('home_accounts_button'),
