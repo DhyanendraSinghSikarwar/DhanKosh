@@ -163,10 +163,10 @@ class BackgroundEffectPainter extends CustomPainter {
 
   void _rain(Canvas canvas, Size size, double t) {
     final color = dark ? const Color(0xFF9CC4E8) : const Color(0xFF4F7EA8);
-    for (var i = 0; i < 60; i++) {
+    for (var i = 0; i < 90; i++) {
       final depth = noise(i, 1);
       final y = (noise(i, 2) + t * (0.8 + depth * 0.6)) % 1.0;
-      final length = 8 + depth * 14;
+      final length = 12 + depth * 20;
       final at = Offset(
         noise(i, 4) * size.width,
         y * (size.height + length) - length,
@@ -175,8 +175,8 @@ class BackgroundEffectPainter extends CustomPainter {
         at,
         at + Offset(-length * 0.12, length),
         Paint()
-          ..color = color.withValues(alpha: 0.12 + depth * 0.22)
-          ..strokeWidth = 0.6 + depth * 0.8
+          ..color = color.withValues(alpha: 0.28 + depth * 0.4)
+          ..strokeWidth = 1 + depth * 1.1
           ..strokeCap = StrokeCap.round,
       );
     }
@@ -225,13 +225,18 @@ class BackgroundEffectPainter extends CustomPainter {
       canvas
         ..drawCircle(
           at,
-          7,
+          12,
           Paint()..color = color.withValues(alpha: 0.10 * glow),
         )
         ..drawCircle(
           at,
-          1.8,
-          Paint()..color = color.withValues(alpha: 0.25 + 0.55 * glow),
+          6,
+          Paint()..color = color.withValues(alpha: 0.22 * glow),
+        )
+        ..drawCircle(
+          at,
+          2.6,
+          Paint()..color = color.withValues(alpha: 0.45 + 0.55 * glow),
         );
     }
   }
@@ -241,9 +246,14 @@ class BackgroundEffectPainter extends CustomPainter {
       final depth = noise(i, 1);
       final rise = (noise(i, 2) + t * (0.05 + depth * 0.07)) % 1.0;
       final r = 4 + depth * 14;
+      // Each bubble wanders on two waves of its own, so no two move alike.
+      final wander =
+          math.sin(t * (0.5 + noise(i, 4)) + i) * (14 + noise(i, 5) * 24) +
+              math.sin(t * (1.1 + noise(i, 6)) + i * 3) * 8;
+      final bob = math.sin(t * (0.7 + noise(i, 7)) + i * 2) * 12;
       final at = Offset(
-        noise(i, 3) * size.width + math.sin(t * 0.5 + i) * 10,
-        size.height + r - rise * (size.height + r * 2),
+        noise(i, 3) * size.width + wander,
+        size.height + r - rise * (size.height + r * 2) + bob,
       );
       canvas
         ..drawCircle(
@@ -255,7 +265,7 @@ class BackgroundEffectPainter extends CustomPainter {
           at,
           r,
           Paint()
-            ..color = accent.withValues(alpha: 0.28)
+            ..color = accent.withValues(alpha: 0.45)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1,
         );
@@ -267,7 +277,7 @@ class BackgroundEffectPainter extends CustomPainter {
     for (var i = 0; i < 32; i++) {
       final depth = noise(i, 1);
       final y = (noise(i, 2) + t * (0.07 + depth * 0.08)) % 1.0;
-      final w = 5 + depth * 5;
+      final w = 10 + depth * 9;
       canvas
         ..save()
         ..translate(
@@ -275,9 +285,16 @@ class BackgroundEffectPainter extends CustomPainter {
           y * (size.height + 20) - 10,
         )
         ..rotate(t * (noise(i, 4) - 0.5) * 2 + i)
-        ..drawOval(
-          Rect.fromCenter(center: Offset.zero, width: w, height: w * 0.55),
-          Paint()..color = color.withValues(alpha: 0.25 + depth * 0.35),
+        // A rounded petal with a notch at its tip.
+        ..drawPath(
+          Path()
+            ..moveTo(-w / 2, 0)
+            ..cubicTo(-w * 0.2, -w * 0.5, w * 0.4, -w * 0.45, w / 2, -w * 0.1)
+            ..lineTo(w * 0.36, 0)
+            ..lineTo(w / 2, w * 0.1)
+            ..cubicTo(w * 0.4, w * 0.45, -w * 0.2, w * 0.5, -w / 2, 0)
+            ..close(),
+          Paint()..color = color.withValues(alpha: 0.4 + depth * 0.45),
         )
         ..restore();
     }

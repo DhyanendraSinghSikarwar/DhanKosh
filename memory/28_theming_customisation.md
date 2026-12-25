@@ -530,3 +530,4 @@ Layout store landed 2026-10-27: `features/theming_customisation/domain/section_l
 | 2026-12-25 | FR-28-34 simple mode | Improvement plan |
 | 2026-12-25 | FR-28-35 stop background motion (`background_motion_test.dart`) | Owner request |
 | 2026-12-25 | FR-28-36 money rain; FR-28-35 phone setting no longer stills the background; faster effects (`background_motion_test.dart`) | Owner saw no movement |
+| 2026-12-25 | FR-28-33: bubbles drift randomly; rain, fireflies, petals and bubbles drawn clearer | Owner asked to verify motion |
