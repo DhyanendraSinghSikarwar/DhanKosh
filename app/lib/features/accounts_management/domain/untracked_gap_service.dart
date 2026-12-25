@@ -1,3 +1,4 @@
+import 'package:hisaab/features/accounts_management/domain/account.dart';
 import 'package:hisaab/features/accounts_management/domain/account_admin_repository.dart';
 import 'package:hisaab/features/accounts_management/domain/untracked_gap.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
@@ -68,13 +69,45 @@ class UntrackedGapService {
         if (s.sourceMessageId.startsWith('xfer-in:')) dir[t.id] = 1;
       }
     }
-    return BalanceGaps.detect(
+    final gaps = BalanceGaps.detect(
       accounts: all,
       txs: txs,
       transferDir: dir,
       dismissed: await _settings.read(GapSettingKeys.dismissed),
       now: now,
     );
+    return await _notOnStatement(gaps, all);
+  }
+
+  // FR-13-30: an imported statement is the record up to its last day, so
+  // nothing up to then is asked about.
+  Future<List<UntrackedGap>> _notOnStatement(
+    List<UntrackedGap> gaps,
+    List<Account> all,
+  ) async {
+    final until = <int, int?>{};
+    Future<int?> covered(int accountId) async {
+      if (until.containsKey(accountId)) return until[accountId];
+      final account = all.firstWhere((a) => a.id == accountId);
+      int? last;
+      for (final a in all) {
+        if (!BalanceGaps.memberIds(account, all).contains(a.id)) continue;
+        if (a.last4.isEmpty) continue;
+        final end = await _txs.statementCoveredUntil(
+          bankName: a.bankName,
+          last4: a.last4,
+        );
+        if (end != null && (last == null || end > last)) last = end;
+      }
+      return until[accountId] = last;
+    }
+
+    final out = <UntrackedGap>[];
+    for (final g in gaps) {
+      final end = await covered(g.accountId);
+      if (end == null || g.toTime > end) out.add(g);
+    }
+    return out;
   }
 
   /// Account-less rows that may be [gap]'s missing money.

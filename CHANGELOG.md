@@ -4,6 +4,11 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Fixed
+- Lag with animated backgrounds.
+- "Animate background" could not be tapped while Reduce motion was on.
+- "Balance does not match" is no longer asked for days an imported statement covers.
+
 ## [0.0.22] - 2026-12-25
 
 ### Added

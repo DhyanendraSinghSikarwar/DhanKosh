@@ -44,9 +44,13 @@ class _BackgroundEffectLayerState extends State<BackgroundEffectLayer>
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(
-      (d) => _seconds.value = _from + d.inMicroseconds / 1e6,
-    );
+    // 30 frames a second is smooth for slow particles and halves the work.
+    _ticker = createTicker((d) {
+      final next = _from + d.inMicroseconds / 1e6;
+      if (next - _seconds.value >= 0.031 || next < _seconds.value) {
+        _seconds.value = next;
+      }
+    });
     _sync();
   }
 
@@ -301,12 +305,12 @@ class BackgroundEffectPainter extends CustomPainter {
   }
 
   // Notes tumble as they fall: they sway, turn and show a shaded back.
-  void _money(Canvas canvas, Size size, double t, List<ui.Picture> notes) {
-    const count = 18;
-    canvas.saveLayer(
-      Offset.zero & size,
-      Paint()..color = Color.fromRGBO(0, 0, 0, dark ? 0.82 : 0.7),
-    );
+  void _money(Canvas canvas, Size size, double t, List<ui.Image> notes) {
+    const count = 14;
+    final alpha = dark ? 0.82 : 0.7;
+    final paint = Paint()
+      ..color = Color.fromRGBO(0, 0, 0, alpha)
+      ..filterQuality = FilterQuality.medium;
     // Far notes first.
     for (var i = 0; i < count; i++) {
       final depth = i / (count - 1);
@@ -325,14 +329,19 @@ class BackgroundEffectPainter extends CustomPainter {
         ..rotate(math.sin(t * (0.3 + noise(i, 6) * 0.5) + i) * 0.7)
         ..scale(scale, scale * (flip.abs() < 0.3 ? 0.3 : flip))
         ..translate(-MoneyNotes.size.width / 2, -MoneyNotes.size.height / 2)
-        ..drawPicture(notes[i % notes.length])
+        ..drawImageRect(
+          notes[i % notes.length],
+          Offset.zero & (MoneyNotes.size * MoneyNotes.resolution),
+          Offset.zero & MoneyNotes.size,
+          paint,
+        )
         ..drawRect(
           Offset.zero & MoneyNotes.size,
-          Paint()..color = Color.fromRGBO(0, 0, 0, (1 - flip.abs()) * 0.35),
+          Paint()
+            ..color = Color.fromRGBO(0, 0, 0, (1 - flip.abs()) * 0.35 * alpha),
         )
         ..restore();
     }
-    canvas.restore();
   }
 
   @override

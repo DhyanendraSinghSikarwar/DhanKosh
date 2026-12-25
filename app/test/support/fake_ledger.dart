@@ -91,6 +91,16 @@ class FakeTxRepo implements TransactionRepository {
     return ids.isEmpty ? null : ids.first;
   }
 
+  /// Statement coverage per last 4 (FR-13-30).
+  final coveredUntil = <String, int>{};
+
+  @override
+  Future<int?> statementCoveredUntil({
+    required String bankName,
+    required String last4,
+  }) async =>
+      coveredUntil[last4];
+
   final ownTransfers = <(int?, int?, int)>[];
 
   @override

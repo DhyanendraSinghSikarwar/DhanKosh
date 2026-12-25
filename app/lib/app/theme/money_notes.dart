@@ -10,21 +10,24 @@ abstract final class MoneyNotes {
   /// Drawing size of one note.
   static const size = Size(150, 66);
 
-  static final Map<String, ui.Picture> _cache = {};
+  /// Pixels per drawing unit of the stored image: sharp on a phone.
+  static const resolution = 3.0;
+
+  static final Map<String, ui.Image> _cache = {};
 
   /// Rupee faces: 500 stone grey, 200 bright yellow, 1000 (withdrawn) rose.
-  static List<ui.Picture> get rupees => [
+  static List<ui.Image> get rupees => [
         _note('₹', '500', const Color(0xFFB9BAAE), const Color(0xFF55594E)),
         _note('₹', '200', const Color(0xFFF6BE45), const Color(0xFF8A4E0B)),
         _note('₹', '1000', const Color(0xFFDFAA9F), const Color(0xFF7C3B45)),
       ];
 
   /// Dollar faces: the one-dollar note carries Washington.
-  static List<ui.Picture> get dollars => [
+  static List<ui.Image> get dollars => [
         _note(r'$', '1', const Color(0xFFD3DDC0), const Color(0xFF2F5A3C)),
       ];
 
-  static ui.Picture _note(
+  static ui.Image _note(
     String symbol,
     String value,
     Color paper,
@@ -32,7 +35,7 @@ abstract final class MoneyNotes {
   ) =>
       _cache.putIfAbsent('$symbol$value', () {
         final recorder = ui.PictureRecorder();
-        final canvas = ui.Canvas(recorder);
+        final canvas = ui.Canvas(recorder)..scale(resolution);
         final rect = Offset.zero & size;
         final body = RRect.fromRectAndRadius(rect, const Radius.circular(3));
         Paint line(double width, double alpha) => Paint()
@@ -143,7 +146,14 @@ abstract final class MoneyNotes {
         write(value, Offset(size.width - 9 - value.length * 5.6, 52), 9);
         write('SPECIMEN', const Offset(10, 49), 7, alpha: 0.75);
         canvas.drawRRect(body, line(0.8, 0.6));
-        return recorder.endRecording();
+        // Drawn once; every frame then only places the picture.
+        final picture = recorder.endRecording();
+        final image = picture.toImageSync(
+          (size.width * resolution).round(),
+          (size.height * resolution).round(),
+        );
+        picture.dispose();
+        return image;
       });
 
   static Paint _fill(Color ink, double alpha) =>

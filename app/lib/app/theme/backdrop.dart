@@ -136,7 +136,7 @@ class BackdropPainter extends CustomPainter {
 }
 
 /// Paints the backdrop behind [child] when the theme has one.
-class Backdrop extends StatelessWidget {
+class Backdrop extends StatefulWidget {
   /// Creates the backdrop.
   const Backdrop({required this.child, super.key});
 
@@ -144,7 +144,43 @@ class Backdrop extends StatelessWidget {
   final Widget child;
 
   @override
+  State<Backdrop> createState() => _BackdropState();
+}
+
+class _BackdropState extends State<Backdrop> {
+  // Backdrops inside this page. While there is one, this page's own effect is
+  // hidden behind it, so it is held still rather than drawn every frame.
+  final _nested = _Count();
+  _Count? _outer;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final outer =
+        context.getInheritedWidgetOfExactType<_BackdropScope>()?.nested;
+    if (outer == _outer) return;
+    _move(_outer, -1);
+    _move(_outer = outer, 1);
+  }
+
+  // After the frame: the outer page may be building right now.
+  void _move(_Count? counter, int by) {
+    if (counter == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      counter.add(by);
+    });
+  }
+
+  @override
+  void dispose() {
+    _move(_outer, -1);
+    _nested.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final child = _BackdropScope(nested: _nested, child: widget.child);
     final t = Theme.of(context).extension<BackdropTheme>();
     if (t == null) return child;
     return Stack(
@@ -160,17 +196,46 @@ class Backdrop extends StatelessWidget {
         ),
         if (t.effect != BackgroundEffect.none)
           Positioned.fill(
-            child: BackgroundEffectLayer(
-              effect: t.effect,
-              dark: t.dark,
-              accent: t.accent,
-              motion: t.motion,
+            child: ValueListenableBuilder<int>(
+              valueListenable: _nested,
+              builder: (_, nested, __) => BackgroundEffectLayer(
+                effect: t.effect,
+                dark: t.dark,
+                accent: t.accent,
+                motion: t.motion && nested == 0,
+              ),
             ),
           ),
         child,
       ],
     );
   }
+}
+
+/// A count that may be told things after it was disposed.
+class _Count extends ValueNotifier<int> {
+  _Count() : super(0);
+
+  bool _gone = false;
+
+  void add(int by) {
+    if (!_gone) value += by;
+  }
+
+  @override
+  void dispose() {
+    _gone = true;
+    super.dispose();
+  }
+}
+
+class _BackdropScope extends InheritedWidget {
+  const _BackdropScope({required this.nested, required super.child});
+
+  final _Count nested;
+
+  @override
+  bool updateShouldNotify(_BackdropScope old) => old.nested != nested;
 }
 
 /// Page transition that paints the backdrop under every page (so transparent

@@ -169,12 +169,16 @@ class ThemingCustomisationScreen extends ConsumerWidget {
               contentPadding: EdgeInsets.zero,
               title: Text(t('Animate background')),
               subtitle: a.reduceMotion
-                  ? Text(t('Off while Reduce motion is on'))
+                  ? Text(t('Turning this on turns off Reduce motion'))
                   : null,
               value: a.effectMotion && !a.reduceMotion,
-              onChanged: a.reduceMotion
-                  ? null
-                  : (v) => _save(ref, a.copyWith(effectMotion: v)),
+              onChanged: (v) => _save(
+                ref,
+                a.copyWith(
+                  effectMotion: v,
+                  reduceMotion: a.reduceMotion && !v,
+                ),
+              ),
             ),
           for (final g in PaletteGroup.values) ...[
             const SizedBox(height: 16),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisaab/app/theme/app_theme.dart';
 import 'package:hisaab/app/theme/backdrop.dart';
+import 'package:hisaab/app/theme/background_effect_layer.dart';
 import 'package:hisaab/features/theming_customisation/domain/appearance.dart';
 
 Widget _app(BackgroundEffect e, {bool still = false, bool black = false}) =>
@@ -38,6 +39,29 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const Key('effect-snowfall')), findsWidgets);
     expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('only the inner of two backdrops moves (FR-28-37)',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.build(
+          PaletteId.mint,
+          Brightness.dark,
+          backdrop: true,
+          effect: BackgroundEffect.snowfall,
+        ),
+        home: const Backdrop(child: Backdrop(child: SizedBox.expand())),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    final layers = tester
+        .widgetList<BackgroundEffectLayer>(find.byType(BackgroundEffectLayer))
+        .toList();
+    expect(layers.where((l) => l.motion), hasLength(1));
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 

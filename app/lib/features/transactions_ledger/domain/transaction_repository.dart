@@ -29,6 +29,13 @@ abstract interface class TransactionRepository {
     required int toMs,
   });
 
+  /// The last moment an imported statement of [bankName] ending [last4]
+  /// covers, or null when there is none (FR-13-30).
+  Future<int?> statementCoveredUntil({
+    required String bankName,
+    required String last4,
+  });
+
   /// Adds [name] (a payee name or UPI id) to the payees that are neither spend
   /// nor income and turns the payee's existing rows into transfers (FR-08-32).
   /// Returns how many rows changed.

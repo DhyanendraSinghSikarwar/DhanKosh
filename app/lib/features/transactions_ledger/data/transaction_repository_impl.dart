@@ -1254,6 +1254,18 @@ class TransactionRepositoryImpl implements TransactionRepository {
         return await deleteTransactions(drop);
       });
 
+  @override
+  Future<int?> statementCoveredUntil({
+    required String bankName,
+    required String last4,
+  }) async {
+    int? until;
+    for (final r in await _coverage(bankName, last4)) {
+      if (until == null || r[1] > until) until = r[1];
+    }
+    return until;
+  }
+
   // FR-08-09 / FR-08-22: tombstones for every source, chunks of 900.
   @override
   Future<int> deleteTransactions(List<int> ids) => _db.transaction(() async {

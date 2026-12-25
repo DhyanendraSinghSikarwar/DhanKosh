@@ -240,6 +240,7 @@ FR-28-33: Customise > Background: None (default), Snowfall, Rain, Starlight, Fir
 FR-28-34: Simple mode (Customise switch, off by default): the tab bar keeps Home, Transactions and More; More hides senders, tax, rules, groups, people, IPO and insurance, forex, news, payees not counted and the diagnostic log. Nothing is deleted.
 FR-28-35: Customise shows "Animate background" when a moving background is chosen. On by default with the effect's own motion and colours; off holds the same picture still. Switching on carries on from there. Only this switch and the in-app Reduce motion stop it; the phone's remove-animations setting does not (changed 2026-12-25).
 FR-28-36: Rupee rain (500 stone grey, 200 yellow, 1000 rose) and Dollar rain: vector notes with paper texture that sway, turn and flip. Drawn portraits: Gandhi on the rupee notes, Washington on the $1 note. No issuer or signature; marked SPECIMEN.
+FR-28-37: Effects stay light: 30 frames a second, notes drawn once into an image, and only the top-most backdrop moves. "Animate background" is always tappable; switching it on also turns Reduce motion off.
 - FR-28-27: A Reduce motion switch in Customise shall skip decorative motion (page transitions, spring and count-up) even when the phone allows it; effective value is `setting || system disableAnimations`, applied through `MediaQuery.disableAnimations`.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
@@ -531,3 +532,4 @@ Layout store landed 2026-10-27: `features/theming_customisation/domain/section_l
 | 2026-12-25 | FR-28-35 stop background motion (`background_motion_test.dart`) | Owner request |
 | 2026-12-25 | FR-28-36 money rain; FR-28-35 phone setting no longer stills the background; faster effects (`background_motion_test.dart`) | Owner saw no movement |
 | 2026-12-25 | FR-28-33: bubbles drift randomly; rain, fireflies, petals and bubbles drawn clearer | Owner asked to verify motion |
+| 2026-12-25 | FR-28-37 lag and dead switch (`background_effect_test.dart`) | Owner report |
