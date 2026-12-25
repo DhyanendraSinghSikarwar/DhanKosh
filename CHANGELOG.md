@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.19] - 2026-12-25
+
 ### Added
 - Cash spend from the Home menu: amount, one tap, saved.
 
