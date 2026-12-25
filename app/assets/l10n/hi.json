@@ -895,6 +895,9 @@
     "Total owed": "कुल बकाया",
     "Limit left": "बची सीमा",
     "{name} statement": "{name} स्टेटमेंट",
-    "Unbilled so far": "अब तक अनबिल्ड"
+    "Unbilled so far": "अब तक अनबिल्ड",
+    "Balance does not match": "बैलेंस मेल नहीं खाता",
+    "Money moved with no message": "बिना संदेश के पैसा गया या आया",
+    "Bank said {amount} on {date}": "{date} को बैंक ने {amount} बताया"
   }
 }

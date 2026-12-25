@@ -6,7 +6,7 @@
 | Status | In progress (matcher and data layer done; Review screen with Compare screen (differences highlighted, Merge / Keep separate / Split) and Split on Transaction detail done; manual merge via ledger multi-select; undo toast pending) |
 | Priority | P0 |
 | Phase | 1 |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -430,3 +430,4 @@ Done: FR-07-11 (`compare_rows.dart` pure field diff, `CompareScreen` pushed from
 | 2026-11-09 | FR-07-23 income told twice asks | Owner-reported issue |
 | 2026-11-12 | FR-07-24 same UTR across accounts, statement account corrected by the bank message | Incoming NEFT counted twice (SMS + statement) |
 | 2026-12-23 | FR-07-25 merge keeps user data | Audit: data loss |
+| 2026-12-25 | FR-07-29: a biller receipt and a bank alert (or second receipt) within 4 days and Rs 1 merge; round amounts need the same payee unless within 30 minutes | Owner report |

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hisaab/app/di/accounts_providers.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
 import 'package:hisaab/app/di/providers.dart';
+import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/accounts_management/domain/account.dart';
 import 'package:hisaab/features/accounts_management/presentation/account_actions.dart';
 import 'package:hisaab/features/accounts_management/presentation/account_edit_sheet.dart';
@@ -58,6 +59,10 @@ class AccountDetailScreen extends ConsumerWidget {
     final a = item.account;
     final bal = item.currentBalanceMinor;
     final repo = ref.read(accountRepositoryProvider);
+    final reported = a.kind == AccountKind.card
+        ? a.availableLimitMinor
+        : a.latestBalanceMinor;
+    final reportedAt = a.balanceUpdatedAt;
     final txs = ref.watch(accountActivityProvider(accountId)).value ?? const [];
     final gaps = ref.watch(openGapsProvider).value ?? const [];
     return Scaffold(
@@ -163,6 +168,20 @@ class AccountDetailScreen extends ConsumerWidget {
                   key: const Key('detail_balance'),
                   style: theme.textTheme.headlineMedium,
                 ),
+                // FR-13-29: what the bank last said, to compare.
+                if (!item.usesManual && reported != null && reportedAt != null)
+                  Text(
+                    t(
+                      'Bank said {amount} on {date}',
+                      args: {
+                        'amount': formatAmount(reported, masked: masked),
+                        'date': MaterialLocalizations.of(context)
+                            .formatShortDate(Ist.dateOf(reportedAt)),
+                      },
+                    ),
+                    key: const Key('detail_bank_said'),
+                    style: theme.textTheme.bodySmall,
+                  ),
                 if (item.balanceIsEstimated)
                   Text(
                     t('Estimated, from later transactions'),

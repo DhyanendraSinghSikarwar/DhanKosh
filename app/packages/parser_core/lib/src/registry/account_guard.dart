@@ -1,3 +1,4 @@
+import 'package:parser_core/src/bank/biller_receipt_parser.dart';
 import 'package:parser_core/src/bank/generic_bank_parser.dart';
 import 'package:parser_core/src/bank/payment_app_parser.dart';
 import 'package:parser_core/src/free_text/free_text_parser.dart';
@@ -9,7 +10,9 @@ import 'package:parser_core/src/registry/parser_registry.dart';
 abstract final class AccountGuard {
   static final Set<String> _banks = {
     for (final p in ParserRegistry.standard().parsers)
-      if (p is! GenericBankParser && p is! PaymentAppParser)
+      if (p is! GenericBankParser &&
+          p is! PaymentAppParser &&
+          p is! BillerReceiptParser)
         p.bankName.toLowerCase(),
     for (final n in FreeTextParser.bankNames) n.toLowerCase(),
   };

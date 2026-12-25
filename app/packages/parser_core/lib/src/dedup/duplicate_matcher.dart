@@ -1,6 +1,8 @@
+import 'package:parser_core/src/bank/biller_receipt_parser.dart';
 import 'package:parser_core/src/dedup/dedup_models.dart';
 import 'package:parser_core/src/extract/generic_phrases.dart';
 import 'package:parser_core/src/model/model.dart';
+import 'package:parser_core/src/registry/sender_keys.dart';
 import 'package:parser_core/src/util/civil.dart';
 import 'package:parser_core/src/util/strings.dart';
 
@@ -100,6 +102,8 @@ abstract final class DuplicateMatcher {
       }
       if (sameRef != null) return sameRef;
     }
+    final receipt = await _receiptMatch(tx, lookup);
+    if (receipt != null) return Duplicate(receipt.id, MatchReason.fuzzy);
     var h = await lookup.byHash(tx.transactionHash);
     if (h != null) {
       // Two rows that state a balance say whether they are one transaction or
@@ -318,6 +322,49 @@ abstract final class DuplicateMatcher {
     if (rounded != null) return Duplicate(rounded.id, MatchReason.fuzzy);
     if (review != null) return PossibleDuplicate(review.$1.id, review.$2);
     return const NewTransaction();
+  }
+
+  /// A biller's receipt and the bank's debit can be days apart: 4 days.
+  static const int receiptWindowMillis = 4 * 24 * 60 * 60 * 1000;
+
+  /// FR-07-29: a receipt from whoever was paid and the bank's alert (or a
+  /// second receipt) are one payment. Amounts may differ by a rupee; a round
+  /// amount needs the payee to agree unless the two are minutes apart.
+  static Future<StoredTransaction?> _receiptMatch(
+    ParsedTransaction tx,
+    DedupLookup lookup,
+  ) async {
+    final incoming =
+        BillerReceiptParser.headers.contains(SenderKeys.smsHeader(tx.sender));
+    if (!incoming && tx.accountLast4 == null) return null;
+    final found = await lookup.potentialDuplicatesInRange(
+      tx.amountMinor - 100,
+      tx.amountMinor + 100,
+      tx.transactionTime - receiptWindowMillis,
+      tx.transactionTime + receiptWindowMillis,
+    );
+    StoredTransaction? best;
+    var bestGap = 0;
+    for (final c in found) {
+      if (c.type.direction != tx.type.direction) continue;
+      // A bank message only meets a row that a receipt created.
+      if (!incoming &&
+          (c.accountLast4 != null ||
+              !BillerReceiptParser.merchants.contains(c.merchant))) {
+        continue;
+      }
+      final gap = (c.transactionTime - tx.transactionTime).abs();
+      final sure = gap <= windowMillis ||
+          tx.amountMinor % 100 != 0 ||
+          (c.merchant != null &&
+              tx.merchant != null &&
+              _samePayee(c.merchant, tx.merchant));
+      if (sure && (best == null || gap < bestGap)) {
+        best = c;
+        bestGap = gap;
+      }
+    }
+    return best;
   }
 
   /// A payment-app notification often shows a rounded amount ("Rs 144") where

@@ -6,7 +6,7 @@
 | Status | In progress (Phase 1 core Home plus Fold adoption; layout-driven sections, greeting header, sync button and pill, Spent change and running line, category donut with drill, cash flow split bar, Upcoming, Insights, Mark paid done; notification bell sheet, collapsed header, permission prompts pending) |
 | Priority | P0 |
 | Phase | 1 |
-| Last Updated | 2026-11-09 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -187,6 +187,7 @@ Safe-to-spend maths remains in `HomeViewModel.build` though no widget shows it: 
 47. FR-17-47: Home rows use the shared coloured icon set (`AppIcons`, `IconBadge`): Upcoming rows, card rows, insights tags.
 48. FR-17-48: Safe to spend (ADR-0012) is an optional Home section `safe`, hidden by default and switched on in Customise. It shows "₹X a day" and "₹Y for N days, after ₹Z of bills": liquid balance minus unpaid bills, EMIs and card dues before month end, capped by the budget left when budgets exist, divided by the days left including today; never below zero. Without a known balance it asks for one. This replaces FR-17-23.
 49. FR-17-49: Back always has somewhere to go. Back from another tab returns to Home first; only Home lets the app leave. A page opened on its own (after the phone restored the app, or from a link, shortcut or tapped notification) gets Home underneath, so Back and the app bar arrow work (`openWithBack`, `ensureBackStack`).
+50. FR-17-50: Needs attention shows "Balance does not match" while an untracked change is open (memory 13); one account opens it, several open Accounts.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -591,3 +592,4 @@ Pending: user name/avatar, Book/Period chips, cards, cashflow, upcoming, insight
 | 2026-10-31 | Removed the Accounts strip, the Goals card and the Income / Expenses / Saved row from the Spent card; the Book tag now shows only for Business | User review of the applied mock |
 | 2026-11-09 | FR-17-48 optional Safe to spend section (ADR-0012); FR-17-23 superseded | PennyWise comparison, W7 |
 | 2026-11-09 | FR-17-49 back stack | Owner-reported issue |
+| 2026-12-25 | FR-17-50 balance check against bank messages | Improvement plan |

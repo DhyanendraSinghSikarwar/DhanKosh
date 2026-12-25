@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hisaab/app/di/accounts_providers.dart';
 import 'package:hisaab/app/di/bills_providers.dart';
 import 'package:hisaab/app/di/budget_providers.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
@@ -11,6 +12,7 @@ import 'package:hisaab/app/di/statement_import_providers.dart';
 import 'package:hisaab/app/di/updates_providers.dart';
 import 'package:hisaab/core/utils/combine_latest.dart';
 import 'package:hisaab/core/utils/ist.dart';
+import 'package:hisaab/features/accounts_management/domain/untracked_gap.dart';
 import 'package:hisaab/features/accounts_management/presentation/account_providers.dart';
 import 'package:hisaab/features/activity_log/domain/entities/activity_entry.dart';
 import 'package:hisaab/features/activity_log/domain/inbox_logic.dart';
@@ -134,6 +136,11 @@ final homeAttentionProvider = Provider<List<AttentionItem>>((ref) {
     ],
     updateVersion: ref.watch(homeUpdateVersionProvider),
     refundCount: ref.watch(refundPairsProvider).value?.length ?? 0,
+    gapAccountIds: [
+      for (final g
+          in ref.watch(openGapsProvider).value ?? const <UntrackedGap>[])
+        g.accountId,
+    ],
   );
 });
 

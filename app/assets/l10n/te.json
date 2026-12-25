@@ -895,6 +895,9 @@
     "Total owed": "మొత్తం బకాయి",
     "Limit left": "మిగిలిన పరిమితి",
     "{name} statement": "{name} స్టేట్‌మెంట్",
-    "Unbilled so far": "ఇప్పటివరకు బిల్ కానివి"
+    "Unbilled so far": "ఇప్పటివరకు బిల్ కానివి",
+    "Balance does not match": "బ్యాలెన్స్ సరిపోలడం లేదు",
+    "Money moved with no message": "సందేశం లేకుండా డబ్బు కదిలింది",
+    "Bank said {amount} on {date}": "{date}న బ్యాంక్ {amount} అని తెలిపింది"
   }
 }

@@ -6,7 +6,7 @@
 | Status | In progress (grouped Accounts screen; Phase 1 data layer and UI; gap detection with GapCard, Add transaction/Assign/Ignore, duplicate and debit-link suggestions, Merge/Unmerge, Restore missing accounts, edit sheet with nickname, colour, network, link, usage, forex markup, account chart 6 months/Year/All time done; tabs with Book filter, matured-deposit auto-hide, notifications posting by the alerts engine and statement retry on unlock save pending) |
 | Priority | P0 |
 | Phase | 1 (account creation from messages, balances, lists); 2 for debit-card link, merge and gap detection; 3 for statement unlock details |
-| Last Updated | 2026-11-12 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -211,6 +211,7 @@ Gap UI: `GapCard` (amber "Untracked change . {summary}", candidate rows "Assign 
 - FR-13-26: A bank message that states no account digits ("NEFT ... credited to beneficiary X") joins the user's only account at that bank; with none or several it stays account-less.
 - FR-13-27: Only a balance with an exact time can open or close an untracked change; a statement row (date and running balance, no time) never does, which stopped false "came in with no message" gaps.
 - FR-13-28: Transfer rows remember their direction (`transactions.transfer_dir`, schema v16: +1 in, -1 out), set when two legs are paired or when a message names another own account, so both balances move and gaps and net worth count them.
+- FR-13-29: Account detail shows the balance the bank last stated and its date, unless a typed balance is the base.
 - FR-13-20: The encrypted backup shall carry and restore these fields (colour, network, last stated balance/limit, forex markup, debit-card link and merge target by `bank|last4` key) without changing JSON schema 1 ([Backup & Export](24_backup_export.md) FR-24-33).
 - FR-13-21: The Accounts screen (`/accounts`) lists accounts and cards in groups Bank accounts, Cash and wallets, Credit cards, filtered by the global Book (`bookProvider`; usage personal/business). Each group is one filled card with hairline-separated rows (no per-row cards, no counts in headers). Rows show a coloured icon, name with last digits, type and source (Synced, Manual or No balance yet), balance (credit cards: due amount and % of limit used) and a Personal/Business tag. A header card shows the total balance and total card dues. The Add button is in the app bar. Tapping a bank account opens `/accounts/<id>`; tapping a credit card opens `/cards/<id>`, falling back to `/cards` when that route is absent.
 
@@ -553,3 +554,4 @@ Pending: tabs and Book filter (Book provider owned by the transactions work), ma
 | 2026-11-06 | FR-13-23 per-account low-balance alert | PennyWise comparison, W3 |
 | 2026-11-10 | FR-13-24 account guard and cleanup; FR-13-25 own-account counterparty becomes an internal transfer | Owner request: no phantom banks from phone digits; tell own from outside accounts |
 | 2026-11-12 | FR-13-26..28 account for bank messages without digits, no timeless gap endpoints, transfer direction column (schema v16) | Owner-reported issues |
+| 2026-12-25 | FR-13-29 balance check against bank messages | Improvement plan |

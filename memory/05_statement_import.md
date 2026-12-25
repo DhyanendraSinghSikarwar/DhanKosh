@@ -6,7 +6,7 @@
 | Status | In progress (Phase 3 + hardening: import pipeline, UI, account balance/limit, deposits, detail screen, mismatch warning, emailed attachments and locked notice done; Kotlin PdfBox bridge and APK not run on a device; MF-order/NPS email-body steps and XLSX entry caps pending; 2026-10-26: share-in of PDF, CSV and XLSX from other apps added in Dart and Kotlin, Kotlin not compiled or run) |
 | Priority | P1 |
 | Phase | 3 |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -780,3 +780,4 @@ Hardening 2026-10-22 (app layer, `statement_import`): FR-05-07 done: `ApplyState
 | 2026-11-12 | FR-05-35 account digits from the full Account No, never a masked mobile | Axis statement filed under HDFC ••6810 |
 | 2026-11-20 | FR-05-36 statement period replaces unmatched SMS and mail entries and blocks later ones | Owner-reported duplicates between SMS and statements |
 | 2026-12-23 | FR-05-37 statement import keeps entries carrying user data | Audit: data loss |
+| 2026-12-25 | FR-05-24: SIP purchase SMS that name the folio before the scheme are read | Owner report |

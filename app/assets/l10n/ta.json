@@ -895,6 +895,9 @@
     "Total owed": "மொத்த நிலுவை",
     "Limit left": "மீதி வரம்பு",
     "{name} statement": "{name} அறிக்கை",
-    "Unbilled so far": "இதுவரை பில் ஆகாதவை"
+    "Unbilled so far": "இதுவரை பில் ஆகாதவை",
+    "Balance does not match": "இருப்பு பொருந்தவில்லை",
+    "Money moved with no message": "செய்தி இல்லாமல் பணம் நகர்ந்தது",
+    "Bank said {amount} on {date}": "{date} அன்று வங்கி {amount} என்றது"
   }
 }

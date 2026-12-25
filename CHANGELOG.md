@@ -4,8 +4,13 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Fixed
+- NPS messages from Protean, KFintech and CAMS were skipped; they are now read.
+- Premium, Jio and Policybazaar receipts and fund-house SIP messages are now read, without double counting the bank's own alert.
+
 ### Added
 - Search understands sentences such as "food last month over 500".
+- Home shows when a balance does not match the bank; each account shows what the bank last said.
 
 ## [0.0.17] - 2026-12-25
 

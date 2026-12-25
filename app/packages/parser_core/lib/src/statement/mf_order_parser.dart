@@ -208,7 +208,7 @@ class MfOrderParser {
     // "SIP instalment for Parag Parikh Flexi Cap Fund Direct Growth has been
     // processed"
     rx(
-      r'(?:\bSIP\b(?:\s+instal+ments?)?|\binvestment|\border|\bpurchase|\binvested)(?:\s+of\s+Rs\.\s*[\d,]+(?:\.\d+)?)?\s+(?:for|in|into)\s+(?:the\s+)?(.+?)(?=\s+(?:has|have|is|was|were|under|with|on|at|via|through|of\s+Rs|for\s+Rs|folio)\b|\s*[(,;!]|\.\s|\.$|$)',
+      r'(?:\bSIP\b(?:\s+instal+ments?)?|\binvestment|\border|\bpurchase|\binvested)(?:\s+of\s+Rs\.\s*[\d,]+(?:\.\d+)?)?\s+(?:for|in|into)\s+(?:folio\s+(?:no\.?\s*)?[\w/]+\s+(?:in|of)\s+)?(?:the\s+)?(.+?)(?=\s+(?:has|have|is|was|were|under|with|on|at|via|through|of\s+Rs|for\s+Rs|for\s+[\d,.]+\s+units|folio)\b|\s*[(,;!]|\.\s|\.$|$)',
     ),
     // "Units allotted in Axis Bluechip Fund - Direct Growth"
     rx(

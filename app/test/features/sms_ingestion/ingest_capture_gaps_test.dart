@@ -152,6 +152,30 @@ void main() {
         'XXXXXXXX1234 has been credited to your Tier I account on 20-10-2026 '
         'and units allotted. -NPSCRA';
 
+    test('a Protean unit credit passes the sender filter and is recorded',
+        () async {
+      const body = 'PRAN XX9999: Units for (SEP-2026) contribution of '
+          'Rs.9999.99 credited with NAV of 99/99/99 -Protean';
+      for (final sender in ['VM-PROTEN', 'AD-PRTEAN-S', 'VM-NSDLPR']) {
+        expect(ingest.accepts(sender), isTrue, reason: sender);
+      }
+      await ingest.detail(sms(body, 'VM-PROTEN'));
+      expect(await env.count('transactions'), 1);
+    });
+
+    test(
+        'receipts and the bank alert make one payment, in any order '
+        '(FR-07-29)', () async {
+      const receipt = 'Payment of Rs. 706.82 has been received on 15-Aug-26 '
+          'Jio Number : 9000000000 Payment Mode : UPI Payments';
+      const bank = 'Rs.706.82 debited from A/c XX1234 on 15-08-26 to '
+          'jio@upi. UPI Ref 529912340111 -HDFC Bank';
+      await ingest.detail(sms(receipt, 'JM-JioPay-S'));
+      await ingest.detail(sms(bank, 'VM-HDFCBK-S'));
+      await ingest.detail(sms(receipt, 'JX-JioPay-S'));
+      expect(await env.count('transactions'), 1);
+    });
+
     test('NPS contribution with a bank debit nearby adds no transaction',
         () async {
       await ingest.detail(

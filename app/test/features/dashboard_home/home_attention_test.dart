@@ -102,4 +102,18 @@ void main() {
       expect(c.percentTenths, isNull);
     });
   });
+
+  test('a balance gap opens its account (FR-17-50)', () {
+    List<AttentionItem> rows(List<int> ids) => buildAttention(
+          reviewCount: 0,
+          bills: const [],
+          lockedStatements: 0,
+          unreadableStatements: 0,
+          cards: const [],
+          gapAccountIds: ids,
+        );
+    expect(rows([7, 7]).single.route, '/accounts/7');
+    expect(rows([7, 8]).single.route, '/accounts');
+    expect(rows(const []), isEmpty);
+  });
 }

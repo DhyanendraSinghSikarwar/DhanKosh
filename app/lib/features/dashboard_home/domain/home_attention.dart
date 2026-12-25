@@ -49,6 +49,7 @@ List<AttentionItem> buildAttention({
   required List<DueIn> cards,
   String? updateVersion,
   int refundCount = 0,
+  List<int> gapAccountIds = const [],
 }) {
   bool soon(DueIn d) => d.days <= attentionDays;
   final due = [...bills.where(soon)]..sort((a, b) => a.days.compareTo(b.days));
@@ -69,6 +70,16 @@ List<AttentionItem> buildAttention({
         title: t('{refundCount} to check', args: {'refundCount': refundCount}),
         detail: t('Refunds to check'),
         route: '/refunds',
+      ),
+    // FR-17-50: the balance the bank stated differs from the tracked rows.
+    if (gapAccountIds.isNotEmpty)
+      AttentionItem(
+        kind: AttentionKind.statement,
+        title: t('Balance does not match'),
+        detail: t('Money moved with no message'),
+        route: gapAccountIds.toSet().length == 1
+            ? '/accounts/${gapAccountIds.first}'
+            : '/accounts',
       ),
     if (due.isNotEmpty)
       AttentionItem(

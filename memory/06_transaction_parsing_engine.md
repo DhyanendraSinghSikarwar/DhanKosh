@@ -6,7 +6,7 @@
 | Status | In progress (Phase 1 SMS/email/notification path and Phase 3 card-due/investment SMS parsers done in parser_core; Flutter wrapper not built; ingest wires MF orders, NPS contributions, deposit and loan status, 2026-10-25) |
 | Priority | P0 |
 | Phase | 1 |
-| Last Updated | 2026-11-12 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -841,3 +841,5 @@ Ingest wiring (2026-10-25): `parseMfOrder`, `InvestmentParser.npsContribution` a
 | 2026-11-09 | FR-06-24 name reading | Owner-reported issue |
 | 2026-11-10 | FR-06-27 balance-only messages update an existing account's balance | PennyWise comparison: balance-only SMS were dropped |
 | 2026-11-12 | FR-06-28 beneficiary NEFT, Ref. No. and NEFT name reading | Owner-reported issue |
+| 2026-12-25 | The SMS sender filter lets EPF and NPS agency headers through (FR-06-15); they were dropped before being read | Owner report |
+| 2026-12-25 | FR-06-38: insurer, aggregator and Jio payment receipts (AXMAXT, POLBAZ, JIOPAY) are read as debits | Owner report |

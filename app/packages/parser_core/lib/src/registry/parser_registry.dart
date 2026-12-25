@@ -1,5 +1,6 @@
 import 'package:parser_core/src/bank/banks.dart';
 import 'package:parser_core/src/bank/base_bank_parser.dart';
+import 'package:parser_core/src/bank/biller_receipt_parser.dart';
 import 'package:parser_core/src/bank/generic_bank_parser.dart';
 import 'package:parser_core/src/bank/indian_banks.dart';
 import 'package:parser_core/src/bank/lender_parser.dart';
@@ -12,6 +13,7 @@ import 'package:parser_core/src/registry/bank_parser.dart';
 import 'package:parser_core/src/registry/sender_keys.dart';
 import 'package:parser_core/src/rules/balance_notice.dart';
 import 'package:parser_core/src/statement/card_due.dart';
+import 'package:parser_core/src/statement/investment_parser.dart';
 import 'package:parser_core/src/text/rx.dart';
 
 /// Maps a sender to its parser through a hash map. The generic parser handles
@@ -49,6 +51,7 @@ class ParserRegistry {
       AuBankParser(config),
       ...Lenders.parsers(config),
       PaymentAppParser(config),
+      BillerReceiptParser(config),
     ];
     // The listed banks (Central Bank, Bank of Maharashtra, Canara,
     // co-operative banks ...) never take a sender code or mail domain that a
@@ -94,7 +97,9 @@ class ParserRegistry {
   bool accepts(String sender) =>
       isKnownSender(sender) ||
       (_fallback?.canHandle(sender, '') ?? false) ||
-      isTrackerSender(sender);
+      isTrackerSender(sender) ||
+      // FR-06-15: EPF and NPS agency headers carry no bank name.
+      (!sender.contains('@') && InvestmentParser.accepts(sender));
 
   /// Insurer and IPO registrar mail domains. Their files are not statements.
   static const List<String> trackerDomains = [

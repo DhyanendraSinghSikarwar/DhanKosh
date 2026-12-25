@@ -895,6 +895,9 @@
     "Total owed": "Total owed",
     "Limit left": "Limit left",
     "{name} statement": "{name} statement",
-    "Unbilled so far": "Unbilled so far"
+    "Unbilled so far": "Unbilled so far",
+    "Balance does not match": "Balance does not match",
+    "Money moved with no message": "Money moved with no message",
+    "Bank said {amount} on {date}": "Bank said {amount} on {date}"
   }
 }

@@ -122,7 +122,7 @@ abstract final class InvestmentParser {
   /// KFintech and CAMS CRAs, PFRDA.
   static const _npsHeaders = {
     'NSDLPR', 'NSDLCR', 'NSDLNP', 'PROTEN', 'PRTEAN', 'PROTNC', 'KFINTN', //
-    'KFNCRA', 'KFCRA', 'KCRA', 'KCRANP', 'CAMSNP', 'CAMSCR',
+    'KFNCRA', 'KFCRA', 'KCRA', 'KCRANP', 'CAMSNP', 'CAMSCR', 'PROTEA',
   };
 
   /// The identifier of an EPF balance whose member id the message did not give.
