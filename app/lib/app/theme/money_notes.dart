@@ -186,11 +186,20 @@ abstract final class MoneyNotes {
       ..drawCircle(const Offset(13.6, 20.5), 3.5, _stroke(ink, 0.9))
       ..drawCircle(const Offset(22.4, 20.5), 3.5, _stroke(ink, 0.9))
       ..drawLine(
-          const Offset(17.1, 20), const Offset(18.9, 20), _stroke(ink, 0.8))
+        const Offset(17.1, 20),
+        const Offset(18.9, 20),
+        _stroke(ink, 0.8),
+      )
       ..drawLine(
-          const Offset(10.1, 20), const Offset(8.6, 19.4), _stroke(ink, 0.7))
+        const Offset(10.1, 20),
+        const Offset(8.6, 19.4),
+        _stroke(ink, 0.7),
+      )
       ..drawLine(
-          const Offset(25.9, 20), const Offset(27.4, 19.4), _stroke(ink, 0.7))
+        const Offset(25.9, 20),
+        const Offset(27.4, 19.4),
+        _stroke(ink, 0.7),
+      )
       ..drawCircle(const Offset(13.6, 20.8), 0.9, _fill(ink, 0.9))
       ..drawCircle(const Offset(22.4, 20.8), 0.9, _fill(ink, 0.9))
       // Nose, moustache and smile.
@@ -263,9 +272,15 @@ abstract final class MoneyNotes {
     }
     canvas
       ..drawLine(
-          const Offset(13, 18), const Offset(16.6, 17.6), _stroke(ink, 0.9))
+        const Offset(13, 18),
+        const Offset(16.6, 17.6),
+        _stroke(ink, 0.9),
+      )
       ..drawLine(
-          const Offset(19.4, 17.6), const Offset(23, 18), _stroke(ink, 0.9))
+        const Offset(19.4, 17.6),
+        const Offset(23, 18),
+        _stroke(ink, 0.9),
+      )
       ..drawCircle(const Offset(14.9, 20.2), 0.9, _fill(ink, 0.95))
       ..drawCircle(const Offset(21.1, 20.2), 0.9, _fill(ink, 0.95))
       ..drawPath(
@@ -276,8 +291,14 @@ abstract final class MoneyNotes {
         _stroke(ink, 0.8),
       )
       ..drawLine(
-          const Offset(14.8, 29.4), const Offset(21.2, 29.4), _stroke(ink, 0.9))
+        const Offset(14.8, 29.4),
+        const Offset(21.2, 29.4),
+        _stroke(ink, 0.9),
+      )
       ..drawLine(
-          const Offset(16.6, 32), const Offset(19.4, 32), _stroke(ink, 0.5));
+        const Offset(16.6, 32),
+        const Offset(19.4, 32),
+        _stroke(ink, 0.5),
+      );
   }
 }
