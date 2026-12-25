@@ -135,6 +135,7 @@ class CardDueService {
     final position = cardPosition(
       rows: rows,
       override: overrides[CardMatcher.cardKey(refs[i].bankName, refs[i].last4)],
+      debits: debits,
       available: cardAccts[i].currentBalanceMinor,
       flow: flow,
       today: today,
@@ -196,7 +197,11 @@ class CardDueService {
         if (d != null && CardDay.startMs(d) < from) from = CardDay.startMs(d);
       }
       final flow = await _flow.flowSince(a.account.id, from);
+      final debits =
+          await _debits?.debitsSince(from, excludeAccountId: a.account.id) ??
+              const <BankDebit>[];
       final position = cardPosition(
+        debits: debits,
         rows: rows,
         override: overrides[CardMatcher.cardKey(ref.bankName, ref.last4)],
         available: a.currentBalanceMinor,

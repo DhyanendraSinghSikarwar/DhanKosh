@@ -27,6 +27,17 @@ class CardFlow {
   final int inrMinor;
 }
 
+/// A debit or transfer row on a non-card account, used only to verify a card
+/// bill was paid (FR-14-21).
+class BankDebit {
+  /// Creates a debit.
+  const BankDebit(this.timestampMs, this.inrMinor, this.accountId);
+
+  final int timestampMs;
+  final int inrMinor;
+  final int? accountId;
+}
+
 /// A bill or payment record used to work out a card position: a row of
 /// `card_due_notices` or a CREDIT_CARD statement.
 class CardRow {
@@ -65,6 +76,23 @@ class CardRow {
   final int? statementEpochDay;
   final int? availableMinor;
   final int? paymentMinor;
+
+  /// The same row with its statement day filled in.
+  CardRow onStatementDay(int day) => CardRow(
+        source: source,
+        receivedAt: receivedAt,
+        processedAt: processedAt,
+        isPayment: isPayment,
+        bankName: bankName,
+        last4: last4,
+        totalDueMinor: totalDueMinor,
+        minDueMinor: minDueMinor,
+        dueEpochDay: dueEpochDay,
+        creditLimitMinor: creditLimitMinor,
+        statementEpochDay: day,
+        availableMinor: availableMinor,
+        paymentMinor: paymentMinor,
+      );
 
   /// Arrival time: `receivedAt` when set, else `processedAt`.
   int get arrivalMs => receivedAt > 0 ? receivedAt : processedAt;
@@ -218,11 +246,28 @@ class CardLimit {
   int? get dueDay => position.dueDay;
   bool get estimated => position.estimated;
 
-  /// Counted as a liability in net worth (FR-14-16).
-  int get owedMinor => position.owedMinor;
+  /// The bill still to pay; nothing once marked paid (FR-14-35).
+  int get owedMinor => paid ? 0 : position.owedMinor;
 
-  /// Limit left per FR-14-14.
-  int? get limitLeftMinor => position.limitLeft(limitMinor, availableMinor);
+  /// Everything owed on the card: the unpaid bill plus unbilled spends, or
+  /// the outstanding figure when there is no bill (FR-14-35).
+  int get totalOwedMinor {
+    final billed = position.billedMinor;
+    final unbilled = position.unbilledMinor;
+    if (billed == null && unbilled == null) return owedMinor;
+    return (paid ? 0 : billed ?? 0) + (unbilled ?? 0);
+  }
+
+  /// Limit left per FR-14-14; worked out from the limit when the bank never
+  /// stated it (FR-14-36).
+  int? get limitLeftMinor {
+    final stated = position.limitLeft(limitMinor, availableMinor);
+    final limit = limitMinor;
+    if (stated != null || limit == null || position.totalMinor == null) {
+      return stated;
+    }
+    return (limit - totalOwedMinor).clamp(0, limit);
+  }
 }
 
 /// A bill or payment notice to record (FR-14-06).

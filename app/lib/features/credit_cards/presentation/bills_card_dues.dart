@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide Text;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hisaab/app/di/home_cards_providers.dart';
 import 'package:hisaab/app/di/phase3_providers.dart';
+import 'package:hisaab/features/credit_cards/domain/card_day.dart';
 import 'package:hisaab/features/credit_cards/presentation/card_due_format.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
@@ -33,7 +34,7 @@ class BillsCardDues extends ConsumerWidget {
             date: DateTime.utc(1970).add(Duration(days: v.card.dueDay!)),
             id: v.card.id,
             name: v.card.name,
-            owed: v.dueMinor,
+            owed: v.card.paid ? v.card.billedMinor ?? 0 : v.dueMinor,
             paid: v.card.paid,
           ),
     ].where((r) {
@@ -43,13 +44,42 @@ class BillsCardDues extends ConsumerWidget {
       return day == null || r.date.day == day!.day;
     }).toList()
       ..sort((a, b) => a.date.compareTo(b.date));
-    if (rows.isEmpty) return const SizedBox.shrink();
+    final today = CardDay.ofMs(DateTime.now().millisecondsSinceEpoch);
+    // FR-14-38: the next statement of each card with the spend so far.
+    final statements = [
+      for (final v in ref.watch(homeCardsProvider))
+        if (v.card.position.statementDay != null)
+          (
+            day: CardDay.nextWithDom(
+              CardDay.dayOfMonth(v.card.position.statementDay!),
+              today,
+            ),
+            id: v.card.id,
+            name: v.card.name,
+            unbilled: v.card.unbilledMinor ?? 0,
+          ),
+    ].where((r) {
+      final date = DateTime.utc(1970).add(Duration(days: r.day));
+      if (date.year != month.year || date.month != month.month) return false;
+      return day == null || date.day == day!.day;
+    }).toList()
+      ..sort((a, b) => a.day.compareTo(b.day));
+    if (rows.isEmpty && statements.isEmpty) return const SizedBox.shrink();
     return AppCard(
       key: const Key('bills_card_dues'),
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       child: Column(
         children: [
+          for (final (i, r) in statements.indexed)
+            IconAmountRow(
+              key: Key('bills_card_statement_${r.id}'),
+              icon: AppIcons.cards,
+              divider: i < statements.length - 1 || rows.isNotEmpty,
+              title: t('{name} statement', args: {'name': r.name}),
+              subtitle: '${t('Unbilled so far')} · ${cardDate(r.day)}',
+              amount: cardWhole(r.unbilled, masked: masked),
+            ),
           for (final (i, r) in rows.indexed)
             IconAmountRow(
               key: Key('bills_card_due_${r.id}'),

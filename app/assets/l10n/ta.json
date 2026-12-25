@@ -890,6 +890,11 @@
     "Yes leaves both out of spend, income and budgets.": "ஆம் என்றால் இரண்டும் செலவு, வருமானம், பட்ஜெட்டில் இருந்து நீங்கும்.",
     "Spend": "செலவு",
     "Not a match": "பொருந்தவில்லை",
-    "Yes, remove both": "ஆம், இரண்டையும் நீக்கு"
+    "Yes, remove both": "ஆம், இரண்டையும் நீக்கு",
+    "Bills to pay": "செலுத்த வேண்டிய பில்கள்",
+    "Total owed": "மொத்த நிலுவை",
+    "Limit left": "மீதி வரம்பு",
+    "{name} statement": "{name} அறிக்கை",
+    "Unbilled so far": "இதுவரை பில் ஆகாதவை"
   }
 }

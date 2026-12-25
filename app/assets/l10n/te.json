@@ -890,6 +890,11 @@
     "Yes leaves both out of spend, income and budgets.": "అవును అంటే రెండూ ఖర్చు, ఆదాయం, బడ్జెట్ నుండి తొలగుతాయి.",
     "Spend": "ఖర్చు",
     "Not a match": "సరిపోలలేదు",
-    "Yes, remove both": "అవును, రెండూ తొలగించు"
+    "Yes, remove both": "అవును, రెండూ తొలగించు",
+    "Bills to pay": "చెల్లించాల్సిన బిల్లులు",
+    "Total owed": "మొత్తం బకాయి",
+    "Limit left": "మిగిలిన పరిమితి",
+    "{name} statement": "{name} స్టేట్‌మెంట్",
+    "Unbilled so far": "ఇప్పటివరకు బిల్ కానివి"
   }
 }

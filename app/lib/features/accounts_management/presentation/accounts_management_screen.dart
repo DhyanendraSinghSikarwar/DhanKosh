@@ -107,7 +107,7 @@ class AccountsManagementScreen extends ConsumerWidget {
               .fold<int>(0, (s, a) => s + (a.currentBalanceMinor ?? 0));
           final dues = credit.fold<int>(
             0,
-            (s, a) => s + (cardInfo[a.account.id]?.owedMinor ?? 0),
+            (s, a) => s + (cardInfo[a.account.id]?.totalOwedMinor ?? 0),
           );
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
@@ -232,7 +232,7 @@ class _Section extends StatelessWidget {
                   item: a,
                   masked: masked,
                   cardDueMinor: a.account.kind == AccountKind.card
-                      ? cardInfo[a.account.id]?.owedMinor ?? 0
+                      ? cardInfo[a.account.id]?.totalOwedMinor ?? 0
                       : null,
                   usedPercent: _used(cardInfo[a.account.id]),
                   onTap: () => a.account.kind == AccountKind.card &&

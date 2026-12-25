@@ -126,7 +126,13 @@ void main() {
     await t.pump();
     await t.pump(const Duration(seconds: 1));
     await settle(t);
-    expect(find.text('₹9,000.00'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(Key('card_tile_$cardId')),
+        matching: find.text('₹9,000.00'),
+      ),
+      findsOneWidget,
+    );
     expect(find.byKey(Key('card_edited_$cardId')), findsOneWidget);
 
     await t.tap(find.byKey(Key('card_edit_$cardId')));

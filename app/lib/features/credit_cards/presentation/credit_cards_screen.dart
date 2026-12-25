@@ -6,6 +6,7 @@ import 'package:hisaab/features/credit_cards/domain/card_models.dart';
 import 'package:hisaab/features/credit_cards/presentation/card_amounts_sheet.dart';
 import 'package:hisaab/features/credit_cards/presentation/card_insights_section.dart';
 import 'package:hisaab/features/credit_cards/presentation/card_tile.dart';
+import 'package:hisaab/features/credit_cards/presentation/card_totals.dart';
 import 'package:hisaab/features/localization/domain/language.dart';
 import 'package:hisaab/shared/providers/amount_masking.dart';
 import 'package:hisaab/shared/widgets/empty_state.dart';
@@ -59,10 +60,13 @@ class CreditCardsScreen extends ConsumerWidget {
             : ListView.separated(
                 key: const Key('cards_list'),
                 padding: const EdgeInsets.all(16),
-                itemCount: list.length,
+                itemCount: list.length + 1,
                 separatorBuilder: (_, __) => const SizedBox(height: 12),
                 itemBuilder: (_, i) {
-                  final c = list[i];
+                  if (i == 0) {
+                    return CardTotals(cards: list, masked: masked);
+                  }
+                  final c = list[i - 1];
                   final actions = ref.read(cardDueActionsProvider);
                   return Column(
                     children: [

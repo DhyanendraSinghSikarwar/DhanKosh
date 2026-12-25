@@ -4,7 +4,13 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Credit cards shows totals for all cards; Bills shows each card's next statement date with the unbilled amount.
+
 ### Fixed
+- Card bills paid from your bank account now reduce the billed amount.
+- A spend on another card no longer counts as paying a bill.
+- Bills marked paid are no longer counted as debt, and unbilled spends are.
 - Transactions marked Left out no longer count in category, merchant and analysis views.
 
 ### Added

@@ -29,6 +29,14 @@ abstract final class CardDay {
     return _inMonth(t.year, t.month - 1, dom);
   }
 
+  /// First date after [today] with day of month [dom] (clamped).
+  static int nextWithDom(int dom, int today) {
+    final t = _date(today);
+    final here = _inMonth(t.year, t.month, dom);
+    if (here > today) return here;
+    return _inMonth(t.year, t.month + 1, dom);
+  }
+
   /// Same day of month in the month before [day]'s month.
   static int sameDomPrevMonth(int day) {
     final d = _date(day);

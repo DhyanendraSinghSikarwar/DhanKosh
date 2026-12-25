@@ -890,6 +890,11 @@
     "Yes leaves both out of spend, income and budgets.": "হ্যাঁ দিলে দুটোই খরচ, আয় ও বাজেট থেকে বাদ যাবে।",
     "Spend": "খরচ",
     "Not a match": "মিল নেই",
-    "Yes, remove both": "হ্যাঁ, দুটোই সরান"
+    "Yes, remove both": "হ্যাঁ, দুটোই সরান",
+    "Bills to pay": "দেয় বিল",
+    "Total owed": "মোট বকেয়া",
+    "Limit left": "বাকি সীমা",
+    "{name} statement": "{name} স্টেটমেন্ট",
+    "Unbilled so far": "এ পর্যন্ত আনবিল্ড"
   }
 }

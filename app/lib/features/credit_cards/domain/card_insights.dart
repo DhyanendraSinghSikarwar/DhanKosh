@@ -3,16 +3,8 @@ import 'package:hisaab/features/credit_cards/domain/card_models.dart';
 import 'package:hisaab/features/credit_cards/domain/card_position.dart';
 import 'package:parser_core/parser_core.dart' show TransactionType;
 
-/// A debit or transfer row on a non-card account, used only to verify a card
-/// bill was paid (FR-14-21).
-class BankDebit {
-  /// Creates a debit.
-  const BankDebit(this.timestampMs, this.inrMinor, this.accountId);
-
-  final int timestampMs;
-  final int inrMinor;
-  final int? accountId;
-}
+export 'package:hisaab/features/credit_cards/domain/card_models.dart'
+    show BankDebit;
 
 /// Bank-side movements of the ledger (read only, FR-14-21).
 abstract interface class CardBillDebitSource {
@@ -97,10 +89,10 @@ class CardInsights {
 /// Pure card insight maths (memory 14 section 10).
 abstract final class CardInsightRules {
   /// Amounts this close (paise) count as equal.
-  static const tolerance = 100;
+  static const int tolerance = CardDueRules.debitTolerance;
 
   /// Bank debits count up to this many days after the due date.
-  static const graceDays = 3;
+  static const int graceDays = CardDueRules.debitGraceDays;
 
   /// Payments count up to this many days after the due date.
   static const payWindowDays = 10;
@@ -143,8 +135,9 @@ abstract final class CardInsightRules {
     int limit = 12,
   }) {
     // One entry per statement day: the row with a total wins, else newest.
+    final dated = withStatementDays(rows);
     final byDay = <int, CardRow>{};
-    for (final r in rows.where((r) => r.carriesBill)) {
+    for (final r in dated.where((r) => r.carriesBill)) {
       final k = _stmtDay(r);
       final old = byDay[k];
       if (old == null ||

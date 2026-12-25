@@ -890,6 +890,11 @@
     "Yes leaves both out of spend, income and budgets.": "ಹೌದು ಎಂದರೆ ಎರಡೂ ಖರ್ಚು, ಆದಾಯ ಮತ್ತು ಬಜೆಟ್‌ನಿಂದ ಹೊರಗುಳಿಯುತ್ತವೆ.",
     "Spend": "ಖರ್ಚು",
     "Not a match": "ಹೊಂದಿಕೆಯಿಲ್ಲ",
-    "Yes, remove both": "ಹೌದು, ಎರಡನ್ನೂ ತೆಗೆದುಹಾಕಿ"
+    "Yes, remove both": "ಹೌದು, ಎರಡನ್ನೂ ತೆಗೆದುಹಾಕಿ",
+    "Bills to pay": "ಪಾವತಿಸಬೇಕಾದ ಬಿಲ್‌ಗಳು",
+    "Total owed": "ಒಟ್ಟು ಬಾಕಿ",
+    "Limit left": "ಉಳಿದ ಮಿತಿ",
+    "{name} statement": "{name} ಸ್ಟೇಟ್‌ಮೆಂಟ್",
+    "Unbilled so far": "ಇಲ್ಲಿಯವರೆಗೆ ಬಿಲ್ ಆಗದ"
   }
 }

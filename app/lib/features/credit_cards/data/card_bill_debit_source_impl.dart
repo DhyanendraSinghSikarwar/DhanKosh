@@ -1,7 +1,7 @@
 import 'package:hisaab/features/credit_cards/domain/card_insights.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_filter.dart';
 import 'package:hisaab/features/transactions_ledger/domain/transaction_repository.dart';
-import 'package:parser_core/parser_core.dart' show TransactionType;
+import 'package:parser_core/parser_core.dart' show AccountKind, TransactionType;
 
 /// [CardBillDebitSource] reading the ledger through [TransactionRepository]
 /// (read only, FR-14-18).
@@ -22,6 +22,8 @@ class CardBillDebitSourceImpl implements CardBillDebitSource {
         if ((t.type == TransactionType.debit ||
                 t.type == TransactionType.transfer) &&
             t.inrMinor != null &&
+            // A spend on another card never pays this one.
+            t.accountKind == AccountKind.account &&
             t.duplicateOfId == null &&
             t.accountId != excludeAccountId)
           BankDebit(t.timestamp, t.inrMinor!, t.accountId),

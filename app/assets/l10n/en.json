@@ -890,6 +890,11 @@
     "Yes leaves both out of spend, income and budgets.": "Yes leaves both out of spend, income and budgets.",
     "Spend": "Spend",
     "Not a match": "Not a match",
-    "Yes, remove both": "Yes, remove both"
+    "Yes, remove both": "Yes, remove both",
+    "Bills to pay": "Bills to pay",
+    "Total owed": "Total owed",
+    "Limit left": "Limit left",
+    "{name} statement": "{name} statement",
+    "Unbilled so far": "Unbilled so far"
   }
 }

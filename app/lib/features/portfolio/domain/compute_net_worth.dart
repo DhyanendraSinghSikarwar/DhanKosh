@@ -123,7 +123,7 @@ NetWorth computeNetWorth({
   if (!filter.excludedLiabilities.contains(LiabilityKind.cardDues)) {
     final due = cards
         .where((c) => !filter.excludedAccountIds.contains(c.id))
-        .fold<int>(0, (s, c) => s + c.owedMinor);
+        .fold<int>(0, (s, c) => s + c.totalOwedMinor);
     if (due > 0) {
       parts.add(
         WorthPart(

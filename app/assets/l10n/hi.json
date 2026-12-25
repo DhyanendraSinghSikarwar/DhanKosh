@@ -890,6 +890,11 @@
     "Yes leaves both out of spend, income and budgets.": "हाँ चुनने पर दोनों खर्च, आय और बजट से हट जाते हैं।",
     "Spend": "खर्च",
     "Not a match": "मेल नहीं है",
-    "Yes, remove both": "हाँ, दोनों हटाएँ"
+    "Yes, remove both": "हाँ, दोनों हटाएँ",
+    "Bills to pay": "चुकाने वाले बिल",
+    "Total owed": "कुल बकाया",
+    "Limit left": "बची सीमा",
+    "{name} statement": "{name} स्टेटमेंट",
+    "Unbilled so far": "अब तक अनबिल्ड"
   }
 }
