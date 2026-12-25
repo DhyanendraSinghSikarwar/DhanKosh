@@ -4,6 +4,12 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Rupee rain and Dollar rain backgrounds.
+
+### Fixed
+- Backgrounds stayed still on phones with animations turned off.
+
 ## [0.0.21] - 2026-12-25
 
 ### Added

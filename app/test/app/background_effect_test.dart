@@ -32,10 +32,13 @@ void main() {
     });
   }
 
-  testWidgets('stays still with animations off (FR-28-33)', (tester) async {
+  testWidgets('keeps moving when the phone turns animations off (FR-28-35)',
+      (tester) async {
     await tester.pumpWidget(_app(BackgroundEffect.snowfall, still: true));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const Key('effect-snowfall')), findsWidgets);
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('none adds no layer (FR-28-33)', (tester) async {

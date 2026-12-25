@@ -1,11 +1,13 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:hisaab/app/theme/money_notes.dart';
 import 'package:hisaab/features/theming_customisation/domain/appearance.dart';
 
-/// Moving background (FR-28-33). Still when the user stops it or the phone
-/// turns animations off (FR-28-35).
+/// Moving background (FR-28-33). Only the app's own switches stop it
+/// (FR-28-35).
 class BackgroundEffectLayer extends StatefulWidget {
   /// Creates the layer.
   const BackgroundEffectLayer({
@@ -45,11 +47,6 @@ class _BackgroundEffectLayerState extends State<BackgroundEffectLayer>
     _ticker = createTicker(
       (d) => _seconds.value = _from + d.inMicroseconds / 1e6,
     );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
     _sync();
   }
 
@@ -60,10 +57,10 @@ class _BackgroundEffectLayerState extends State<BackgroundEffectLayer>
   }
 
   // Stopping keeps every particle where it is; starting carries on from there.
+  // The phone's "remove animations" is not consulted: the user picked a moving
+  // background and has a switch to still it.
   void _sync() {
-    final still = !widget.motion ||
-        (MediaQuery.maybeDisableAnimationsOf(context) ?? false);
-    if (still) {
+    if (!widget.motion) {
       _ticker.stop();
     } else if (!_ticker.isActive) {
       _from = _seconds.value;
@@ -143,6 +140,10 @@ class BackgroundEffectPainter extends CustomPainter {
         _bubbles(canvas, size, t);
       case BackgroundEffect.petals:
         _petals(canvas, size, t);
+      case BackgroundEffect.rupees:
+        _money(canvas, size, t, MoneyNotes.rupees);
+      case BackgroundEffect.dollars:
+        _money(canvas, size, t, MoneyNotes.dollars);
     }
   }
 
@@ -150,7 +151,7 @@ class BackgroundEffectPainter extends CustomPainter {
     final color = dark ? Colors.white : const Color(0xFF7C9CBF);
     for (var i = 0; i < 70; i++) {
       final depth = noise(i, 1);
-      final y = (noise(i, 2) + t * (0.02 + depth * 0.05)) % 1.0;
+      final y = (noise(i, 2) + t * (0.06 + depth * 0.1)) % 1.0;
       final sway = math.sin(t * (0.4 + noise(i, 3)) + i) * (6 + depth * 14);
       canvas.drawCircle(
         Offset(noise(i, 4) * size.width + sway, y * (size.height + 12) - 6),
@@ -164,7 +165,7 @@ class BackgroundEffectPainter extends CustomPainter {
     final color = dark ? const Color(0xFF9CC4E8) : const Color(0xFF4F7EA8);
     for (var i = 0; i < 60; i++) {
       final depth = noise(i, 1);
-      final y = (noise(i, 2) + t * (0.45 + depth * 0.35)) % 1.0;
+      final y = (noise(i, 2) + t * (0.8 + depth * 0.6)) % 1.0;
       final length = 8 + depth * 14;
       final at = Offset(
         noise(i, 4) * size.width,
@@ -185,7 +186,7 @@ class BackgroundEffectPainter extends CustomPainter {
     final color = dark ? Colors.white : accent;
     for (var i = 0; i < 80; i++) {
       final glow =
-          0.5 + 0.5 * math.sin(t * (0.5 + noise(i, 1) * 1.6) + noise(i, 2) * 6);
+          0.5 + 0.5 * math.sin(t * (1.2 + noise(i, 1) * 2.4) + noise(i, 2) * 6);
       canvas.drawCircle(
         Offset(noise(i, 3) * size.width, noise(i, 4) * size.height),
         0.6 + noise(i, 5) * 1.3,
@@ -215,7 +216,7 @@ class BackgroundEffectPainter extends CustomPainter {
   void _fireflies(Canvas canvas, Size size, double t) {
     final color = dark ? const Color(0xFFF2E27A) : const Color(0xFFC59A1B);
     for (var i = 0; i < 26; i++) {
-      final pace = 0.15 + noise(i, 1) * 0.25;
+      final pace = 0.5 + noise(i, 1) * 0.6;
       final at = Offset(
         noise(i, 2) * size.width + math.sin(t * pace + i) * 40,
         noise(i, 3) * size.height + math.cos(t * pace * 1.3 + i) * 30,
@@ -238,7 +239,7 @@ class BackgroundEffectPainter extends CustomPainter {
   void _bubbles(Canvas canvas, Size size, double t) {
     for (var i = 0; i < 28; i++) {
       final depth = noise(i, 1);
-      final rise = (noise(i, 2) + t * (0.015 + depth * 0.03)) % 1.0;
+      final rise = (noise(i, 2) + t * (0.05 + depth * 0.07)) % 1.0;
       final r = 4 + depth * 14;
       final at = Offset(
         noise(i, 3) * size.width + math.sin(t * 0.5 + i) * 10,
@@ -265,7 +266,7 @@ class BackgroundEffectPainter extends CustomPainter {
     final color = dark ? const Color(0xFFF2A7BE) : const Color(0xFFD9688C);
     for (var i = 0; i < 32; i++) {
       final depth = noise(i, 1);
-      final y = (noise(i, 2) + t * (0.025 + depth * 0.035)) % 1.0;
+      final y = (noise(i, 2) + t * (0.07 + depth * 0.08)) % 1.0;
       final w = 5 + depth * 5;
       canvas
         ..save()
@@ -280,6 +281,41 @@ class BackgroundEffectPainter extends CustomPainter {
         )
         ..restore();
     }
+  }
+
+  // Notes tumble as they fall: they sway, turn and show a shaded back.
+  void _money(Canvas canvas, Size size, double t, List<ui.Picture> notes) {
+    const count = 18;
+    canvas.saveLayer(
+      Offset.zero & size,
+      Paint()..color = Color.fromRGBO(0, 0, 0, dark ? 0.82 : 0.7),
+    );
+    // Far notes first.
+    for (var i = 0; i < count; i++) {
+      final depth = i / (count - 1);
+      final scale = 0.42 + depth * 0.48;
+      final h = MoneyNotes.size.width * scale;
+      final fall = (noise(i, 2) + t * (0.05 + depth * 0.07)) % 1.0;
+      final sway = math.sin(t * (0.7 + noise(i, 3)) + i) * (10 + depth * 22);
+      final flip = math.cos(t * (0.8 + noise(i, 4) * 1.4) + i * 2);
+      canvas
+        ..save()
+        ..translate(
+          // Spread evenly across, then jittered.
+          ((i * 0.618) % 1.0 * 0.9 + noise(i, 5) * 0.1) * size.width + sway,
+          fall * (size.height + h * 2) - h,
+        )
+        ..rotate(math.sin(t * (0.3 + noise(i, 6) * 0.5) + i) * 0.7)
+        ..scale(scale, scale * (flip.abs() < 0.3 ? 0.3 : flip))
+        ..translate(-MoneyNotes.size.width / 2, -MoneyNotes.size.height / 2)
+        ..drawPicture(notes[i % notes.length])
+        ..drawRect(
+          Offset.zero & MoneyNotes.size,
+          Paint()..color = Color.fromRGBO(0, 0, 0, (1 - flip.abs()) * 0.35),
+        )
+        ..restore();
+    }
+    canvas.restore();
   }
 
   @override

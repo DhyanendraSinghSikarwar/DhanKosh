@@ -80,7 +80,9 @@ enum BackgroundEffect {
   starlight('Starlight'),
   fireflies('Fireflies'),
   bubbles('Bubbles'),
-  petals('Petals');
+  petals('Petals'),
+  rupees('Rupee rain'),
+  dollars('Dollar rain');
 
   const BackgroundEffect(this.label);
 
