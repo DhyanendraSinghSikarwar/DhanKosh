@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.18] - 2026-12-25
+
 ### Fixed
 - NPS messages from Protean, KFintech and CAMS were skipped; they are now read.
 - Premium, Jio and Policybazaar receipts and fund-house SIP messages are now read, without double counting the bank's own alert.
