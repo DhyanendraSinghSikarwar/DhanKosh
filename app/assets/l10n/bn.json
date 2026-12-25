@@ -899,6 +899,11 @@
     "Balance does not match": "ব্যালেন্স মিলছে না",
     "Money moved with no message": "বার্তা ছাড়াই টাকা সরেছে",
     "Bank said {amount} on {date}": "{date} তারিখে ব্যাংক {amount} জানিয়েছে",
-    "Cash spend": "নগদ খরচ"
+    "Cash spend": "নগদ খরচ",
+    "Money in": "টাকা এসেছে",
+    "Money out": "টাকা গেছে",
+    "Profit": "লাভ",
+    "Simple mode": "সহজ মোড",
+    "Fewer tabs and options": "কম ট্যাব ও বিকল্প"
   }
 }

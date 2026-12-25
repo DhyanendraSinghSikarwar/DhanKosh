@@ -29,9 +29,9 @@ Already in the app: Safe to spend (hidden by default, under Customise), price-ch
 | 5 | GPay, PhonePe, Paytm statement import | UPI-only users |
 | 6 | Copy a masked unrecognised message (done) | users of unsupported banks |
 | 7 | Plain-language search (done, English) | everyone |
-| 8 | Simple mode (fewer tabs and terms) | first-time, older users |
+| 8 | Simple mode (done) | first-time, older users |
 | 9 | Cash wallet quick entry (done) | cash users |
-| 10 | Business / personal book summaries | freelancers, shop owners |
+| 10 | Business / personal book summaries (done) | freelancers, shop owners |
 
 ## Phase C: before release
 - Run on a real phone (Kotlin code has never run on a device).

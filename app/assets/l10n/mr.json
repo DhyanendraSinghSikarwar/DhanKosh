@@ -899,6 +899,11 @@
     "Balance does not match": "शिल्लक जुळत नाही",
     "Money moved with no message": "संदेशाशिवाय पैसे हलले",
     "Bank said {amount} on {date}": "{date} रोजी बँकेने {amount} सांगितले",
-    "Cash spend": "रोख खर्च"
+    "Cash spend": "रोख खर्च",
+    "Money in": "आलेले पैसे",
+    "Money out": "गेलेले पैसे",
+    "Profit": "नफा",
+    "Simple mode": "सोपा मोड",
+    "Fewer tabs and options": "कमी टॅब आणि पर्याय"
   }
 }

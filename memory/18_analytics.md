@@ -6,7 +6,7 @@
 | Status | In progress (Phase 4 UI plus Kotlin chart parity 2026-10-27: tap-select donut with sub-category drill, stacked 12-month bars with average, tappable heat grid, Sankey and fan chart painters, savings-rate line, diverging compare, filter bar with custom range and account/card scope, section order from the layout store; Book wiring through `usage`; month sheet, recurring plan wiring, cash-basis monthly bars deferred) ; 2026-10-31 mockups applied: Spend/Trends/Cash flow/Forecast sub-tabs, Book tag |
 | Priority | P1 |
 | Phase | 4 |
-| Last Updated | 2026-12-24 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -125,6 +125,7 @@ Inputs for rules: DEBIT, `!needsReview`, currency INR, amounts as raw `amountMin
 17. FR-18-17: Insights engine produces up to 5 insights in the order pace, category drift, regular payments, biggest expense, weekend share with the thresholds in section 10.
 30. FR-18-30: The Spend card forecast is the cash-basis headline plus what is still expected (bills and daily rate), so it is never below the amount spent.
 31. FR-18-31: More > Monthly review shows one month (last month first): spent, month before, income, invested, left from income, top three categories, three biggest payments, and every payment in Bank Fees & Charges with the total. All books and accounts; amounts follow Hide amounts.
+32. FR-18-32: The monthly review follows the book (All, Personal, Business) with chips at the top; in Business the summary reads Money in, Money out, Profit.
 18. FR-18-18: All sums are over rupee-valued amounts (`inrMinor`, else `amountMinor` when INR, else 0), exclude TRANSFER-category rows from spend and income, and are masked when amounts are hidden.
 19. FR-18-19: Empty and insufficient-data states use the exact texts in section 2; nothing renders until the ledger slice has loaded.
 20. FR-18-20: Every chart point or bar that is tappable opens the matching drill-down (category screen, transaction, month sheet) with the month where applicable.
@@ -531,3 +532,4 @@ Fold adoption 2026-10-26: `domain/insight_extras.dart` (pure), `presentation/ana
 | 2026-10-31 | Analysis matched to approved mock: pill tab strip, dropdown filter chips, Total spent and Daily spend (Line/Bars) cards, percent-legend donut, mock-styled stacked bars, diverging compare, heat grid (12a first, Tap a cell), Sankey with single Income node, Income against spend paired bars, savings line with end dot, fan with budget label, cash balance line; `ChartCard` and shared chart widgets under `shared/widgets/charts`; Category detail restyled; amount labels on axes masked when hidden | Analysis matched to approved mock |
 | 2026-12-24 | FR-18-30 forecast matches the headline basis | Forecast showed less than already spent |
 | 2026-12-24 | FR-18-31 monthly review with bank fees | Improvement plan |
+| 2026-12-25 | FR-18-32 business and personal monthly review | Improvement plan |

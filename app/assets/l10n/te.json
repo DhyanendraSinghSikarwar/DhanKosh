@@ -899,6 +899,11 @@
     "Balance does not match": "బ్యాలెన్స్ సరిపోలడం లేదు",
     "Money moved with no message": "సందేశం లేకుండా డబ్బు కదిలింది",
     "Bank said {amount} on {date}": "{date}న బ్యాంక్ {amount} అని తెలిపింది",
-    "Cash spend": "నగదు ఖర్చు"
+    "Cash spend": "నగదు ఖర్చు",
+    "Money in": "వచ్చిన డబ్బు",
+    "Money out": "వెళ్లిన డబ్బు",
+    "Profit": "లాభం",
+    "Simple mode": "సరళ మోడ్",
+    "Fewer tabs and options": "తక్కువ ట్యాబ్‌లు, ఎంపికలు"
   }
 }

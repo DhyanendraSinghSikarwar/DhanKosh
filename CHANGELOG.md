@@ -4,6 +4,10 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Simple mode (Customise): three tabs and a shorter More screen.
+- Monthly review can be shown for Personal or Business; Business shows money in, money out and profit.
+
 ## [0.0.19] - 2026-12-25
 
 ### Added

@@ -899,6 +899,11 @@
     "Balance does not match": "બેલેન્સ મેળ ખાતું નથી",
     "Money moved with no message": "સંદેશ વિના પૈસા ખસ્યા",
     "Bank said {amount} on {date}": "{date} ના રોજ બેંકે {amount} જણાવ્યું",
-    "Cash spend": "રોકડ ખર્ચ"
+    "Cash spend": "રોકડ ખર્ચ",
+    "Money in": "આવેલા પૈસા",
+    "Money out": "ગયેલા પૈસા",
+    "Profit": "નફો",
+    "Simple mode": "સરળ મોડ",
+    "Fewer tabs and options": "ઓછા ટૅબ અને વિકલ્પો"
   }
 }

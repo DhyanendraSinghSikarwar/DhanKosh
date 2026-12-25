@@ -57,6 +57,14 @@ class ThemingCustomisationScreen extends ConsumerWidget {
                       _save(ref, a.copyWith(mode: v.first)),
                 ),
                 SwitchListTile(
+                  key: const Key('simple-mode-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t('Simple mode')),
+                  subtitle: Text(t('Fewer tabs and options')),
+                  value: a.simpleMode,
+                  onChanged: (v) => _save(ref, a.copyWith(simpleMode: v)),
+                ),
+                SwitchListTile(
                   key: const Key('pure-black-switch'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(t('Pure black in dark mode')),

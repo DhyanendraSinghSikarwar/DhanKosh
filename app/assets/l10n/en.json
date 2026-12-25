@@ -899,6 +899,11 @@
     "Balance does not match": "Balance does not match",
     "Money moved with no message": "Money moved with no message",
     "Bank said {amount} on {date}": "Bank said {amount} on {date}",
-    "Cash spend": "Cash spend"
+    "Cash spend": "Cash spend",
+    "Money in": "Money in",
+    "Money out": "Money out",
+    "Profit": "Profit",
+    "Simple mode": "Simple mode",
+    "Fewer tabs and options": "Fewer tabs and options"
   }
 }

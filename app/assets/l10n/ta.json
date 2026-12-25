@@ -899,6 +899,11 @@
     "Balance does not match": "இருப்பு பொருந்தவில்லை",
     "Money moved with no message": "செய்தி இல்லாமல் பணம் நகர்ந்தது",
     "Bank said {amount} on {date}": "{date} அன்று வங்கி {amount} என்றது",
-    "Cash spend": "ரொக்கச் செலவு"
+    "Cash spend": "ரொக்கச் செலவு",
+    "Money in": "வந்த பணம்",
+    "Money out": "சென்ற பணம்",
+    "Profit": "லாபம்",
+    "Simple mode": "எளிய முறை",
+    "Fewer tabs and options": "குறைவான தாவல்களும் விருப்பங்களும்"
   }
 }

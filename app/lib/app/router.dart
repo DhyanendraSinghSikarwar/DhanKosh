@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hisaab/app/di/appearance_providers.dart';
 import 'package:hisaab/app/di/home_card_marks_provider.dart';
 import 'package:hisaab/app/di/pipeline_providers.dart';
+import 'package:hisaab/app/di/scope_providers.dart';
 import 'package:hisaab/app/ledger_shell.dart';
+import 'package:hisaab/app/scope_bar.dart';
 import 'package:hisaab/features/accounts_management/presentation/account_detail_screen.dart';
 import 'package:hisaab/features/accounts_management/presentation/accounts_management_screen.dart';
 import 'package:hisaab/features/activity_log/presentation/activity_log_screen.dart';
@@ -56,6 +59,7 @@ import 'package:hisaab/features/onboarding_permissions/presentation/welcome_scre
 import 'package:hisaab/features/people_split/presentation/people_screen.dart';
 import 'package:hisaab/features/people_split/presentation/people_tile.dart';
 import 'package:hisaab/features/people_split/presentation/person_detail_screen.dart';
+import 'package:hisaab/features/portfolio/domain/net_worth.dart';
 import 'package:hisaab/features/portfolio/presentation/portfolio_screen.dart';
 import 'package:hisaab/features/profile/presentation/bank_details_sheet.dart';
 import 'package:hisaab/features/profile/presentation/profile_screen.dart';
@@ -235,7 +239,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/monthly-review',
-        builder: (_, __) => const MonthlyReviewScreen(),
+        builder: (_, __) => Consumer(
+          builder: (_, ref, __) => MonthlyReviewScreen(
+            header: const BookChips(),
+            business: ref.watch(bookProvider) == Book.business,
+          ),
+        ),
       ),
       GoRoute(
         path: '/alert-action',
@@ -385,31 +394,34 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/more',
-                builder: (_, __) => const SettingsDataSourcesScreen(
-                  notificationCard: NotificationAccessCard(),
-                  statementsTile: StatementsTile(),
-                  billsTile: BillsTile(),
-                  goalsTile: GoalsTile(),
-                  loansTile: LoansTile(),
-                  alertsTile: AlertsTile(),
-                  forexTile: ForexTile(),
-                  backupTile: BackupTile(),
-                  taxTile: TaxTile(),
-                  rulesTile: RulesTile(),
-                  groupsTile: GroupsTile(),
-                  peopleTile: PeopleTile(),
-                  trackerTile: TrackerTile(),
-                  reviewTile: MonthlyReviewTile(),
-                  neutralPayeesTile: NeutralPayeesTile(),
-                  securityTile: SecurityTile(),
-                  activityTile: ActivityTile(),
-                  unrecognisedTile: UnrecognisedTile(),
-                  newsTile: NewsTile(),
-                  supportTile: SupportTile(),
-                  updatesTile: UpdatesTile(),
-                  diagnosticLogTile: DiagnosticLogTile(),
-                  customiseTile: CustomiseTile(),
-                  languageTile: LanguageTile(),
+                builder: (_, __) => Consumer(
+                  builder: (_, ref, __) => SettingsDataSourcesScreen(
+                    simple: ref.watch(appearanceProvider).simpleMode,
+                    notificationCard: const NotificationAccessCard(),
+                    statementsTile: const StatementsTile(),
+                    billsTile: const BillsTile(),
+                    goalsTile: const GoalsTile(),
+                    loansTile: const LoansTile(),
+                    alertsTile: const AlertsTile(),
+                    forexTile: const ForexTile(),
+                    backupTile: const BackupTile(),
+                    taxTile: const TaxTile(),
+                    rulesTile: const RulesTile(),
+                    groupsTile: const GroupsTile(),
+                    peopleTile: const PeopleTile(),
+                    trackerTile: const TrackerTile(),
+                    reviewTile: const MonthlyReviewTile(),
+                    neutralPayeesTile: const NeutralPayeesTile(),
+                    securityTile: const SecurityTile(),
+                    activityTile: const ActivityTile(),
+                    unrecognisedTile: const UnrecognisedTile(),
+                    newsTile: const NewsTile(),
+                    supportTile: const SupportTile(),
+                    updatesTile: const UpdatesTile(),
+                    diagnosticLogTile: const DiagnosticLogTile(),
+                    customiseTile: const CustomiseTile(),
+                    languageTile: const LanguageTile(),
+                  ),
                 ),
               ),
             ],
@@ -420,13 +432,20 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class _ScaffoldWithNavBar extends StatelessWidget {
+class _ScaffoldWithNavBar extends ConsumerWidget {
   const _ScaffoldWithNavBar({required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // FR-28-34: simple mode keeps Home, Transactions and More. A hidden tab
+    // opened by a link still shows while it is current.
+    final simple = ref.watch(appearanceProvider).simpleMode;
+    final visible = [
+      for (var i = 0; i < 5; i++)
+        if (!simple || (i != 2 && i != 3) || i == shell.currentIndex) i,
+    ];
     // Back from another tab goes to Home first; only Home lets the app leave
     // (FR-17-49).
     return PopScope(
@@ -437,35 +456,40 @@ class _ScaffoldWithNavBar extends StatelessWidget {
       child: Scaffold(
         body: shell,
         bottomNavigationBar: PillNavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) =>
-              shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          selectedIndex: visible.indexOf(shell.currentIndex),
+          onDestinationSelected: (v) => shell.goBranch(
+            visible[v],
+            initialLocation: visible[v] == shell.currentIndex,
+          ),
           destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home_rounded),
-              label: t('Home'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.receipt_long_outlined),
-              selectedIcon: const Icon(Icons.receipt_long),
-              label: t('Transactions'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.pie_chart_outline),
-              selectedIcon: const Icon(Icons.pie_chart),
-              label: t('Portfolio'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.insights_outlined),
-              selectedIcon: const Icon(Icons.insights),
-              label: t('Analysis'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.menu),
-              selectedIcon: const Icon(Icons.menu_open),
-              label: t('More'),
-            ),
+            for (final i in visible)
+              [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home_rounded),
+                  label: t('Home'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  selectedIcon: const Icon(Icons.receipt_long),
+                  label: t('Transactions'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.pie_chart_outline),
+                  selectedIcon: const Icon(Icons.pie_chart),
+                  label: t('Portfolio'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.insights_outlined),
+                  selectedIcon: const Icon(Icons.insights),
+                  label: t('Analysis'),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.menu),
+                  selectedIcon: const Icon(Icons.menu_open),
+                  label: t('More'),
+                ),
+              ][i],
           ],
         ),
       ),

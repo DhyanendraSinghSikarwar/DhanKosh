@@ -899,6 +899,11 @@
     "Balance does not match": "बैलेंस मेल नहीं खाता",
     "Money moved with no message": "बिना संदेश के पैसा गया या आया",
     "Bank said {amount} on {date}": "{date} को बैंक ने {amount} बताया",
-    "Cash spend": "नकद खर्च"
+    "Cash spend": "नकद खर्च",
+    "Money in": "आया पैसा",
+    "Money out": "गया पैसा",
+    "Profit": "मुनाफ़ा",
+    "Simple mode": "सरल मोड",
+    "Fewer tabs and options": "कम टैब और विकल्प"
   }
 }

@@ -151,10 +151,13 @@ Stream<MonthlyReview> monthlyReview(Ref ref, int monthsBack) async* {
   final today = _todayIst();
   final month = addMonths(DateTime.utc(today.year, today.month), -monthsBack);
   final repo = ref.watch(transactionRepositoryProvider);
+  // FR-18-32: the review follows the chosen book.
+  final usage = bookUsage(ref.watch(bookProvider));
   await for (final txs in repo.watch(
     LedgerFilter(
       fromMs: epochMsOf(addMonths(month, -1)),
       toMs: epochMsOf(addMonths(month, 1)),
+      usage: usage,
     ),
   )) {
     yield MonthlyReview.of(txs, month);

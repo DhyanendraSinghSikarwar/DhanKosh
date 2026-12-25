@@ -28,7 +28,7 @@ void main() {
   late PipelineHarness h;
   late ProviderContainer c;
 
-  Future<void> pump(WidgetTester t) async {
+  Future<void> pump(WidgetTester t, {bool simple = false}) async {
     h = PipelineHarness(permission: FakePermission(granted: true));
     t.view.devicePixelRatio = 1;
     t.view.physicalSize = const Size(800, 8000);
@@ -38,25 +38,26 @@ void main() {
     await t.pumpWidget(
       UncontrolledProviderScope(
         container: c,
-        child: const MaterialApp(
+        child: MaterialApp(
           home: SettingsDataSourcesScreen(
-            statementsTile: StatementsTile(),
-            billsTile: BillsTile(),
-            goalsTile: GoalsTile(),
-            loansTile: LoansTile(),
-            alertsTile: AlertsTile(),
-            forexTile: ForexTile(),
-            backupTile: BackupTile(),
-            taxTile: TaxTile(),
-            rulesTile: RulesTile(),
-            securityTile: SecurityTile(),
-            activityTile: ActivityTile(),
-            newsTile: NewsTile(),
-            supportTile: SupportTile(upiId: 'dummy@upi'),
-            updatesTile: UpdatesTile(),
-            diagnosticLogTile: DiagnosticLogTile(),
-            customiseTile: CustomiseTile(),
-            languageTile: LanguageTile(),
+            simple: simple,
+            statementsTile: const StatementsTile(),
+            billsTile: const BillsTile(),
+            goalsTile: const GoalsTile(),
+            loansTile: const LoansTile(),
+            alertsTile: const AlertsTile(),
+            forexTile: const ForexTile(),
+            backupTile: const BackupTile(),
+            taxTile: const TaxTile(),
+            rulesTile: const RulesTile(),
+            securityTile: const SecurityTile(),
+            activityTile: const ActivityTile(),
+            newsTile: const NewsTile(),
+            supportTile: const SupportTile(upiId: 'dummy@upi'),
+            updatesTile: const UpdatesTile(),
+            diagnosticLogTile: const DiagnosticLogTile(),
+            customiseTile: const CustomiseTile(),
+            languageTile: const LanguageTile(),
           ),
         ),
       ),
@@ -68,6 +69,16 @@ void main() {
   }
 
   tearDown(() => h.dispose());
+
+  // FR-28-34
+  testWidgets('simple mode hides the extra rows', (t) async {
+    await pump(t, simple: true);
+    expect(find.byKey(const Key('senders-tile')), findsNothing);
+    expect(find.byType(TaxTile), findsNothing);
+    expect(find.byType(RulesTile), findsNothing);
+    expect(find.byType(BillsTile), findsOneWidget);
+    expect(find.byKey(const Key('email-tile')), findsOneWidget);
+  });
 
   // FR-26-32
   testWidgets('every option sits in a section', (t) async {

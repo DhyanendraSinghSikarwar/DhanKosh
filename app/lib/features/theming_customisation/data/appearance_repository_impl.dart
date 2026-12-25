@@ -87,6 +87,7 @@ class AppearanceRepositoryImpl implements AppearanceRepository {
     await _store.write(AppearanceKeys.dateStyle, s.dateStyle.name);
     await _store.write(AppearanceKeys.coloredIcons, s.coloredIcons);
     await _store.write(AppearanceKeys.effect, s.effect.name);
+    await _store.write(AppearanceKeys.simpleMode, s.simpleMode);
     await _store.write(
       AppearanceKeys.textScalePct,
       (s.textSize.factor * 100).round(),

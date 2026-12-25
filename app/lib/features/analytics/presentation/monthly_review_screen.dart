@@ -16,7 +16,13 @@ import 'package:hisaab/shared/widgets/tr_text.dart';
 /// (FR-18-31). Opens on last month.
 class MonthlyReviewScreen extends ConsumerStatefulWidget {
   /// Creates the screen.
-  const MonthlyReviewScreen({super.key});
+  const MonthlyReviewScreen({this.header, this.business = false, super.key});
+
+  /// Book chips, bound by the router.
+  final Widget? header;
+
+  /// Words the summary as money in, money out and profit (FR-18-32).
+  final bool business;
 
   @override
   ConsumerState<MonthlyReviewScreen> createState() => _State();
@@ -65,6 +71,7 @@ class _State extends ConsumerState<MonthlyReviewScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (widget.header != null) widget.header!,
           Row(
             children: [
               IconButton(
@@ -113,11 +120,18 @@ class _State extends ConsumerState<MonthlyReviewScreen> {
   ) =>
       [
         card('Summary', key: const Key('review_summary'), [
-          line(t('Spent'), money(r.spent)),
-          line(t('Month before'), money(r.previousSpent)),
-          line(t('Income'), money(r.income)),
-          line(t('Invested'), money(r.invested)),
-          line(t('Left from income'), money(r.kept)),
+          if (widget.business) ...[
+            line(t('Money in'), money(r.income)),
+            line(t('Money out'), money(r.spent)),
+            line(t('Profit'), money(r.kept)),
+            line(t('Month before'), money(r.previousSpent)),
+          ] else ...[
+            line(t('Spent'), money(r.spent)),
+            line(t('Month before'), money(r.previousSpent)),
+            line(t('Income'), money(r.income)),
+            line(t('Invested'), money(r.invested)),
+            line(t('Left from income'), money(r.kept)),
+          ],
         ]),
         if (r.categories.isNotEmpty)
           card('Top categories', [

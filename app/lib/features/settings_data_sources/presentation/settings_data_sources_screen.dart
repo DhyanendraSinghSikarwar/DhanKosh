@@ -21,6 +21,7 @@ import 'package:hisaab/shared/widgets/tr_text.dart';
 class SettingsDataSourcesScreen extends ConsumerWidget {
   /// Creates the screen.
   const SettingsDataSourcesScreen({
+    this.simple = false,
     this.notificationCard,
     this.statementsTile,
     this.billsTile,
@@ -150,6 +151,9 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
         Book.all => 'All books',
       };
 
+  /// Hides the rows most people never need (FR-28-34).
+  final bool simple;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
@@ -196,13 +200,14 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
               const BankSmsRow(),
               const PasteSmsRow(),
               const HistoryDaysRow(),
-              SettingsRow(
-                key: const Key('senders-tile'),
-                badge: AppIcons.senders,
-                title: t('Bank senders'),
-                subtitle: t('SMS ids and mail domains'),
-                onTap: () => context.push('/settings/senders'),
-              ),
+              if (!simple)
+                SettingsRow(
+                  key: const Key('senders-tile'),
+                  badge: AppIcons.senders,
+                  title: t('Bank senders'),
+                  subtitle: t('SMS ids and mail domains'),
+                  onTap: () => context.push('/settings/senders'),
+                ),
               SettingsRow(
                 key: const Key('email-tile'),
                 badge: AppIcons.email,
@@ -221,24 +226,24 @@ class SettingsDataSourcesScreen extends ConsumerWidget {
               if (billsTile != null) billsTile!,
               if (goalsTile != null) goalsTile!,
               if (loansTile != null) loansTile!,
-              if (taxTile != null) taxTile!,
-              if (rulesTile != null) rulesTile!,
-              if (groupsTile != null) groupsTile!,
-              if (peopleTile != null) peopleTile!,
+              if (!simple && taxTile != null) taxTile!,
+              if (!simple && rulesTile != null) rulesTile!,
+              if (!simple && groupsTile != null) groupsTile!,
+              if (!simple && peopleTile != null) peopleTile!,
               if (reviewTile != null) reviewTile!,
-              if (trackerTile != null) trackerTile!,
-              if (forexTile != null) forexTile!,
-              if (newsTile != null) newsTile!,
+              if (!simple && trackerTile != null) trackerTile!,
+              if (!simple && forexTile != null) forexTile!,
+              if (!simple && newsTile != null) newsTile!,
             ],
           ),
           SettingsSection(
             title: t('Alerts and activity'),
             children: [
               if (alertsTile != null) alertsTile!,
-              if (neutralPayeesTile != null) neutralPayeesTile!,
+              if (!simple && neutralPayeesTile != null) neutralPayeesTile!,
               if (activityTile != null) activityTile!,
               if (unrecognisedTile != null) unrecognisedTile!,
-              if (diagnosticLogTile != null) diagnosticLogTile!,
+              if (!simple && diagnosticLogTile != null) diagnosticLogTile!,
             ],
           ),
           SettingsSection(

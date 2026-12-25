@@ -6,7 +6,7 @@
 | Status | In progress (Phase 5: 22 palettes (plus Mint default, pill nav and filled cards, 2026-10-31) ported verbatim, mode/pure-black/text size, Customise Appearance section and More tile done; layout store, Tab sections card, Home presets and Home/Portfolio edit mode done; Analysis consuming the store pending; Net worth card, backdrop, reduce-motion pending); 2026-10-27 parity: backdrop wash and glows (FR-28-08) and reduce motion (FR-28-10, FR-28-27) done |
 | Priority | P1 |
 | Phase | 0 (theme engine, tokens, text scale) and 5 (Customise screen polish, presets) |
-| Last Updated | 2026-12-24 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -237,6 +237,7 @@ DataStore `app_settings`: `theme` (SYSTEM / LIGHT / DARK, default SYSTEM), `them
 - FR-28-31: Date format (Customise, "Date format"; setting `date_style`): Auto (7 Nov 2026), dd/mm/yyyy, mm/dd/yyyy or yyyy-mm-dd. Dates written through `AppDates.format` follow it at once (transaction detail, list day headers, Activity log, review and compare screens, gap card, backup times, unrecognised list); short forms drop the year. Time stays 12-hour. Dates built by hand elsewhere (calendar, budgets, bills, portfolio, statements) keep the Auto form until they are moved to `AppDates`.
 - FR-28-32: Setting "Colored category icons" (default on): off draws every category icon in one neutral tone; applied to transaction rows and detail through `CategoryIconStyleScope`.
 FR-28-33: Customise > Background: None (default), Snowfall, Rain, Starlight, Fireflies, Bubbles, Petals. Drawn behind page content, also on pure black, ignores touch, and stays still when Reduce motion or the phone's animation setting is on.
+FR-28-34: Simple mode (Customise switch, off by default): the tab bar keeps Home, Transactions and More; More hides senders, tax, rules, groups, people, IPO and insurance, forex, news, payees not counted and the diagnostic log. Nothing is deleted.
 - FR-28-27: A Reduce motion switch in Customise shall skip decorative motion (page transitions, spring and count-up) even when the phone allows it; effective value is `setting || system disableAnimations`, applied through `MediaQuery.disableAnimations`.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
@@ -524,3 +525,4 @@ Layout store landed 2026-10-27: `features/theming_customisation/domain/section_l
 | 2026-11-09 | FR-28-31 date format setting | PennyWise comparison, W6 |
 | 2026-12-14 | FR-28-32 colored or simple category icons | Owner request
 | 2026-12-24 | FR-28-33 moving backgrounds | Owner request |
+| 2026-12-25 | FR-28-34 simple mode | Improvement plan |
