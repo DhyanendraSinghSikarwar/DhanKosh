@@ -1,7 +1,7 @@
 name: hisaab
 description: Hisaab - on-device personal finance tracker.
 publish_to: none
-version: 0.0.22+55
+version: 0.0.23+56
 environment:
   sdk: ^3.5.0
 

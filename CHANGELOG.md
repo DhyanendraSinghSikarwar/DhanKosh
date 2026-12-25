@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.23] - 2026-12-25
+
 ### Fixed
 - Lag with animated backgrounds.
 - "Animate background" could not be tapped while Reduce motion was on.
