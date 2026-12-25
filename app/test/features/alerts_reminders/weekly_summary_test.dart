@@ -91,8 +91,8 @@ void main() {
       expect(d.title, 'Week 14-20 Sep: ₹4,200 spent');
       expect(
           d.body,
-          '₹1,100 less than the week before. Top: Food & Dining '
-          '₹1,800.');
+          '₹1,100 less than the week before\nTop: Food & Dining '
+          '₹1,800');
     });
 
     test('more, same and no previous week', () {
@@ -104,9 +104,9 @@ void main() {
             alerted: const {},
           )!
               .body;
-      expect(body(20000, 10000), '₹100 more than the week before.');
-      expect(body(20000, 20000), 'Same as the week before.');
-      expect(body(20000, 0), 'Nothing spent the week before.');
+      expect(body(20000, 10000), '₹100 more than the week before');
+      expect(body(20000, 20000), 'Same as the week before');
+      expect(body(20000, 0), 'Nothing spent the week before');
     });
 
     test('off by default, once per week, silent when nothing spent', () {

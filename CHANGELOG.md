@@ -4,6 +4,9 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Changed
+- Notifications are laid out in short, clear lines and use a proper status bar icon.
+
 ## [0.0.18] - 2026-12-25
 
 ### Fixed

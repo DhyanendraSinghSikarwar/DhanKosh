@@ -224,9 +224,9 @@ void main() {
     );
     expect(tx.actions, isNotEmpty);
     // One-line notification: short title, one short body line (FR-21-27).
-    expect(tx.title, 'Spent ₹250 at Swiggy');
-    expect(tx.body, 'What was this for? · HDFC Bank ••1234');
-    expect(tx.body, isNot(contains('\n')));
+    expect(tx.title, '₹250 spent · Swiggy');
+    expect(tx.body, 'HDFC Bank ••1234\nWhat was this for?');
+    expect(tx.body.split('\n'), hasLength(2));
     expect(card.body, isNot(contains('\n')));
     // Both posted action notifications leave a log entry.
     expect(
@@ -247,7 +247,7 @@ void main() {
       who: 'Swiggy',
       settings: const AlertSettings(),
     )!;
-    expect(d.title, 'Spent ₹450 at Swiggy?');
+    expect(d.title, '₹450 spent · Swiggy?');
     expect(d.channel, AlertChannel.newTransactions);
     expect(alertRouteFor(d.link), '/review/unrecognised');
     expect(d.actions.map((a) => a.label), ['Add', 'Not a payment']);

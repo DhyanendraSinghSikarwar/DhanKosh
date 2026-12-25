@@ -63,8 +63,7 @@ abstract final class AlertRules {
       key: '',
       channel: AlertChannel.newTransactions,
       notificationId: learnedSenderIdBase + messageId,
-      title:
-          isCredit ? 'Received $amount from $who?' : 'Spent $amount at $who?',
+      title: '$amount ${isCredit ? 'received' : 'spent'} · $who?',
       body: 'Not read by a bank format. Add it?',
       link: 'hisaab://unrecognised/$messageId',
       actions: [
@@ -115,16 +114,11 @@ abstract final class AlertRules {
           title: usedUp
               ? '$label: budget used up'
               : '$label: ${hit.level}% of budget used',
-          body: left > 0
-              ? '${AlertText.money(used)} of '
-                  '${AlertText.money(b.monthlyLimitMinor)} spent, '
-                  '${AlertText.money(left)} left.'
-              : left == 0
-                  ? '${AlertText.money(used)} of '
-                      '${AlertText.money(b.monthlyLimitMinor)} spent.'
-                  : '${AlertText.money(used)} of '
-                      '${AlertText.money(b.monthlyLimitMinor)} spent, '
-                      '${AlertText.money(-left)} over.',
+          body: [
+            '${AlertText.money(used)} of ${AlertText.money(b.monthlyLimitMinor)} spent',
+            if (left > 0) '${AlertText.money(left)} left',
+            if (left < 0) '${AlertText.money(-left)} over',
+          ].join('\n'),
           link: 'hisaab://budgets',
           // Only "used up" needs action; the earlier level goes to the log.
           logOnly: !usedUp,
@@ -168,8 +162,8 @@ abstract final class AlertRules {
             1 => '${r.name} $amount due tomorrow',
             _ => '${r.name} $amount due in $days days',
           },
-          body: '$label ••${r.accountLast4} has ${AlertText.money(balance)}, '
-              'add ${AlertText.money(r.amountMinor - balance)}.',
+          body: '$label ••${r.accountLast4} has ${AlertText.money(balance)}\n'
+              'Add ${AlertText.money(r.amountMinor - balance)}',
           link: 'hisaab://bills',
         ),
       );
@@ -332,7 +326,7 @@ abstract final class AlertRules {
                       ? '${c.name} bill due tomorrow'
                       : '${c.name} bill due in $days days',
           body: '${c.estimated ? 'About $amount' : amount} · pay by $payBy'
-              '${min != null ? ' · min ${AlertText.money(min)}' : ''}',
+              '${min != null ? '\nMinimum due ${AlertText.money(min)}' : ''}',
           link: 'hisaab://account/${c.cardId}',
           stage: stage,
           actions: [
@@ -406,13 +400,13 @@ abstract final class AlertRules {
       key: '',
       channel: AlertChannel.newTransactions,
       notificationId: id,
-      title: isCredit ? 'Received $amount from $who' : 'Spent $amount at $who',
+      title: '$amount ${isCredit ? 'received' : 'spent'} · $who',
       body: [
-        'What was this for?',
         if (bank.isNotEmpty || (last4 != null && last4.isNotEmpty))
           '$bank${(last4 != null && last4.isNotEmpty) ? ' ••$last4' : ''}'
               .trim(),
-      ].join(' · '),
+        'What was this for?',
+      ].join('\n'),
       link: 'hisaab://transaction/$txId',
       // FR-21-35: an unread one fades after a day.
       timeoutMs: newTransactionTimeoutMs,
@@ -590,17 +584,17 @@ abstract final class AlertRules {
     final diff = week.spentMinor - previous.spentMinor;
     final String cmp;
     if (previous.spentMinor <= 0) {
-      cmp = 'Nothing spent the week before.';
+      cmp = 'Nothing spent the week before';
     } else if (diff == 0) {
-      cmp = 'Same as the week before.';
+      cmp = 'Same as the week before';
     } else {
       cmp = '${AlertText.money(diff.abs())} '
-          '${diff > 0 ? 'more' : 'less'} than the week before.';
+          '${diff > 0 ? 'more' : 'less'} than the week before';
     }
     final top = week.topCategory;
     final topText = top == null || week.topCategoryMinor <= 0
         ? ''
-        : ' Top: ${top.label} ${AlertText.money(week.topCategoryMinor)}.';
+        : '\nTop: ${top.label} ${AlertText.money(week.topCategoryMinor)}';
     return AlertDecision(
       kind: AlertKind.weeklySummary,
       key: key,

@@ -83,7 +83,7 @@ Source: `app/src/main/kotlin/com/hisaab/app/notify/` (`Alerts.kt` 219 lines, `Ne
 
 Opt-in or default-on single-purpose posts kept as they are (shorter text): weekly summary (opt-in), update available.
 
-Flutter 2026-10-31 (action-only): the table's Action? column is the rule. New transaction: title "Spent ₹X at <merchant>", one body line "<bank> ••1234 · <Category>". Card reminder body "₹X · pay by 22 Oct · min ₹Y". Statement: "<bank> statement needs a password" / "Tap to unlock it.". Low balance: "<account> ••1234 has ₹300, add ₹349.". Renewal body "Last premium ₹X on <date>.". Budget used up body "₹10,200 of ₹10,000 spent, ₹200 over.". No BigText or multi-line text anywhere.
+Flutter 2026-10-31 (action-only): the table's Action? column is the rule. New transaction: title "Spent ₹X at <merchant>", one body line "<bank> ••1234 · <Category>". Card reminder body "₹X · pay by 22 Oct · min ₹Y". Statement: "<bank> statement needs a password" / "Tap to unlock it.". Low balance: "<account> ••1234 has ₹300, add ₹349.". Renewal body "Last premium ₹X on <date>.". Budget used up body "₹10,200 of ₹10,000 spent, ₹200 over.". Since 2026-12-25 (FR-21-39) bodies use short lines, replacing the one-line rule.
 
 Channel descriptions: `new_transactions` "Each new transaction, with buttons to change its category"; `budgets_bills` "Budget limits, payments due from a low balance, and insurance renewals"; `statements` "A statement arrived that needs its password". Every post first checks `NotificationManagerCompat.areNotificationsEnabled()` and swallows `SecurityException`; small icon `ic_stat_statement`; every string goes through the translation function. Receivers `CategoryActionReceiver` and `CardDueActionReceiver` are not exported and use `goAsync()` with the app scope.
 
@@ -188,6 +188,7 @@ Scaffold "Notifications & alerts" with cards:
 36. FR-21-36: Notification actions that change data run only from a tap on the app's own notification. Kotlin accepts an `/alert-action` route only with the app's private token; Dart runs it only when opened by that tap. Links and other apps just land on Home.
 FR-21-37: Spending warnings (on by default). Possible double charge: two debits with different bank references, same payee, amount and account, within 10 minutes, the later saved in the last 24 hours. Once per pair.
 FR-21-38: Category spike: this month's debits in a category are at least 150% of the three-month average and Rs 2,000 above it, with spend in two of those months. Once per category and month.
+FR-21-39: Notification text is arranged in short lines. New transaction: title "₹X spent · <merchant>" (or "received"), lines "<bank> ••1234" and "What was this for?". Budget, low-balance bill, card bill and weekly summary put each fact on its own line. The status bar uses a single-colour rupee icon.
 
 ## 6. Non-Functional Requirements (performance, battery, privacy, offline)
 
@@ -541,3 +542,4 @@ FR status additions: done FR-21-05, 06, 07 (posted), 14, 16, 17 (no resume re-ch
 | 2026-11-12 | FR-21-33..35 PennyWise-style new-transaction notification, no bar notification for mail or statements, unread-only | Owner request |
 | 2026-12-23 | FR-21-36 notification actions no longer run from links or other apps (`alert_action_trust_test.dart`) | Security audit |
 | 2026-12-25 | FR-21-37, FR-21-38 spending warnings (`spending_warnings_test.dart`) | Improvement plan |
+| 2026-12-25 | FR-21-39 notification layout and status bar icon | Owner request |

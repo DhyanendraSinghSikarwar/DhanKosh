@@ -14,6 +14,7 @@ import android.provider.OpenableColumns
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import com.hisaab.hisaab.R
 
 /**
  * Platform channel `alerts` (memory 21). Name mirrors channel_names.dart.
@@ -78,7 +79,8 @@ class AlertsBridge(context: Context) {
             Notification.Builder(app)
         }
         builder
-            .setSmallIcon(app.applicationInfo.icon)
+            .setSmallIcon(R.drawable.ic_stat_dhankosh)
+            .setShowWhen(true)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(Notification.BigTextStyle().bigText(body))

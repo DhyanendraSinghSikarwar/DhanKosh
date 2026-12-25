@@ -40,7 +40,7 @@ void main() {
       final d = run(r(9000)).single;
       expect(d.key, 'budget:FOOD:2026-10:90');
       expect(d.title, 'Food & Dining: 90% of budget used');
-      expect(d.body, '₹9,000 of ₹10,000 spent, ₹1,000 left.');
+      expect(d.body, '₹9,000 of ₹10,000 spent\n₹1,000 left');
       // The earlier level is informational: logged, never notified.
       expect(d.logOnly, isTrue);
       expect(d.logCode, 'budgetWarning');
@@ -56,7 +56,7 @@ void main() {
       final d = run(r(10000), alerted: a).single;
       expect(d.key, 'budget:FOOD:2026-10:100');
       expect(d.title, 'Food & Dining: budget used up');
-      expect(d.body, '₹10,000 of ₹10,000 spent.');
+      expect(d.body, '₹10,000 of ₹10,000 spent');
       expect(d.logOnly, isFalse);
       expect(d.logCode, 'budget');
     });
@@ -64,7 +64,7 @@ void main() {
     test('worked example: 10,200 against 10,000 is 200 over, then silent', () {
       final d = run(r(10200)).single;
       expect(d.key.endsWith(':100'), isTrue);
-      expect(d.body, '₹10,200 of ₹10,000 spent, ₹200 over.');
+      expect(d.body, '₹10,200 of ₹10,000 spent\n₹200 over');
       expect(d.logOnly, isFalse);
       expect(run(r(10200), alerted: {d.key}), isEmpty);
     });
@@ -150,7 +150,7 @@ void main() {
     test('worked example: Netflix 649 in 2 days, balance 300', () {
       final d = run([bill()]).single;
       expect(d.title, 'Netflix ₹649 due in 2 days');
-      expect(d.body, 'HDFC Bank ••1234 has ₹300, add ₹349.');
+      expect(d.body, 'HDFC Bank ••1234 has ₹300\nAdd ₹349');
       expect(d.key, 'bill:Netflix:2026-10-19');
       expect(d.link, 'hisaab://bills');
     });
@@ -332,7 +332,7 @@ void main() {
     test('titles, body, id, actions and deep link', () {
       final d = run(card(min: 61725)).single;
       expect(d.title, 'HDFC Regalia bill due in 5 days');
-      expect(d.body, '₹12,345 · pay by 22 Oct · min ₹617');
+      expect(d.body, '₹12,345 · pay by 22 Oct\nMinimum due ₹617');
       expect(d.notificationId, 30000 + 4 * 3);
       expect(d.channel, AlertChannel.budgetsBills);
       expect(d.link, 'hisaab://account/4');
@@ -415,10 +415,10 @@ void main() {
 
     test('title, text, id, link and buttons (worked example)', () {
       final d = tx()!;
-      expect(d.title, 'Spent ₹250 at Swiggy');
-      // One line, no expanded text (FR-21-03, FR-21-27).
-      expect(d.body, 'What was this for? · HDFC Bank ••1234');
-      expect(d.body, isNot(contains('\n')));
+      expect(d.title, '₹250 spent · Swiggy');
+      // Account, then the question (FR-21-39).
+      expect(d.body, 'HDFC Bank ••1234\nWhat was this for?');
+      expect(d.body.split('\n'), hasLength(2));
       expect(d.timeoutMs, AlertRules.newTransactionTimeoutMs);
       expect(d.notificationId, 10077);
       expect(d.link, 'hisaab://transaction/77');
@@ -436,9 +436,9 @@ void main() {
     test('credit title, paise shown when non-zero, foreign symbol kept', () {
       expect(
         tx(credit: true, amount: 123450)!.title,
-        'Received ₹1,234.50 from Swiggy',
+        '₹1,234.50 received · Swiggy',
       );
-      expect(tx(cur: 'USD', amount: 1000)!.title, r'Spent $10 at Swiggy');
+      expect(tx(cur: 'USD', amount: 1000)!.title, r'$10 spent · Swiggy');
     });
 
     test('not sent for duplicates, transfers or when the switch is off', () {
