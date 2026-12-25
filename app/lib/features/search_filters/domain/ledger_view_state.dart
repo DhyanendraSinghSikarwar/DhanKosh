@@ -1,5 +1,6 @@
 import 'package:hisaab/core/utils/ist.dart';
 import 'package:hisaab/features/portfolio/domain/net_worth.dart' show Book;
+import 'package:hisaab/features/search_filters/domain/smart_query.dart';
 import 'package:hisaab/features/transactions_ledger/domain/ledger_filter.dart';
 import 'package:parser_core/parser_core.dart';
 
@@ -217,22 +218,24 @@ class LedgerViewState {
 
   /// The repository filter for [now].
   LedgerFilter toFilter(DateTime now) {
+    // FR-20-28: what the search sentence names wins over the chips.
+    final smart = SmartQuery.parse(query);
     final r = periodRange(
-      period,
+      smart?.period ?? period,
       now,
       customStart: customStart,
       customEnd: customEnd,
     );
     return LedgerFilter(
-      kind: kind,
+      kind: smart?.kind ?? kind,
       fromMs: r.fromMs,
       toMs: r.toMs,
-      query: query.trim(),
+      query: smart?.text ?? query.trim(),
       accountId: accountId,
-      category: category,
+      category: smart?.category ?? category,
       sources: sources,
-      minMinor: minMinor,
-      maxMinor: maxMinor,
+      minMinor: smart?.minMinor ?? minMinor,
+      maxMinor: smart?.maxMinor ?? maxMinor,
       accountKind: accountKind,
       usage: bookUsage(book),
     );

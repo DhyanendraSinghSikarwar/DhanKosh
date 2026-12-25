@@ -28,7 +28,7 @@ Already in the app: Safe to spend (hidden by default, under Customise), price-ch
 | 4 | Monthly review with bank fees (done) | everyone |
 | 5 | GPay, PhonePe, Paytm statement import | UPI-only users |
 | 6 | Copy a masked unrecognised message (done) | users of unsupported banks |
-| 7 | Plain-language search | everyone |
+| 7 | Plain-language search (done, English) | everyone |
 | 8 | Simple mode (fewer tabs and terms) | first-time, older users |
 | 9 | Cash wallet quick entry | cash users |
 | 10 | Business / personal book summaries | freelancers, shop owners |

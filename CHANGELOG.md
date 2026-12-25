@@ -4,6 +4,9 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Search understands sentences such as "food last month over 500".
+
 ## [0.0.17] - 2026-12-25
 
 ### Added
