@@ -9,6 +9,7 @@ import 'package:hisaab/features/alerts_reminders/domain/alert_poster.dart';
 import 'package:hisaab/features/alerts_reminders/domain/alert_rules.dart';
 import 'package:hisaab/features/alerts_reminders/domain/alerted_key_store.dart';
 import 'package:hisaab/features/alerts_reminders/domain/card_reminder_state_store.dart';
+import 'package:hisaab/features/alerts_reminders/domain/spending_warnings.dart';
 import 'package:hisaab/features/analytics/domain/civil_date.dart';
 import 'package:hisaab/features/credit_cards/domain/card_models.dart';
 import 'package:hisaab/features/credit_cards/domain/card_reminder_plan.dart';
@@ -152,6 +153,7 @@ class AlertsEngine {
         () => _billDecisions(today),
         () => _lowBalanceDecisions(today),
         () => _priceDecisions(settings, today),
+        () => _warningDecisions(settings, today),
         () => _billReminderDecisions(settings, today, ist.hour),
         () => _cardDecisions(settings, today),
         () => _newTxDecisions(settings),
@@ -577,6 +579,36 @@ class AlertsEngine {
       settings: settings,
       alerted: await _alerted.all(),
     );
+  }
+
+  /// Double charges and category spikes (FR-21-37, FR-21-38).
+  Future<List<AlertDecision>> _warningDecisions(
+    AlertSettings settings,
+    DateTime today,
+  ) async {
+    final txs = _txs;
+    if (txs == null || !settings.spendingWarnings) return const [];
+    final from = DateTime.utc(today.year, today.month - 3);
+    final rows = await txs
+        .watch(
+          LedgerFilter(fromMs: from.millisecondsSinceEpoch - _istOffsetMs),
+        )
+        .first;
+    final alerted = await _alerted.all();
+    return [
+      ...SpendingWarnings.doubleCharges(
+        txs: rows,
+        nowMs: _nowMs(),
+        settings: settings,
+        alerted: alerted,
+      ),
+      ...SpendingWarnings.spikes(
+        txs: rows,
+        today: today,
+        settings: settings,
+        alerted: alerted,
+      ),
+    ];
   }
 
   Future<List<AlertDecision>> _lowBalanceDecisions(DateTime today) async {

@@ -39,6 +39,9 @@ abstract interface class AlertSettingsRepository {
   /// Turns bill reminders on or off (FR-21-30).
   Future<void> setBillReminders({required bool value});
 
+  /// Turns spending warnings on or off (FR-21-37).
+  Future<void> setSpendingWarnings({required bool value});
+
   /// Turns the evening daily summary on or off (FR-21-29).
   Future<void> setDailySummary({required bool value});
 

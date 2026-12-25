@@ -37,6 +37,9 @@ class _Settings implements AlertSettingsRepository {
   Stream<AlertSettings> watch() => Stream.value(value);
   @override
   Future<void> setBillReminders({required bool value}) async {}
+
+  @override
+  Future<void> setSpendingWarnings({required bool value}) async {}
   @override
   Future<void> setDailySummary({required bool value}) async {}
   @override

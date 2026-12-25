@@ -882,6 +882,8 @@
     "Biggest payments": "பெரிய செலுத்தல்கள்",
     "Bank fees and charges": "வங்கிக் கட்டணங்கள்",
     "None found": "எதுவும் இல்லை",
-    "Totals, biggest payments and bank fees": "மொத்தம், பெரிய செலுத்தல்கள், வங்கிக் கட்டணம்"
+    "Totals, biggest payments and bank fees": "மொத்தம், பெரிய செலுத்தல்கள், வங்கிக் கட்டணம்",
+    "Spending warnings": "செலவு எச்சரிக்கைகள்",
+    "Double charges and unusual spending": "இருமுறை கழிவு, வழக்கத்தை மீறிய செலவு"
   }
 }

@@ -60,6 +60,9 @@ class FakeSettings implements AlertSettingsRepository {
   Future<void> setBillReminders({required bool value}) async {}
 
   @override
+  Future<void> setSpendingWarnings({required bool value}) async {}
+
+  @override
   Future<void> setDailySummary({required bool value}) async =>
       this.value = AlertSettings(
         transactionNotifications: this.value.transactionNotifications,

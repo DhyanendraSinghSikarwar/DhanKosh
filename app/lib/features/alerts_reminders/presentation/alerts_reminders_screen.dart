@@ -146,6 +146,17 @@ class _AlertsRemindersScreenState extends ConsumerState<AlertsRemindersScreen>
                 ),
                 const Divider(height: 1),
                 SwitchListTile(
+                  key: const Key('alerts-warnings'),
+                  contentPadding: EdgeInsets.zero,
+                  secondary: const IconBadge(AppIcons.activity, size: 36),
+                  title: Text(t('Spending warnings')),
+                  subtitle: Text(t('Double charges and unusual spending')),
+                  value: s.spendingWarnings,
+                  onChanged: (v) =>
+                      unawaited(repo.setSpendingWarnings(value: v)),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
                   key: const Key('alerts-daily'),
                   contentPadding: EdgeInsets.zero,
                   secondary: const IconBadge(AppIcons.activity, size: 36),

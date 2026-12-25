@@ -31,6 +31,8 @@ enum AlertKind {
   dailySummary,
   billReminder,
   priceChange,
+  doubleCharge,
+  spendingSpike,
 }
 
 /// A notification button (FR-21-03, FR-21-10).
@@ -118,7 +120,11 @@ class AlertSettings {
     this.dailySummary = false,
     this.billReminders = true,
     this.updateAvailable = true,
+    this.spendingWarnings = true,
   });
+
+  /// Double charges and unusual category spend, on by default (FR-21-37).
+  final bool spendingWarnings;
 
   /// Notify once per new app version, on by default (FR-31-34).
   final bool updateAvailable;
@@ -258,6 +264,9 @@ const dailySummaryKey = SettingKey<bool>('daily_summary_alert', false);
 
 /// Setting key of the bill reminders toggle (FR-21-30).
 const billRemindersKey = SettingKey<bool>('bill_reminders_alert', true);
+
+/// Setting key of the spending warnings toggle (FR-21-37).
+const spendingWarningsKey = SettingKey<bool>('spending_warnings_alert', true);
 
 /// Setting key of the update-available toggle (FR-31-34).
 const updateAlertKey = SettingKey<bool>('update_alert', true);

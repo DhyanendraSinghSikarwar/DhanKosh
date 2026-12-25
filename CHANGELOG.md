@@ -4,6 +4,9 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Added
+- Spending warnings: a notification for a possible double charge or unusually high category spending (switch in Alerts).
+
 ## [0.0.16] - 2026-12-24
 
 ### Added

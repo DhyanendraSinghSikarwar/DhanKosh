@@ -24,6 +24,7 @@ class AlertSettingsStore implements AlertSettingsRepository {
         weeklySummary: await _s.read(weeklySummaryKey),
         dailySummary: await _s.read(dailySummaryKey),
         billReminders: await _s.read(billRemindersKey),
+        spendingWarnings: await _s.read(spendingWarningsKey),
         updateAvailable: await _s.read(updateAlertKey),
       );
 
@@ -46,6 +47,7 @@ class AlertSettingsStore implements AlertSettingsRepository {
           _s.watch(weeklySummaryKey),
           _s.watch(dailySummaryKey),
           _s.watch(billRemindersKey),
+          _s.watch(spendingWarningsKey),
           _s.watch(updateAlertKey),
         ]) {
           subs.add(s.skip(1).listen((_) => unawaited(emit())));
@@ -79,6 +81,10 @@ class AlertSettingsStore implements AlertSettingsRepository {
   @override
   Future<void> setBillReminders({required bool value}) =>
       _s.write(billRemindersKey, value);
+
+  @override
+  Future<void> setSpendingWarnings({required bool value}) =>
+      _s.write(spendingWarningsKey, value);
 
   @override
   Future<void> setDailySummary({required bool value}) async {
