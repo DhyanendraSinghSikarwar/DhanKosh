@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.17] - 2026-12-25
+
 ### Added
 - Credit cards shows totals for all cards; Bills shows each card's next statement date with the unbilled amount.
 
