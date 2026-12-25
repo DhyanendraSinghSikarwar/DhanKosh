@@ -24,6 +24,7 @@ import 'package:hisaab/features/news_support_updates/domain/update_checker.dart'
 import 'package:hisaab/features/news_support_updates/domain/update_keys.dart';
 import 'package:hisaab/features/news_support_updates/domain/update_ports.dart';
 import 'package:hisaab/features/news_support_updates/domain/update_state.dart';
+import 'package:hisaab/features/news_support_updates/domain/version_compare.dart';
 import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -145,6 +146,28 @@ class UpdateController extends Notifier<UpdateState> {
     if (force) state = const UpdateChecking();
     final next = await ref.read(updateCheckerProvider).check(force: force);
     state = next ?? before;
+  }
+
+  /// The check on opening the app (FR-31-37). Returns the newer release to
+  /// offer, or null. A version already known from an earlier check is fetched
+  /// again so it can be installed straight away.
+  Future<Release?> checkOnOpen() async {
+    if (state is UpdateChecking || state is UpdateDownloading) return null;
+    final checker = ref.read(updateCheckerProvider);
+    var next = await checker.checkOnOpen();
+    if (next == null) {
+      final settings = ref.read(settingsRepositoryProvider);
+      final known = await settings.read(knownUpdateKey);
+      if (known.isNotEmpty &&
+          isNewer(known, appVersion) &&
+          await settings.read(SettingKeys.checkUpdates)) {
+        next =
+            state is UpdateAvailable ? state : await checker.check(force: true);
+      }
+    }
+    // A failed quiet check leaves the screen as it was.
+    if (next is UpdateAvailable) state = next;
+    return next is UpdateAvailable ? next.release : null;
   }
 
   /// Downloads, verifies and installs [release] (FR-31-20..22).

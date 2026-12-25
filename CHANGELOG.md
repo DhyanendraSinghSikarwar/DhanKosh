@@ -5,6 +5,7 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 ## [Unreleased]
 
 ### Added
+- A new version is offered as soon as you open the app.
 - "Animate background" switch: stop snowfall, rain and the other effects, keeping the picture.
 
 ### Fixed

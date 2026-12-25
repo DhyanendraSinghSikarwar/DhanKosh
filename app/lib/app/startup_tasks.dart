@@ -11,6 +11,7 @@ import 'package:hisaab/app/router.dart';
 import 'package:hisaab/core/platform_channels/background_channel.dart';
 import 'package:hisaab/core/platform_channels/background_tasks.dart';
 import 'package:hisaab/core/platform_channels/notifications_channel.dart';
+import 'package:hisaab/features/news_support_updates/presentation/update_prompt_sheet.dart';
 import 'package:hisaab/features/news_support_updates/presentation/whats_new_sheet.dart';
 import 'package:hisaab/features/sms_ingestion/domain/nightly_schedule.dart';
 import 'package:hisaab/shared/log/app_logger.dart';
@@ -89,10 +90,35 @@ class _StartupTasksState extends ConsumerState<StartupTasks>
         // FR-03-17: the nightly mail sync does not depend on SMS access.
         unawaited(ref.read(smsEngineProvider).ensureNightly());
       }
-      unawaited(ref.read(updateControllerProvider.notifier).check());
+      unawaited(_offerUpdate());
       unawaited(_scheduleBillReminders());
     } on Object {
       // Background chores never break the app.
+    }
+  }
+
+  /// The version already offered since the app was started.
+  String? _offered;
+
+  /// FR-31-37: a newer version is offered as soon as the app is opened.
+  Future<void> _offerUpdate() async {
+    try {
+      // Nothing is offered over onboarding.
+      if (await ref.read(onboardingGateProvider.future) || !mounted) return;
+      final updates = ref.read(updateControllerProvider.notifier);
+      final release = await updates.checkOnOpen();
+      if (release == null || release.version == _offered || !mounted) return;
+      final router = ref.read(routerProvider);
+      final ctx = router.routerDelegate.navigatorKey.currentContext;
+      if (ctx == null || !ctx.mounted) return;
+      _offered = release.version;
+      if (!await UpdatePromptSheet.show(ctx, release.version) || !mounted) {
+        return;
+      }
+      unawaited(router.push<void>('/settings/updates'));
+      unawaited(updates.install(release));
+    } on Object {
+      // The check never breaks the app.
     }
   }
 

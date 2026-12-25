@@ -45,6 +45,24 @@ class UpdateChecker {
   final String _current;
   final DateTime Function() _clock;
 
+  /// Opening the app asks again after this long (FR-31-37).
+  static const openInterval = 600000;
+
+  /// The check made when the app is opened: ignores the daily gate, keeps the
+  /// user's switch. Null when skipped.
+  Future<UpdateState?> checkOnOpen() async {
+    try {
+      final last = await _settings.read(lastUpdateCheckKey);
+      final enabled = await _settings.read(SettingKeys.checkUpdates);
+      if (!enabled || _clock().millisecondsSinceEpoch - last < openInterval) {
+        return null;
+      }
+    } on Object {
+      return null;
+    }
+    return await check(force: true);
+  }
+
   /// Runs the check; null when skipped by the gate. Never throws.
   Future<UpdateState?> check({bool force = false}) async {
     final now = _clock().millisecondsSinceEpoch;

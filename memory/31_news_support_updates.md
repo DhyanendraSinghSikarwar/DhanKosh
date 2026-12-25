@@ -6,7 +6,7 @@
 | Status | In progress (More rows; news, Support, About, update check, release history, in-app download with SHA-256 check, installer hand-off, Home notice, update alert and What's new done in Dart with tests; Kotlin installer hand-off, FileProvider and manifest unverified on a device and not compiled; Profile cup entry, bundled changelog and `t()` pending) |
 | Priority | P2 |
 | Phase | 5 |
-| Last Updated | 2026-10-31 |
+| Last Updated | 2026-12-25 |
 
 ## 1. Description
 
@@ -184,6 +184,7 @@ App name, version with the WhatsNew button, Updates card (Check for updates; Che
 - FR-31-34: The nightly `alerts.check` task (and the app-start alert run) runs the throttled update check and posts one notification `DhanKosh x.y.z is available` per version (alerted key `update:<version>`), toggle `Update available` in Alerts settings (setting `update_alert`, default on), deep link `hisaab://updates` to `/settings/updates`.
 - FR-31-35: The Kotlin hand-off (widget channel methods `canInstall`, `openInstallSettings`, `installApk{path}`) checks `canRequestPackageInstalls()`; when false it opens `ACTION_MANAGE_UNKNOWN_APP_SOURCES` for this package and returns `permission_needed`, and the screen shows a one-line instruction with Retry; otherwise it opens `ACTION_VIEW` with a FileProvider URI. The app-lock skip is armed before the hand-off. Every failure state offers Open release page.
 - FR-31-36: After the installed version changes, a one-time `What's new in x.y.z` sheet shows that release's cleaned notes (cache, else one fetch, else `DhanKosh updated to x.y.z.`); a fresh install only records the version; it never blocks start (setting `last_seen_version`).
+- FR-31-37: Opening the app (start or return) checks for a newer release, at most every 10 minutes and only when `check_updates` is true, and offers it in a sheet: Update now (opens About and downloads) or Later (not offered again until the app is restarted). Adds to FR-31-18.
 - FR-31-37: The update flow sends no user data or identifiers: anonymous GETs to GitHub only, User-Agent `DhanKosh`, no analytics.
 - FR-31-38: The log records counts and codes only for the update flow (no URLs, paths or versions beyond the app start line).
 - FR-31-40: The news screen has a My holdings / Market toggle (default Market). My holdings keeps headlines whose title mentions a class term or the first word of a holding name (`holdingNewsKeywords`), matched on-device; with no match it shows "No headlines for your holdings". Opening the screen marks headlines seen (clears the Portfolio news button dot, FR-16-44).
@@ -533,3 +534,4 @@ Tests: `test/features/news_support_updates/` (`update_install_test.dart`, `updat
 | 2026-10-31 | News, Support and Updates More rows restyled as coloured icon rows under Market news and About (FR-31-39) | Approved More/Accounts/Profile mockups |
 | 2026-10-31 | Support page is one hero card with chips 49/99/199/Other and Pay with UPI; update row shows version (FR-31-11, FR-31-39) | More/Accounts/Profile matched to approved mock |
 | 2026-10-31 | News screen matched to approved mock: "Latest news" title, pill scope and tab tabs, one card of rows with class tags, privacy note (Portfolio matched to approved mock) | Approved mock review |
+| 2026-12-25 | FR-31-37 update offered on opening the app (`update_prompt_test.dart`) | Owner request |

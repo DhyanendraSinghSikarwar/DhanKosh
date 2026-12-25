@@ -4,6 +4,7 @@ import 'package:hisaab/features/news_support_updates/domain/update_checker.dart'
 import 'package:hisaab/features/news_support_updates/domain/update_state.dart';
 import 'package:hisaab/features/news_support_updates/domain/upi_link.dart';
 import 'package:hisaab/features/news_support_updates/domain/version_compare.dart';
+import 'package:hisaab/features/settings_data_sources/domain/setting_key.dart';
 
 import '../../support/test_env.dart';
 
@@ -127,6 +128,20 @@ void main() {
         await make(s, t.add(const Duration(hours: 25))).check(),
         isA<UpdateAvailable>(),
       );
+    });
+
+    test('opening the app ignores the daily gate (FR-31-37)', () async {
+      final s = _Source(parseRelease(_json()));
+      final t = DateTime(2026, 10, 21, 9);
+      expect(await make(s, t).checkOnOpen(), isA<UpdateAvailable>());
+      final soon = t.add(const Duration(minutes: 5));
+      expect(await make(s, soon).checkOnOpen(), isNull);
+      final later = t.add(const Duration(minutes: 11));
+      expect(await make(s, later).checkOnOpen(), isA<UpdateAvailable>());
+      expect(s.calls, 2);
+      await env.settings.write(SettingKeys.checkUpdates, false);
+      final next = t.add(const Duration(days: 2));
+      expect(await make(s, next).checkOnOpen(), isNull);
     });
 
     test('same version is up to date; 404 (null) is up to date', () async {
