@@ -4,6 +4,8 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+## [0.0.24] - 2026-12-27
+
 ### Fixed
 - Some real payments with offer text were treated as adverts.
 - Update status and Retry were lost on returning to the app.
