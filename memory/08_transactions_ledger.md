@@ -6,7 +6,7 @@
 | Status | In progress (data layer, core UI, transfer/EMI pairing, Calendar, By merchant, multi-select done; OCR, gaps, own-transfer form, split pending) ; 2026-10-27 parity: By category, Card/Account chips, payee-account map and own-transfer form done; 2026-10-27 parity: screenshot OCR fill done (FR-08-26); gaps, own-transfer and split are other items ; 2026-10-31 mockups applied: source and view dropdowns, Book tag ; 2026-10-31 Transactions tab matched to approved mock |
 | Priority | P0 |
 | Phase | 1 |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-27 |
 
 ## 1. Description
 
@@ -508,3 +508,4 @@ Still deferred: own-transfer form in the Add screen, `reclassifyCardBills` sweep
 | 2026-12-06 | FR-08-32 payees not counted as spend or income | Owner request (money sent to wife and back) |
 | 2026-12-25 | FR-08-33, FR-08-34 refund matching; left-out rows no longer counted in category views, round-ups, tax and reports (`refund_match_test.dart`) | Owner request |
 | 2026-12-25 | FR-08-35 cash quick entry (`cash_quick_screen_test.dart`) | Improvement plan |
+| 2026-12-27 | Summary note says Expenses include investments | Feature review |

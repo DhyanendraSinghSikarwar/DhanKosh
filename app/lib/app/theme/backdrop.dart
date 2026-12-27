@@ -198,12 +198,16 @@ class _BackdropState extends State<Backdrop> {
           Positioned.fill(
             child: ValueListenableBuilder<int>(
               valueListenable: _nested,
-              builder: (_, nested, __) => BackgroundEffectLayer(
-                effect: t.effect,
-                dark: t.dark,
-                accent: t.accent,
-                motion: t.motion && nested == 0,
-              ),
+              // Covered by an inner page: draw nothing, so no still flakes
+              // show around the bottom bar.
+              builder: (_, nested, __) => nested > 0
+                  ? const SizedBox.shrink()
+                  : BackgroundEffectLayer(
+                      effect: t.effect,
+                      dark: t.dark,
+                      accent: t.accent,
+                      motion: t.motion,
+                    ),
             ),
           ),
         child,

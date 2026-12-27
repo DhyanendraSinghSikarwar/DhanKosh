@@ -276,7 +276,6 @@
   "Exchange rate": "Exchange rate",
   "Existing": "Existing",
   "Expense": "Expense",
-  "Expenses exclude card purchases, include card bill payments": "Expenses exclude card purchases, include card bill payments",
   "Export": "Export",
   "Export CSV": "Export CSV",
   "Export encrypted backup": "Export encrypted backup",
@@ -910,6 +909,9 @@
     "Later": "Later",
     "Rupee rain": "Rupee rain",
     "Dollar rain": "Dollar rain",
-    "Turning this on turns off Reduce motion": "Turning this on turns off Reduce motion"
+    "Turning this on turns off Reduce motion": "Turning this on turns off Reduce motion",
+    "Expenses include card bill payments and investments, not card purchases": "Expenses include card bill payments and investments, not card purchases",
+    "Counts card purchases, not card bill payments": "Counts card purchases, not card bill payments",
+    "Expenses exclude card purchases, include card bill payments": "Expenses exclude card purchases, include card bill payments"
   }
 }

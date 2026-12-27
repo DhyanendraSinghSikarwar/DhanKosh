@@ -6,7 +6,7 @@
 | Status | In progress (Phase 5: 22 palettes (plus Mint default, pill nav and filled cards, 2026-10-31) ported verbatim, mode/pure-black/text size, Customise Appearance section and More tile done; layout store, Tab sections card, Home presets and Home/Portfolio edit mode done; Analysis consuming the store pending; Net worth card, backdrop, reduce-motion pending); 2026-10-27 parity: backdrop wash and glows (FR-28-08) and reduce motion (FR-28-10, FR-28-27) done |
 | Priority | P1 |
 | Phase | 0 (theme engine, tokens, text scale) and 5 (Customise screen polish, presets) |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-27 |
 
 ## 1. Description
 
@@ -533,3 +533,4 @@ Layout store landed 2026-10-27: `features/theming_customisation/domain/section_l
 | 2026-12-25 | FR-28-36 money rain; FR-28-35 phone setting no longer stills the background; faster effects (`background_motion_test.dart`) | Owner saw no movement |
 | 2026-12-25 | FR-28-33: bubbles drift randomly; rain, fireflies, petals and bubbles drawn clearer | Owner asked to verify motion |
 | 2026-12-25 | FR-28-37 lag and dead switch (`background_effect_test.dart`) | Owner report |
+| 2026-12-27 | FR-28-37: a covered effect layer draws nothing | Feature review |

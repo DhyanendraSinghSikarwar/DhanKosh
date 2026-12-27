@@ -152,7 +152,15 @@ class UpdateController extends Notifier<UpdateState> {
   /// offer, or null. A version already known from an earlier check is fetched
   /// again so it can be installed straight away.
   Future<Release?> checkOnOpen() async {
-    if (state is UpdateChecking || state is UpdateDownloading) return null;
+    // An install under way keeps its status and its Retry.
+    final now = state;
+    if (now is UpdateChecking ||
+        now is UpdateDownloading ||
+        now is UpdatePermissionNeeded ||
+        now is UpdateHandedOff ||
+        (now is UpdateFailed && now.release != null)) {
+      return null;
+    }
     final checker = ref.read(updateCheckerProvider);
     var next = await checker.checkOnOpen();
     if (next == null) {

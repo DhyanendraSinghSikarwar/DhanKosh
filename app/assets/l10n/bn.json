@@ -276,7 +276,6 @@
     "Exchange rate": "বিনিময় হার",
     "Existing": "বিদ্যমান",
     "Expense": "খরচ",
-    "Expenses exclude card purchases, include card bill payments": "খরচে কার্ড কেনাকাটা নেই, কার্ড বিল পরিশোধ আছে",
     "Export": "এক্সপোর্ট",
     "Export CSV": "CSV এক্সপোর্ট",
     "Export encrypted backup": "এনক্রিপ্টেড ব্যাকআপ এক্সপোর্ট",
@@ -910,6 +909,9 @@
     "Later": "পরে",
     "Rupee rain": "টাকার বৃষ্টি",
     "Dollar rain": "ডলার বৃষ্টি",
-    "Turning this on turns off Reduce motion": "এটি চালু করলে মোশন কমানো বন্ধ হবে"
+    "Turning this on turns off Reduce motion": "এটি চালু করলে মোশন কমানো বন্ধ হবে",
+    "Expenses include card bill payments and investments, not card purchases": "খরচে কার্ড বিল পেমেন্ট ও বিনিয়োগ ধরা হয়, কার্ড কেনাকাটা নয়",
+    "Counts card purchases, not card bill payments": "কার্ড কেনাকাটা ধরা হয়, কার্ড বিল পেমেন্ট নয়",
+    "Expenses exclude card purchases, include card bill payments": "খরচে কার্ড কেনাকাটা নেই, কার্ড বিল পরিশোধ আছে"
   }
 }

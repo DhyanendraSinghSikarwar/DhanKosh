@@ -276,7 +276,6 @@
     "Exchange rate": "మారకం రేటు",
     "Existing": "ఉన్నది",
     "Expense": "ఖర్చు",
-    "Expenses exclude card purchases, include card bill payments": "ఖర్చులలో కార్డ్ కొనుగోళ్లు లేవు, కార్డ్ బిల్లు చెల్లింపులు ఉన్నాయి",
     "Export": "ఎగుమతి",
     "Export CSV": "CSV ఎగుమతి",
     "Export encrypted backup": "ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ ఎగుమతి",
@@ -910,6 +909,9 @@
     "Later": "తర్వాత",
     "Rupee rain": "రూపాయల వర్షం",
     "Dollar rain": "డాలర్ల వర్షం",
-    "Turning this on turns off Reduce motion": "ఇది ఆన్ చేస్తే కదలిక తగ్గించు ఆఫ్ అవుతుంది"
+    "Turning this on turns off Reduce motion": "ఇది ఆన్ చేస్తే కదలిక తగ్గించు ఆఫ్ అవుతుంది",
+    "Expenses include card bill payments and investments, not card purchases": "ఖర్చులో కార్డ్ బిల్ చెల్లింపులు, పెట్టుబడులు ఉంటాయి, కార్డ్ కొనుగోళ్లు కాదు",
+    "Counts card purchases, not card bill payments": "కార్డ్ కొనుగోళ్లు లెక్కిస్తారు, బిల్ చెల్లింపులు కాదు",
+    "Expenses exclude card purchases, include card bill payments": "ఖర్చులలో కార్డ్ కొనుగోళ్లు లేవు, కార్డ్ బిల్లు చెల్లింపులు ఉన్నాయి"
   }
 }

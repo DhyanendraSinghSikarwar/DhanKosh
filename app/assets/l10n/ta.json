@@ -276,7 +276,6 @@
     "Exchange rate": "மாற்று விகிதம்",
     "Existing": "இருப்பது",
     "Expense": "செலவு",
-    "Expenses exclude card purchases, include card bill payments": "செலவில் கார்டு கொள்முதல் இல்லை, கார்டு பில் செலுத்தல் உண்டு",
     "Export": "ஏற்றுமதி",
     "Export CSV": "CSV ஏற்றுமதி",
     "Export encrypted backup": "குறியாக்கிய காப்புப்பிரதி ஏற்றுமதி",
@@ -910,6 +909,9 @@
     "Later": "பிறகு",
     "Rupee rain": "ரூபாய் மழை",
     "Dollar rain": "டாலர் மழை",
-    "Turning this on turns off Reduce motion": "இதை இயக்கினால் அசைவைக் குறை முடங்கும்"
+    "Turning this on turns off Reduce motion": "இதை இயக்கினால் அசைவைக் குறை முடங்கும்",
+    "Expenses include card bill payments and investments, not card purchases": "செலவில் கார்டு பில் கட்டணமும் முதலீடும் அடங்கும், கார்டு வாங்குதல் அல்ல",
+    "Counts card purchases, not card bill payments": "கார்டு வாங்குதல் கணக்கில், பில் கட்டணம் அல்ல",
+    "Expenses exclude card purchases, include card bill payments": "செலவில் கார்டு கொள்முதல் இல்லை, கார்டு பில் செலுத்தல் உண்டு"
   }
 }

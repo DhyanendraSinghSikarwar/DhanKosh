@@ -6,7 +6,7 @@
 | Status | In progress (More rows; news, Support, About, update check, release history, in-app download with SHA-256 check, installer hand-off, Home notice, update alert and What's new done in Dart with tests; Kotlin installer hand-off, FileProvider and manifest unverified on a device and not compiled; Profile cup entry, bundled changelog and `t()` pending) |
 | Priority | P2 |
 | Phase | 5 |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-27 |
 
 ## 1. Description
 
@@ -535,3 +535,4 @@ Tests: `test/features/news_support_updates/` (`update_install_test.dart`, `updat
 | 2026-10-31 | Support page is one hero card with chips 49/99/199/Other and Pay with UPI; update row shows version (FR-31-11, FR-31-39) | More/Accounts/Profile matched to approved mock |
 | 2026-10-31 | News screen matched to approved mock: "Latest news" title, pill scope and tab tabs, one card of rows with class tags, privacy note (Portfolio matched to approved mock) | Approved mock review |
 | 2026-12-25 | FR-31-37 update offered on opening the app (`update_prompt_test.dart`) | Owner request |
+| 2026-12-27 | FR-31-37: a return to the app keeps the install status and Retry | Feature review |

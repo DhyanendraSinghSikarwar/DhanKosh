@@ -131,7 +131,7 @@ class _LedgerSummaryStripState extends State<LedgerSummaryStrip> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    t('Expenses exclude card purchases, include card bill payments'),
+                    t('Expenses include card bill payments and investments, not card purchases'),
                     key: const Key('sum_basis'),
                     style: theme.textTheme.bodySmall,
                   ),

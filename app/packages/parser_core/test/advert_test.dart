@@ -16,6 +16,10 @@ void main() {
     'Rs.500 debited from A/c XX1234 for UPI. T&C apply',
     'You received ₹250 from A Kumar',
     '₹120 to Metro Card',
+    'Alert: debit of Rs 1200.00 from A/c XX1234. Avl Bal Rs 5000. T&C apply',
+    'Txn of Rs.850.00 done on Bank Card XX4321 at SHOP. Earn reward points',
+    'Rs.500.00 used on your Card ending 1234 at SHOP. Get cashback offers',
+    'Payment of Rs 120 to A Kumar via UPI. You have won a scratch card reward',
   ];
 
   test('adverts are dropped (FR-38-17)', () {
@@ -23,7 +27,7 @@ void main() {
       expect(GenericExtractor.isAdvert('PhonePe', b), isTrue, reason: b);
       expect(GenericExtractor.readLoose('PhonePe', b), isNull, reason: b);
     }
-    expect(GenericExtractor.isAdvert('VM-SHOPXX-P', real.last), isTrue);
+    expect(GenericExtractor.isAdvert('VM-SHOPXX-P', real[3]), isTrue);
   });
 
   test('payments stay, even with an offer under them (FR-38-17)', () {

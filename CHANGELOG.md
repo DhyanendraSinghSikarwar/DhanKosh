@@ -4,6 +4,12 @@ User-visible changes, newest first. Each pull request adds one line under `Unrel
 
 ## [Unreleased]
 
+### Fixed
+- Some real payments with offer text were treated as adverts.
+- Update status and Retry were lost on returning to the app.
+- Frozen flakes around the bottom bar with animated backgrounds.
+- Notes explain why category and Transactions totals differ from Total spent.
+
 ## [0.0.23] - 2026-12-25
 
 ### Fixed

@@ -117,7 +117,11 @@ abstract final class GenericExtractor {
   // with an offer printed under it.
   static final RegExp _moved = rx(
     r'\b(?:debited|credited|spent|withdrawn|deposited|received|sent|paid|'
-    r'deducted|transferred|refunded|reversed|charged|successful(?:ly)?)\b',
+    r'deducted|transferred|refunded|reversed|charged|successful(?:ly)?|'
+    r'debit\s+of|withdrawal|txn|payment\s+(?:of|to))\b|'
+    // "used on your Card ending 1234", "purchase ... A/c XX1234".
+    r'\b(?:used|purchase|transaction)\b.{0,60}?\b(?:a/?c|account|card)\b|'
+    r'\bavl\.?\s*bal',
   );
 
   // Wording that sells something.

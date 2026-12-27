@@ -134,6 +134,13 @@ class _CategoryDonutCardState extends State<CategoryDonutCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Why this total differs from Total spent (FR-10-18).
+          Text(
+            t('Counts card purchases, not card bill payments'),
+            key: const Key('donut-basis'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
           if (cat != null)
             Row(
               children: [

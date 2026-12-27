@@ -276,7 +276,6 @@
     "Exchange rate": "ವಿನಿಮಯ ದರ",
     "Existing": "ಈಗಿರುವ",
     "Expense": "ಖರ್ಚು",
-    "Expenses exclude card purchases, include card bill payments": "ಖರ್ಚಿನಲ್ಲಿ ಕಾರ್ಡ್ ಖರೀದಿ ಇಲ್ಲ, ಕಾರ್ಡ್ ಬಿಲ್ ಪಾವತಿ ಇದೆ",
     "Export": "ರಫ್ತು",
     "Export CSV": "CSV ರಫ್ತು",
     "Export encrypted backup": "ಎನ್‌ಕ್ರಿಪ್ಟ್ ಬ್ಯಾಕಪ್ ರಫ್ತು",
@@ -910,6 +909,9 @@
     "Later": "ನಂತರ",
     "Rupee rain": "ರೂಪಾಯಿ ಮಳೆ",
     "Dollar rain": "ಡಾಲರ್ ಮಳೆ",
-    "Turning this on turns off Reduce motion": "ಇದನ್ನು ಆನ್ ಮಾಡಿದರೆ ಚಲನೆ ಕಡಿಮೆ ಆಫ್ ಆಗುತ್ತದೆ"
+    "Turning this on turns off Reduce motion": "ಇದನ್ನು ಆನ್ ಮಾಡಿದರೆ ಚಲನೆ ಕಡಿಮೆ ಆಫ್ ಆಗುತ್ತದೆ",
+    "Expenses include card bill payments and investments, not card purchases": "ಖರ್ಚಿನಲ್ಲಿ ಕಾರ್ಡ್ ಬಿಲ್ ಪಾವತಿ ಮತ್ತು ಹೂಡಿಕೆ ಸೇರಿವೆ, ಕಾರ್ಡ್ ಖರೀದಿ ಅಲ್ಲ",
+    "Counts card purchases, not card bill payments": "ಕಾರ್ಡ್ ಖರೀದಿ ಲೆಕ್ಕ, ಕಾರ್ಡ್ ಬಿಲ್ ಪಾವತಿ ಅಲ್ಲ",
+    "Expenses exclude card purchases, include card bill payments": "ಖರ್ಚಿನಲ್ಲಿ ಕಾರ್ಡ್ ಖರೀದಿ ಇಲ್ಲ, ಕಾರ್ಡ್ ಬಿಲ್ ಪಾವತಿ ಇದೆ"
   }
 }

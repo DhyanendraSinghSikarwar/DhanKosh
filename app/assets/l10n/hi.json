@@ -276,7 +276,6 @@
     "Exchange rate": "विनिमय दर",
     "Existing": "मौजूदा",
     "Expense": "ख़र्च",
-    "Expenses exclude card purchases, include card bill payments": "खर्चों में कार्ड खरीद शामिल नहीं, कार्ड बिल भुगतान शामिल",
     "Export": "एक्सपोर्ट",
     "Export CSV": "CSV एक्सपोर्ट करें",
     "Export encrypted backup": "एन्क्रिप्टेड बैकअप एक्सपोर्ट करें",
@@ -910,6 +909,9 @@
     "Later": "बाद में",
     "Rupee rain": "रुपयों की बारिश",
     "Dollar rain": "डॉलर की बारिश",
-    "Turning this on turns off Reduce motion": "इसे चालू करने पर गति कम करें बंद होगा"
+    "Turning this on turns off Reduce motion": "इसे चालू करने पर गति कम करें बंद होगा",
+    "Expenses include card bill payments and investments, not card purchases": "खर्च में कार्ड बिल भुगतान और निवेश शामिल हैं, कार्ड खरीद नहीं",
+    "Counts card purchases, not card bill payments": "कार्ड खरीद गिनी जाती है, कार्ड बिल भुगतान नहीं",
+    "Expenses exclude card purchases, include card bill payments": "खर्चों में कार्ड खरीद शामिल नहीं, कार्ड बिल भुगतान शामिल"
   }
 }

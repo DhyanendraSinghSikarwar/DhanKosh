@@ -6,7 +6,7 @@
 | Status | In progress (Phase 4 UI plus Kotlin chart parity 2026-10-27: tap-select donut with sub-category drill, stacked 12-month bars with average, tappable heat grid, Sankey and fan chart painters, savings-rate line, diverging compare, filter bar with custom range and account/card scope, section order from the layout store; Book wiring through `usage`; month sheet, recurring plan wiring, cash-basis monthly bars deferred) ; 2026-10-31 mockups applied: Spend/Trends/Cash flow/Forecast sub-tabs, Book tag |
 | Priority | P1 |
 | Phase | 4 |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-27 |
 
 ## 1. Description
 
@@ -533,3 +533,4 @@ Fold adoption 2026-10-26: `domain/insight_extras.dart` (pure), `presentation/ana
 | 2026-12-24 | FR-18-30 forecast matches the headline basis | Forecast showed less than already spent |
 | 2026-12-24 | FR-18-31 monthly review with bank fees | Improvement plan |
 | 2026-12-25 | FR-18-32 business and personal monthly review | Improvement plan |
+| 2026-12-27 | Category donut says it counts card purchases, not bill payments | Feature review |

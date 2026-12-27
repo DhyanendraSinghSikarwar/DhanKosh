@@ -20,14 +20,12 @@ class RereadUnrecognised {
     for (final m in await _queue.watchFresh().first) {
       if (m.body.isEmpty) continue;
       try {
-        if (isAdvert?.call(m) ?? false) {
+        if (m.source == UnrecognisedSource.sms && await _read(m)) {
+          await _queue.markAdded(m.id);
+          done++;
+        } else if (isAdvert?.call(m) ?? false) {
           await _queue.dismiss(m.id);
-          continue;
         }
-        if (m.source != UnrecognisedSource.sms) continue;
-        if (!await _read(m)) continue;
-        await _queue.markAdded(m.id);
-        done++;
       } on Object {
         // One bad message must not stop the rest; it stays in the list.
       }

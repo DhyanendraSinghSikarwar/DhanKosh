@@ -6,7 +6,7 @@
 | Status | In Progress (generic reader, encrypted queue, learned senders, queue and Learned senders screens, live and notification hooks, inbox scan done; "Spent X at Y?" alert and native verification pending) |
 | Priority | P1 |
 | Phase | 5 |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-27 |
 
 ## 1. Description
 Some messages are real payments that no bank format recognises: a new bank, a changed wording, a payment app whose notification says only an amount. Until now they were dropped without a trace. This feature keeps the ones that look like payments in a review queue, shows what each looks like ("Looks like: ₹1,250 debit · Zomato · ••4821") and lets the user add it with one tap. After one confirmation the sender is learned and its later messages are offered straight away.
@@ -183,3 +183,4 @@ Landed 2026-11-06 (issue I-02). Reader, queue, learned senders, screens, hooks a
 | 2026-12-23 | FR-38-15 copy a masked message | Parser reports for unsupported banks |
 | 2026-12-25 | FR-38-16 re-read waiting messages (`reread_test.dart`) | Messages stayed after the parser learnt them |
 | 2026-12-25 | FR-38-17 drop adverts (`advert_test.dart`) | PhonePe offers listed as payments |
+| 2026-12-27 | Advert rule keeps debit, card-use, txn and payment alerts; waiting messages are read before being dismissed as adverts (`advert_test.dart`) | Feature review |
